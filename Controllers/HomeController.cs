@@ -1,0 +1,10 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Projeto_MusicHUB_MVC_1.Models;
+
+namespace Projeto_MusicHUB_MVC_1.Controllers;
+
+public class HomeController : Controller
+{
+
+}
