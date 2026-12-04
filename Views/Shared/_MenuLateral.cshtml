@@ -1,8 +1,23 @@
+@{
+    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+
 <nav class="menu-lateral-esquerdo">
             <div class="menu-grupo">
-                <a href="#" class="ativo"><i class="fa-solid fa-house"></i></a>
-                <a href="~/explore/explore.html"><i class="fa-regular fa-compass"></i></a>
-                <a href="~/favoritos/favoritos.html"><i class="fa-regular fa-heart"></i></a>
+                <a asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+
+                <a href="~/explore/explore.html">
+                    <i class="fa-regular fa-compass"></i>
+                </a>
+
+                <a asp-controller="Home" asp-action="Favorito" class="@(controllerAtual == "Home" && actionAtual == "Favorito" ? "ativo" : "")">
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+
                 <a href="~/capsulaSonora/capsula.html"><img src="~/imgs/musicas.svg" alt="Músicas"></a>
             </div>
 

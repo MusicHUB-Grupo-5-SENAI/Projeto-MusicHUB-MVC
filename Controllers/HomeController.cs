@@ -10,4 +10,9 @@ public class HomeController : Controller
     {
         return View();
     }
+
+    public IActionResult Favorito()
+    {
+        return View();
+    }
 }
