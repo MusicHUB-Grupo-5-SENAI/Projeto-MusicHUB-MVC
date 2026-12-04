@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "Artista";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tela-artista.css">
+}
+
+<div class="layout">
+
+    <partial name="_Cabecalho" />
+    <partial name="_MenuLateral" />
+    
+
+    <main class="conteudo-principal">
+
+        <section class="artista">
+            <img class="artista-foto" src="~/imgs/artistas-matuezao.png" alt="Foto do artista">
+            <div class="artista-info">
+                <h1>Matuê</h1>
+                <p class="artista-genero">Trap</p>
+                <div class="artista-acoes">
+                    <button class="botao-inscrever" type="button">Inscrever-se</button>
+                    <span>9.999 Inscritos</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="destaques">
+            <h2 class="titulo-secao">Álbuns <span>Principais</span></h2>
+
+            <div class="carrossel">
+                <ul class="lista-albuns">
+                    <li class="album-card">
+                        <img src="~/imgs/musica_recomenda-Backstage.png" alt="Foto da música">
+                        <strong>Xtranho</strong>
+                        <span>Matuê</span>
+                    </li>
+                    <li class="album-card">
+                        <img src="~/imgs/Capa_do_álbum_333.png" alt="Foto da música">
+                        <strong>333</strong>
+                        <span>Matuê</span>
+                    </li>
+                    <li class="album-card">
+                        <img src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="Foto da música">
+                        <strong>Maquina do tempo</strong>
+                        <span>Matuê</span>
+                    </li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <h2 class="titulo-secao">Músicas <span>Principais</span></h2>
+
+            <ol class="lista-musicas">
+                <li class="musica">
+                    <span class="musica-numero">1</span>
+                    <img class="musica-capa" src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="">
+                    <div class="musica-info">
+                        <strong>Gorilla Roxo</strong>
+                        <span>Matuê</span>
+                    </div>
+                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <span class="musica-duracao">2:45</span>
+                </li>
+                <li class="musica">
+                    <span class="musica-numero">2</span>
+                    <img class="musica-capa" src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="">
+                    <div class="musica-info">
+                        <strong>Máquina do Tempo</strong>
+                        <span>Matuê</span>
+                    </div>
+                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <span class="musica-duracao">3:50</span>
+                </li>
+                <li class="musica">
+                    <span class="musica-numero">3</span>
+                    <img class="musica-capa" src="~/imgs/musica_recomenda-Backstage.png" alt="">
+                    <div class="musica-info">
+                        <strong>Backstage</strong>
+                        <span>Matuê</span>
+                    </div>
+                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <span class="musica-duracao">4:14</span>
+                </li>
+            </ol>
+        </section>
+
+        <partial name="_Rodape" />
+
+    </main>
+
+    <partial name="_Player" />
+
+</div>
