@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,8 +13,12 @@
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body>
-    @RenderBody()
+    <div class="layout">
+        @RenderBody()
+    </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>

@@ -1,0 +1,56 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.CapsulaViewModel
+
+@{
+    ViewData["Title"] = "Capsula Sonora";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/capsula-sonora.css">
+}
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+<partial name="_Player" />
+
+<main class="conteudo-principal">
+    <section class="banner">
+        <h2 class="banner-chamada">ATIVIDADE <span>SONORA</span></h2>
+        <div class="caixas">
+
+            <article class="retangulo">
+                <p class="pequeno-titulo">@Model.MesAtual.Mes</p>
+                @if (Model.MesAtual.EmAnalise)
+                {
+                    <h2>Ainda estamos analisando sua atividade desse mês.</h2>
+                    <span>Volte mais tarde</span>
+                }
+            </article>
+
+            <article class="retangulo2">
+                <div class="informacoes-retangulo">
+                    <p class="pequeno-titulo">@Model.MesAnterior.Mes</p>
+                    <span>Tempo ouvindo</span>
+                    <h2>@Model.MesAnterior.MinutosOuvidos.ToString() minutos</h2>
+                </div>
+
+                <div class="informacoes-musica">
+                    <a href="#">
+                        <div class="maisOuvido">
+                            <span>Artista mais ouvido</span>
+                            <h2>@Model.MesAnterior.ArtistaMaisOuvido</h2>
+                            <img src="~/imgs/@Model.MesAnterior.ArtistaImagem"
+                                 alt="@Model.MesAnterior.ArtistaMaisOuvido mais ouvido">
+                        </div>
+                    </a>
+
+                    <div class="musicaOuvida">
+                        <span>Música mais ouvida</span>
+                        <h2>@Model.MesAnterior.MusicaMaisOuvidaTitulo</h2>
+                        <img src="~/imgs/@Model.MesAnterior.MusicaMaisOuvidaCapa" alt="Música mais escutada">
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <partial name="_Rodape" />
+</main>
