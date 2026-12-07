@@ -1,0 +1,261 @@
+@{
+    ViewData["Title"] = "Favorito";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/favorito.css">
+}
+
+
+
+
+
+    <partial name="_Cabecalho" />
+    <partial name="_MenuLateral" />
+
+    <!--! CONTEUDO PRINCIPAL (FAVORITOS) -->
+    <main class="conteudo-principal">
+
+        <!--! PLAYLISTS -->
+        <section class="playlists">
+            <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
+
+            <div class="playlist-grid">
+
+                <a href="../tela-playlist/tela-playlist.html">
+                    <article class="playlist-item">
+                        <img src="../imgs/Playlist.png" alt="Imagem dgit a playlist salva">
+                        <div class="playlist-info">
+                            <p>Playlist Maniezo</p>
+                        </div>
+                    </article>
+                </a>
+
+                <article class="playlist-item">
+                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
+                    <div class="playlist-info">
+                        <p>Playlist Guilherme</p>
+                    </div>
+                </article>
+
+                <article class="playlist-item">
+                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
+                    <div class="playlist-info">
+                        <p>Playlist Nicolas</p>
+                    </div>
+                </article>
+
+                <article class="playlist-item">
+                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
+                    <div class="playlist-info">
+                        <p>Playlist Fabricio</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!--! ARTISTAS -->
+        <section class="artistas-favoritos">
+            <h2 class="titulo-secao">ARTISTAS <span>FAVORITOS</span></h2>
+
+            <div class="artistas-grid">
+                <a href="../tela-artista/tela-artista.html">
+                    <article class="artista-item">
+                        <div class="favorito-imagem">
+                            <div class="favorito-icone-artista">
+                                <i class="fa-regular fa-heart"></i>
+                            </div>
+                            <img src="../imgs/artistas-matuezao.png" alt="">
+                        </div>
+    
+                        <p>Matue</p>
+                    </article>
+                </a>
+
+                <article class="artista-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone-artista">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/artistas-periclao_novo.png" alt="">
+                    </div>
+
+                    <p>Pericles</p>
+                </article>
+
+                <article class="artista-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone-artista">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/artistas-Marilia_Mendonca.png" alt="">
+                    </div>
+
+
+                    <p>Marilia Mendonça</p>
+                </article>
+
+                <article class="artista-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone-artista">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/artistas-Michael_Jackson.png" alt="">
+                    </div>
+
+                    <p>Michael Jackson</p>
+                </article>
+            </div>
+        </section>
+
+        <!--! MUSICAS -->
+        <section class="musicas-favoritas">
+            <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
+
+            <div class="musicas-grid">
+
+                <article class="musica-item">
+
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/musica_recomenda-Vidinha_de_balada.png" alt="">
+                    </div>
+
+
+                    <div class="musica-info">
+                        <strong>Vidinha de Balada</strong>
+                        <p>Henrique & Juliano</p>
+                    </div>
+                </article>
+
+                <article class="musica-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/musica_recomenda-Cupido.png" alt="">
+                    </div>
+
+                    <div class="musica-info">
+                        <strong>Cupido</strong>
+                        <p>MC Hariel</p>
+                    </div>
+                </article>
+
+                <article class="musica-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/musica_recomenda-Backstage.png" alt="">
+                    </div>
+
+
+                    <div class="musica-info">
+                        <strong>BACKSTAGE</strong>
+                        <p>Matuê, Azul Wynter, BNYX, Bryan Yepes</p>
+                    </div>
+                </article>
+
+                <article class="musica-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/musica_recomenda-Artista_generico.png" alt="">
+                    </div>
+
+
+                    <div class="musica-info">
+                        <strong>Artista Genérico</strong>
+                        <p>Veigh, Supernova Ent</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!--! ALBUNS -->
+        <section class="albuns-favoritos">
+            <h2 class="titulo-secao">ÁLBUNS <span>FAVORITOS</span></h2>
+
+            <div class="albuns-grid">
+
+                <a href="../tela-album/tela-album.html">
+                    <article class="albun-item">
+                        <div class="favorito-imagem">
+                            <div class="favorito-icone">
+                                <i class="fa-regular fa-heart"></i>
+                            </div>
+                            <img src="../imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                        </div>
+
+
+                        <div class="albun-info">
+                            <strong>Contradições</strong>
+                            <p>Kayblack</p>
+                        </div>
+                    </article>
+                </a>
+                    
+                <article class="albun-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
+                    </div>
+
+
+                    <div class="albun-info">
+                        <strong>Sorriso no rosto</strong>
+                        <p>Mc IG</p>
+                    </div>
+                </article>
+
+                <article class="albun-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/novidades_semana-Medo_bobo.png" alt="">
+                    </div>
+
+
+                    <div class="albun-info">
+                        <strong>Medo bobo</strong>
+                        <p>Maiara e Maraisa</p>
+                    </div>
+                </article>
+
+                <article class="albun-item">
+                    <div class="favorito-imagem">
+                        <div class="favorito-icone">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src="../imgs/novidades_semana-Te_esperando.png" alt="">
+                    </div>
+
+
+                    <div class="albun-info">
+                        <strong>Te esperando</strong>
+                        <p>Luan Santana</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <partial name="_Rodape"/>
+
+    </main>
+
+    <partial name="_Player" />
+
+
+
+@section Scripts {
+    <script src="~/js/favorito.js"></script>
+}
