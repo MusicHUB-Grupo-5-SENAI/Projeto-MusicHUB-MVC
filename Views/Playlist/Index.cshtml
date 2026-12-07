@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Playlist";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/playlist.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+
+    <div class="caixas-conteudo">
+
+        <div class="musica-principal">
+
+            <div class="capa">
+                <img src="../imgs/Playlist.png" alt="">
+            </div>
+
+            <div class="album">
+                <div class="infos-album">
+                    <p class="tipo">Playlist</p>
+                    <h3>Playlist do Maniezo</h3>
+                    <p class="detalhes">
+                        <span>Maniezo</span>
+                        <span>2026</span>
+                        <span>7 músicas, 25 min 35 s</span>
+                    </p>
+                </div>
+
+                <div class="infos-icones">
+                    <i class="fa-solid fa-play"></i>
+                    <i class="fa-solid fa-heart"></i>
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-regular fa-circle-down"></i>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="recomendacoes">
+            <div class="titulo">
+                <div class="titulo-texto">
+                    <span>#</span>
+                    <h2>Título</h2>
+                </div>
+                <span class="titulo-data">Adicionada em</span>
+                <div class="icone-relogio">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <hr> <!-- Linha de divisao -->
+
+            <div class="musicas-recomendadas">
+                <div class="musica-linha">
+                    <span class="numero">1</span>
+                    <img class="musica-capa" src="../imgs/Feijoada Completa.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Feijoada Completa</strong>
+                        <span>Chico Buarque</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">2:50</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">2</span>
+                    <img class="musica-capa" src="../imgs/racionais.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Negro drama</strong>
+                        <span>Racionais MC's</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">6:51</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">3</span>
+                    <img class="musica-capa" src="../imgs/Pandemia.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Pandemia</strong>
+                        <span>Mc Kevin</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">2:19</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">4</span>
+                    <img class="musica-capa" src="../imgs/Thunderstruck.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Thunderstruck</strong>
+                        <span>AC/DC</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">4:52</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">5</span>
+                    <img class="musica-capa" src="../imgs/musica-recomenda-Terapia.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Terapia</strong>
+                        <span>Mc Kevin</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">3:32</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">6</span>
+                    <img class="musica-capa" src="../imgs/musica_recomenda-infiel.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Infiel</strong>
+                        <span>Marilia Mendonça</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">3:22</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">7</span>
+                    <img class="musica-capa" src="../imgs/musica_recomenda-Backstage.png" alt="">
+                    <div class="musica-textos">
+                        <strong>Backstage</strong>
+                        <span>Matue</span>
+                    </div>
+                    <span class="adicionada">30 de set. de 2026</span>
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="duracao">2:19</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="sugestoes">
+        <h2 class="sugestoes-titulo">RECOMENDAÇÕES</h2>
+        <p class="sugestoes-sub">Com base no que está nesta playlist</p>
+
+        <div class="sugestoes-grid">
+            <div class="sugestao-item">
+                <img src="../imgs/aside_direito-Loucura.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Loucura</strong>
+                    <span>Borges, Mc Cabelinho, Veigh</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+
+            <div class="sugestao-item">
+                <img src="../imgs/aside_direito-Novo_balanco.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Novo balanço</strong>
+                    <span>Veigh</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+
+            <div class="sugestao-item">
+                <img src="../imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Sal e pimenta</strong>
+                    <span>Kayblack, Veigh</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+
+            <div class="sugestao-item">
+                <img src="../imgs/aside_direito-Pros_menor_da_nova.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Pros menor da nova</strong>
+                    <span>G.A, Veigh, Mc Morena, Supernova Ent</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+
+            <div class="sugestao-item">
+                <img src="../imgs/musica_recomenda-Artista_generico.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Artista Genérico</strong>
+                    <span>Veigh</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+
+            <div class="sugestao-item">
+                <img src="../imgs/musica_recomenda-Anti-amor.png" alt="">
+                <div class="sugestao-info">
+                    <strong>Anti-Amor - Ao Vivo</strong>
+                    <span>Gustavo Mioto, Jorge & Matheus</span>
+                </div>
+                <button class="btn-adicionar">Adicionar</button>
+            </div>
+        </div>
+    </section>
+
+    <partial name="_Rodape" />
+    
+</main>
+
+<partial name="_Player" />
