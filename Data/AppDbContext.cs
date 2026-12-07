@@ -49,6 +49,7 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Usuario> Usuario { get; set; }
 
     public virtual DbSet<UsuarioMusica> UsuarioMusica { get; set; }
+    public object Estacoes { get; internal set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
