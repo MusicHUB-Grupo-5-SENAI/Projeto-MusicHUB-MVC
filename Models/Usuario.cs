@@ -6,6 +6,8 @@ namespace Projeto_MusicHUB_MVC_1.Models;
 public partial class Usuario
 {
     public int IdUsuario { get; set; }
+    public virtual Administrador? Administrador { get; set; }
+    public virtual Artista? Artista { get; set; }
 
     public string Nome { get; set; } = null!;
 
@@ -18,8 +20,6 @@ public partial class Usuario
     public string? ImagemUsuario { get; set; }
 
     public bool Excluido { get; set; }
-
-    public int? IdAdministrador { get; set; }
 
     public virtual ICollection<FavoritoAlbum> FavoritoAlbum { get; set; } = new List<FavoritoAlbum>();
 
