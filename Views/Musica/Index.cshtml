@@ -1,0 +1,174 @@
+@{
+    ViewData["Title"] = "Musica";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/musica.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+
+    <div class="caixas-conteudo">
+
+        <div class="musica-principal">
+
+            <div class="capa">
+                <img src="../imgs/musica_recomenda-Largado_as_tracas.png" alt="">
+            </div>
+
+            <div class="album">
+                <div class="infos-album">
+                    <p class="tipo">Música</p>
+                    <h3>Largado as traças</h3>
+                    <p class="detalhes">
+                        <span>Nicolas e Guilherme</span>
+                        <span>2026</span>
+                        <span>4 minutos</span>
+                    </p>
+                </div>
+
+                <div class="infos-icones">
+                    <i class="fa-solid fa-play"></i>
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-regular fa-circle-down"></i>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="recomendacoes">
+
+            <div class="rec-cima">
+
+                <div class="titulo">
+                    <div class="titulo-texto">
+                        <h2>Recomendações</h2>
+                    </div>
+                </div>
+                <div class="cima">
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/musica_recomenda-O_nosso_santo.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>O Nosso Santo Bateu</h3>
+                            <p>Matheus e Kauan</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/novidades_semana-Te_esperando.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Te Esperando</h3>
+                            <p>Luan Santana</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/novidades_semana-Medo_bobo.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Medo Bobo</h3>
+                            <p>Maiara e Maraísa</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/musica_recomenda-Anti-amor.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Anti-Amor</h3>
+                            <p>Gustavo Mioto</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/musica_recomenda-Esqueca-me.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Esqueça-me</h3>
+                            <p>Marília Mendonça</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="outras-doartista">
+
+                <div class="titulo">
+                    <div class="titulo-texto">
+                        <h2>Outras do Artista</h2>
+                    </div>
+                </div>
+
+                <div class="baixo">
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/image 163.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Cadeira Cativa</h3>
+                            <p>Zé Neto e Cristiano</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/image 164.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Sonha Comigo</h3>
+                            <p>Zé Neto e Cristiano</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/image 165.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Whisky e Gelo</h3>
+                            <p>Zé Neto e Cristiano</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/musica_recomenda-Largado_as_tracas.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Ontem Era Eu</h3>
+                            <p>Zé Neto e Cristiano</p>
+                        </div>
+                    </div>
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="../imgs/image 166.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Alô Ambev</h3>
+                            <p>Zé Neto e Cristiano</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <partial name="_Rodape" />
+</main>
+
+<partial name="_Player" />
