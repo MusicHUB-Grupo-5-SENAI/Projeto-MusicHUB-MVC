@@ -1,5 +1,11 @@
 /*  MAIN */
 
+.layout-login {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 .conteudo {
     height: 90vh;
     display: flex;
@@ -186,17 +192,13 @@ input,
 .botao-google {
     border: 1px solid var(--vermelho);
     color: #fff;
-
     font-size: 1.2em;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 20px;
-
+    white-space: nowrap; 
     transition: transform 0.2s;
-
     box-shadow: 0 2px 2px var(--vermelho);
 }
 
