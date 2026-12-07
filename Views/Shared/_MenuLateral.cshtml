@@ -11,7 +11,9 @@
             <a asp-controller="Home" asp-action="Explore"
                class="@(controllerAtual == "Home" && actionAtual == "Explore" ? "ativo" : "")"><i
                 class="fa-regular fa-compass"></i></a>
-                <a href="~/favoritos/favoritos.html"><i class="fa-regular fa-heart"></i></a>
+                <a asp-controller="Home" asp-action="Favorito" 
+                class="@(controllerAtual == "Home" && actionAtual == "Favorito" ? "ativo" : "")"><i 
+                class="fa-regular fa-heart"></i></a>
                 <a asp-controller="Capsula" asp-action="Index"
                    class="@(controllerAtual == "Capsula" && actionAtual == "Index" ? "ativo" : "")"><img
                     src="~/imgs/musicas.svg" alt="Músicas"></a>
