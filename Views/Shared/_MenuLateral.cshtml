@@ -15,13 +15,15 @@
                 <a asp-controller="Capsula" asp-action="Index"
                    class="@(controllerAtual == "Capsula" && actionAtual == "Index" ? "ativo" : "")"><img
                     src="~/imgs/musicas.svg" alt="Músicas"></a>
-                </div>
+                    <a asp-controller="Estacoes" asp-action="Index"
+                       class="@(controllerAtual == "Estacoes" && actionAtual == "Index" ? "ativo" : "")"></a>
+                    </div>
 
-                <hr>
+                    <hr>
 
-                <div class="menu-grupo">
-                    <a href="~/configurações/conta.html"><img src="~/imgs/configuracoes.svg" alt="Configurações"></a>
-                    <a href="~/usuarios_nao_logados/naoLogado_home.html"><img src="~/imgs/sair.svg" alt="Sair"></a>
-                </div>
+                    <div class="menu-grupo">
+                        <a href="~/configurações/conta.html"><img src="~/imgs/configuracoes.svg" alt="Configurações"></a>
+                        <a href="~/usuarios_nao_logados/naoLogado_home.html"><img src="~/imgs/sair.svg" alt="Sair"></a>
+                    </div>
 
-            </nav>
+                </nav>
