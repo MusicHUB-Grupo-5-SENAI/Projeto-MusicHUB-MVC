@@ -6,10 +6,15 @@ namespace Projeto_MusicHUB_MVC_1.Models;
 public partial class Artista
 {
     public int IdArtista { get; set; }
-
-    public string ImagemArtista { get; set; } = null!;
-
     public string NomeArtista { get; set; } = null!;
+
+    //+++
+    public string Email { get; set; } = null!;
+    public string SenhaHash { get; set; } = null!;
+    public DateTime DataCadastro { get; set; }
+    //+++
+    
+    public string ImagemArtista { get; set; } = null!;
 
     public int Seguidor { get; set; }
 

@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="~/css/listagem-usuarios.css">
 }
 
+<partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
 <main class="conteudo-listagem">
@@ -53,19 +54,12 @@
 
             @foreach (Usuario usuario in Model)
             {
-
                 var tipo = usuario.Administrador != null
                     ?"Administrador"
-                    : usuario.Artista != null
-                    ?"Artista"
-                    :"Usuario";
-
-                    @* Obtem as iniciais dos dois primeiros nomes do usuário em letras maiusculas
-                        Concat: junta as letras
-                        Split(' '): divide o nome em partes, utilizando o espaço como separador
-                        StringSplitOptions.RemoveEmptyEntries: ignora elementos vazios gerados por espaços consecutivos
-                        Take(2): Seleciona os dois primeiros nomes
-                        Select(n => n[0]): obtem a primeira letra de cada nome *@
+                    : usuario.Ouvinte != null
+                        ?"Ouvinte"
+                        :"Sem perfil";
+                    
 
                     var iniciais = string.Concat(
                         usuario.Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -79,14 +73,14 @@
                     <!-- NOME E FOTO -->
                     <div class="identificacao-usuario">
                         
-                        @* @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
+                        @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
                         {
                             <img class="foto-usuario" src="@Url.Content(usuario.CaminhoFoto)" alt="Foto do usuário" />
                         }
                         else
                         {
                             <div class="iniciais-usuario">@iniciais</div>
-                        } *@
+                        }
 
                         <p>@usuario.Nome</p>
 
@@ -96,7 +90,7 @@
                     <p class="email-usuario">@usuario.Email</p>
 
                     <!-- TIPO -->
-                    <p class="tipo-usuario">@tipo</p>
+                    <p class="tipo-usuario @(tipo == "Administrador" ? "administrador" : "")">@tipo</p>
 
                     <!-- STATUS -->
                     <div class="area-status">
