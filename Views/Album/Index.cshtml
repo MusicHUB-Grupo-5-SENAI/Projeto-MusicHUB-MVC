@@ -1,0 +1,165 @@
+@{
+    ViewData["Title"] = "Album";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tela-album.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+
+
+    <div class="caixas-conteudo">
+
+        <div class="musica-principal">
+
+            <div class="capa">
+                <img src="~/imgs/aside_direito-Sal_e_pimenta.png" alt="">
+            </div>
+
+            <div class="album">
+                <div class="infos-album">
+                    <p class="tipo">Album</p>
+                    <h3>Contradições</h3>
+                    <p class="detalhes">
+                        <span>Kayblack</span>
+                        <span>2023</span>
+                        <span>7 músicas, 17 min 50 s</span>
+                    </p>
+                </div>
+
+                <div class="infos-icones">
+                    <i class="fa-solid fa-play"></i>
+                    <i class="fa-solid fa-heart"></i>
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-regular fa-circle-down"></i>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="recomendacoes">
+            <div class="titulo">
+                <div class="titulo-texto">
+                    <span>#</span>
+                    <h2>Título</h2>
+                </div>
+                <div class="icone-relogio">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <hr> <!-- Linha de divisao -->
+
+            <div class="musicas-recomendadas">
+                <div class="musica-linha">
+                    <span class="numero">1</span>
+                    <div class="musica-textos">
+                        <strong>Desejos</strong>
+                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">2:08</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">2</span>
+                    <div class="musica-textos">
+                        <strong>Segredo</strong>
+                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">1:44</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">3</span>
+                    <div class="musica-textos">
+                        <strong>Preferida</strong>
+                        <span>Kayblack, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">2:10</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">4</span>
+                    <div class="musica-textos">
+                        <strong>Sal e Pimenta</strong>
+                        <span>Kayblack, Veigh, Vulgo FK, WEY, Nagalli</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">3:26</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">5</span>
+                    <div class="musica-textos">
+                        <strong>Superficial</strong>
+                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">2:16</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">6</span>
+                    <div class="musica-textos">
+                        <strong>Melhor Só</strong>
+                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">3:49</span>
+                </div>
+
+                <div class="musica-linha">
+                    <span class="numero">7</span>
+                    <div class="musica-textos">
+                        <strong>C'est la vie (Bônus)</strong>
+                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                    </div>
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="duracao">2:04</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="relacionados">
+        <h2 class="secao-titulo">RELACIONADOS AO <span>ARTISTA</span></h2>
+
+        <div class="cards-carrossel">
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Carnivoro.png" alt="">
+                <p class="card-nome">Carnivoro</p>
+                <span class="card-sub">Mc Jacaré, Mc Lele JP, Mc Negão Original & DJ Japa NK</span>
+            </div>
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
+                <p class="card-nome">Sorriso no rosto</p>
+                <span class="card-sub">Mc IG</span>
+            </div>
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
+                <p class="card-nome">Medo bobo</p>
+                <span class="card-sub">Maiara e Maraisa</span>
+            </div>
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
+                <p class="card-nome">Te esperando</p>
+                <span class="card-sub">Luan santana</span>
+            </div>
+        </div>
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
