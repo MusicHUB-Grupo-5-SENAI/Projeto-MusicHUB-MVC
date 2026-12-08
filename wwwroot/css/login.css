@@ -1,9 +1,9 @@
 /*  MAIN */
 
-.layout-login {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+.layout {
+    display: block;
+    height: auto;
+    padding: 0;
 }
 
 .conteudo {
