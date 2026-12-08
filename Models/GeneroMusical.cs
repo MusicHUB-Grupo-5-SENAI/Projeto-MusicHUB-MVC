@@ -9,9 +9,9 @@ public partial class GeneroMusical
 
     public string Nome { get; set; } = null!;
 
-    public virtual ICollection<ArtistaGeneroMusical> ArtistaGeneroMusical { get; set; } = new List<ArtistaGeneroMusical>();
+    public virtual ICollection<Artista> IdArtista { get; set; } = new List<Artista>();
 
-    public virtual ICollection<EstacaoGeneroMusical> EstacaoGeneroMusical { get; set; } = new List<EstacaoGeneroMusical>();
+    public virtual ICollection<Estacao> IdEstacao { get; set; } = new List<Estacao>();
 
-    public virtual ICollection<MusicaGeneroMusical> MusicaGeneroMusical { get; set; } = new List<MusicaGeneroMusical>();
+    public virtual ICollection<Musica> IdMusica { get; set; } = new List<Musica>();
 }
