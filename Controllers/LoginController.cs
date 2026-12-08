@@ -31,9 +31,14 @@ public class LoginController : Controller
     {
         if (!ModelState.IsValid) return View(model);
 
-        // 1) Tenta como usuário (e-mail, não excluído)
+        // 1) Busca o usuário ativo (não excluído) pelo e-mail ou pelo NIF (caso seja administrador)
         var usuario = await _context.Usuario
-            .FirstOrDefaultAsync(u => u.Email == model.Identificador && !u.Excluido);
+            .Include(u => u.Administrador)
+            .Include(u => u.Ouvinte)
+            .FirstOrDefaultAsync(u =>
+                !u.Excluido &&
+                (u.Email == model.Identificador ||
+                 (u.Administrador != null && u.Administrador.Nif == model.Identificador)));
 
         if (usuario != null)
         {
@@ -43,39 +48,22 @@ public class LoginController : Controller
             {
                 if (r == PasswordVerificationResult.SuccessRehashNeeded)
                 {
-                    if (r == PasswordVerificationResult.SuccessRehashNeeded)
-                    {
-                        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
-                        await _context.SaveChangesAsync();
-
-                        await Autenticar(usuario.IdUsuario, usuario.Nome, "Usuario");
-                        return RedirectToAction("Index", "Home");
-                    }
+                    usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
+                    await _context.SaveChangesAsync();
                 }
-            }
-        }
 
-        else
-        {
-            // 2) Não achou usuário: tenta como administrador (LoginAdm)
-            var adm = await _context.Administrador
-                .FirstOrDefaultAsync(a => a.LoginAdm == model.Identificador);
+                // 2) Define o papel conforme o perfil vinculado ao Usuario
+                string papel = usuario.Administrador != null ? "Administrador" : "Ouvinte";
 
-            if (adm != null)
-            {
-                var r = _passwordHasher.VerifyHashedPassword(new Usuario(), adm.SenhaHash, model.Senha);
-
-                if (r != PasswordVerificationResult.Failed)
-                {
-                    await Autenticar(adm.IdAdministrador, adm.LoginAdm, "Administrador");
-                    return RedirectToAction("Index", "Home");
-                }
+                await Autenticar(usuario.IdUsuario, usuario.Nome, papel);
+                return RedirectToAction("Index", "Home");
             }
         }
 
         ModelState.AddModelError("", "Login ou senha inválidos.");
         return View(model);
     }
+
     private async Task Autenticar(int id, string nome, string papel)
     {
         var claims = new List<Claim>

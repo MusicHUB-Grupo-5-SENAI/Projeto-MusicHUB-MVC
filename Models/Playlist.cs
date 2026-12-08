@@ -13,13 +13,9 @@ public partial class Playlist
 
     public string ImagemPlaylist { get; set; } = null!;
 
-    public int QtdeMusica { get; set; }
+    public int IdOuvinte { get; set; }
 
-    public int DuracaoSegundos { get; set; }
+    public virtual Ouvinte IdOuvinteNavigation { get; set; } = null!;
 
-    public int IdUsuario { get; set; }
-
-    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
-
-    public virtual ICollection<PlaylistMusica> PlaylistMusica { get; set; } = new List<PlaylistMusica>();
+    public virtual ICollection<Musica> IdMusica { get; set; } = new List<Musica>();
 }
