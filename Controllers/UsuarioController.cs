@@ -54,24 +54,11 @@ public class UsuarioController : Controller
             ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
         }
 
-        // valida campos específicos de aluno // *******************************************************************
+        // valida campos específicos de aluno
         if(model.TipoUsuario == "Ouvinte")
         {
             // valida se o campo está vazio ou se possui espaços em branco
-            if(string.IsNullOrWhiteSpace(model.Matricula)) 
-            {
-                ModelState.AddModelError("Matricula", "Informe a matrícula.");
-            }
-            else
-            {
-                bool matriculaExiste = await _context.Aluno.AnyAsync(a => a.Matricula == model.Matricula);
-
-                if(matriculaExiste)
-                {
-                    ModelState.AddModelError("Matricula", "Esta matrícula já está cadastrada.");
-                }
-            }
-
+            
             if(!model.DataNascimento.HasValue)
             {
                 ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
