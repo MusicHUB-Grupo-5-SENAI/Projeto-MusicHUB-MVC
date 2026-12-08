@@ -1,4 +1,4 @@
-@using Microsoft.AspNetCore.Http.Timeouts
+@using Projeto_MusicHUB_MVC_1.Models
 @model List<Usuario>
 
 @{
@@ -40,13 +40,11 @@
 
         <!-- CABEÇALHO -->
         <div class="cabecalho-lista">
-
             <p>Nome</p>
             <p>E-mail</p>
             <p>Tipo</p>
             <p>Status</p>
             <p>Ações</p>
-
         </div>
 
         <!-- LISTAGEM -->
@@ -55,27 +53,25 @@
             @foreach (Usuario usuario in Model)
             {
                 var tipo = usuario.Administrador != null
-                    ?"Administrador"
+                    ? "Administrador"
                     : usuario.Ouvinte != null
-                        ?"Ouvinte"
-                        :"Sem perfil";
-                    
+                        ? "Ouvinte"
+                        : "Sem perfil";
 
-                    var iniciais = string.Concat(
-                        usuario.Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                        .Take(2)
-                        .Select(n => n[0])
-                    ).ToUpper();
-                    
+                var iniciais = string.Concat(
+                    usuario.Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                    .Take(2)
+                    .Select(n => n[0])
+                ).ToUpper();
 
                 <article class="usuario">
 
                     <!-- NOME E FOTO -->
                     <div class="identificacao-usuario">
-                        
-                        @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
+
+                        @if (!string.IsNullOrWhiteSpace(usuario.ImagemUsuario))
                         {
-                            <img class="foto-usuario" src="@Url.Content(usuario.CaminhoFoto)" alt="Foto do usuário" />
+                            <img class="foto-usuario" src="@Url.Content(usuario.ImagemUsuario)" alt="Foto do usuário" />
                         }
                         else
                         {
@@ -94,7 +90,7 @@
 
                     <!-- STATUS -->
                     <div class="area-status">
-                        @if(usuario.Excluido == true)
+                        @if (usuario.Excluido == true)
                         {
                             <span class="status-usuario inativo">Inativo</span>
                         }
@@ -102,8 +98,6 @@
                         {
                             <span class="status-usuario ativo">Ativo</span>
                         }
-
-
                     </div>
 
                     <!-- AÇÕES -->
@@ -114,19 +108,15 @@
                         </a>
 
                         <form asp-controller="Usuario" asp-action="Excluir" asp-route-id="@usuario.IdUsuario" method="post">
-
                             <button type="submit" class="botao-acao botao-excluir" disabled="@(usuario.Excluido == true)" onclick="return confirm('Deseja realmente excluir esse usuário?')">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
-
                         </form>
 
                     </div>
 
                 </article>
-                
             }
-
 
         </div>
 

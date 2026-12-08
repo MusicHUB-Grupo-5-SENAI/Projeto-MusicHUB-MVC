@@ -7,12 +7,11 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/formulario-usuario.css"> @*************************************@
+    <link rel="stylesheet" href="~/css/formulario-usuario.css">
 }
 
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
-
 
 <main class="conteudo-listagem">
 
@@ -21,10 +20,8 @@
         <p>Preencha as informações para cadastrar um novo usuário</p>
     </section>
 
-
     <section class="card-listagem">
-        
-        @* enctype="multipart/form-data": permite o envio de arquivos junto aos demais dados do formulário. *@
+
         <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data" class="formulario-usuario">
 
             <!-- FOTO -->
@@ -38,8 +35,6 @@
 
                 </label>
 
-                 @* type="file": permite selecionar um arquivo do dispositivo.
-                 accept: indica quais extensões de arquivos devem ser aceitas pelo seletor de arquivos. *@
                 <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
 
                 <span asp-validation-for="Foto" class="mensagem-erro"></span>
@@ -56,7 +51,7 @@
             <!-- NOME -->
             <div class="campo-formulario campo-nome">
 
-                <label for="Nome">Nome completo</label>
+                <label asp-for="Nome">Nome completo</label>
                 <input asp-for="Nome" placeholder="Ex.: Luiz Gustavo...">
                 <span asp-validation-for="Nome" class="mensagem-erro"></span>
 
@@ -74,9 +69,9 @@
             <!-- SENHA -->
             <div class="campo-formulario">
 
-                <label asp-for="SenhaHash">Senha</label>
-                <input asp-for="SenhaHash" type="password" placeholder="Informe a senha">
-                <span asp-validation-for="SenhaHash" class="mensagem-erro"></span>
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" type="password" placeholder="Informe a senha">
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
             </div>
 
@@ -123,12 +118,12 @@
             </div>
 
             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
-            
+
             <!-- BOTÃO -->
             <div class="area-botao">
                 <button type="submit" class="botao-cadastrar">Cadastrar</button>
             </div>
-            
+
         </form>
 
     </section>
