@@ -22,7 +22,8 @@
 
     <section class="card-listagem">
 
-        <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data" class="formulario-usuario">
+        <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              class="formulario-usuario">
 
             <!-- FOTO -->
             <div class="area-foto">
@@ -58,21 +59,17 @@
             </div>
 
             <!-- E-MAIL -->
-            <div class="campo-formulario">
-
+            <div class="campo-formulario campo-acesso">
                 <label asp-for="Email">E-mail</label>
-                <input asp-for="Email" type="email" placeholder="Ex.: Luiz.gustavo@email.com">
+                <input asp-for="Email" type="email" placeholder="Ex.: email@email.com">
                 <span asp-validation-for="Email" class="mensagem-erro"></span>
-
             </div>
 
             <!-- SENHA -->
-            <div class="campo-formulario">
-
+            <div class="campo-formulario campo-acesso">
                 <label asp-for="Senha">Senha</label>
                 <input asp-for="Senha" type="password" placeholder="Informe a senha">
                 <span asp-validation-for="Senha" class="mensagem-erro"></span>
-
             </div>
 
             <!-- TIPO DE USUÁRIO -->
@@ -84,6 +81,7 @@
                     <option value="">Selecione o tipo de usuário</option>
                     <option value="Ouvinte">Ouvinte</option>
                     <option value="Administrador">Administrador</option>
+                    <option value="Artista">Artista</option>
                 </select>
 
                 <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
@@ -91,7 +89,7 @@
             </div>
 
             <!-- CELULAR -->
-            <div class="campo-formulario campo-aluno">
+            <div class="campo-formulario campo-ouvinte">
 
                 <label asp-for="Celular">Celular</label>
                 <input asp-for="Celular" type="tel" placeholder="Ex.: (11) 99999-9999">
@@ -100,7 +98,7 @@
             </div>
 
             <!-- DATA DE NASCIMENTO -->
-            <div class="campo-formulario campo-aluno">
+            <div class="campo-formulario campo-ouvinte">
 
                 <label asp-for="DataNascimento">Data de nascimento</label>
                 <input asp-for="DataNascimento" type="date">
@@ -117,6 +115,12 @@
 
             </div>
 
+            <div class="campo-formulario campo-artista">
+                <label asp-for="Nacionalidade">Nacionalidade</label>
+                <input asp-for="Nacionalidade" placeholder="Informe a nacionalidade">
+                <span asp-validation-for="Nacionalidade" class="mensagem-erro"></span>
+            </div>
+
             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
 
             <!-- BOTÃO -->
@@ -128,4 +132,10 @@
 
     </section>
 
+    <partial name="_Rodape" />
+
 </main>
+
+@section Scripts {
+    <script src="~/js/cadastro-usuario.js"></script>
+}

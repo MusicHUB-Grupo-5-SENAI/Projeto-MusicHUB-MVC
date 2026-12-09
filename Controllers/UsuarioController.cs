@@ -34,35 +34,120 @@ public class UsuarioController : Controller
         return View(new CadastrarUsuarioViewModel());
     }
 
+
     [HttpPost]
     public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
     {
-        if (model.TipoUsuario != "Ouvinte" && model.TipoUsuario != "Administrador")
+        // Verifica se o tipo selecionado é válido
+        if (model.TipoUsuario != "Ouvinte" &&
+            model.TipoUsuario != "Administrador" &&
+            model.TipoUsuario != "Artista")
         {
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
+            return View(model);
         }
 
-        bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
-
-        if (emailExiste)
+        // CADASTRO DE ARTISTA MUSICAL
+        // O artista não é um usuário do sistema.
+        if (model.TipoUsuario == "Artista")
         {
-            ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            if (string.IsNullOrWhiteSpace(model.Nacionalidade))
+            {
+                ModelState.AddModelError(
+                    "Nacionalidade",
+                    "Informe a nacionalidade do artista."
+                );
+            }
+            else if (model.Nacionalidade.Length > 50)
+            {
+                ModelState.AddModelError(
+                    "Nacionalidade",
+                    "A nacionalidade deve possuir no máximo 50 caracteres."
+                );
+            }
+
+            // A coluna Nome da tabela Artista aceita até 50 caracteres.
+            if (model.Nome.Length > 50)
+            {
+                ModelState.AddModelError(
+                    "Nome",
+                    "O nome do artista deve possuir no máximo 50 caracteres."
+                );
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            Artista artista = new Artista
+            {
+                Nome = model.Nome,
+                Nacionalidade = model.Nacionalidade!
+            };
+
+            _context.Artista.Add(artista);
+
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Artista musical cadastrado com sucesso!";
+
+            return RedirectToAction(nameof(Cadastrar));
         }
 
-        // Valida campos específicos de ouvinte
+        // A PARTIR DAQUI, O CADASTRO É DE USUÁRIO
+        if (string.IsNullOrWhiteSpace(model.Email))
+        {
+            ModelState.AddModelError("Email", "Informe o e-mail.");
+        }
+        else if (!new System.ComponentModel.DataAnnotations.EmailAddressAttribute()
+            .IsValid(model.Email))
+        {
+            ModelState.AddModelError("Email", "Informe um e-mail válido.");
+        }
+        else
+        {
+            bool emailExiste = await _context.Usuario
+                .AnyAsync(u => u.Email == model.Email);
+
+            if (emailExiste)
+            {
+                ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Senha))
+        {
+            ModelState.AddModelError("Senha", "Informe a senha.");
+        }
+        else if (model.Senha.Length < 6)
+        {
+            ModelState.AddModelError(
+                "Senha",
+                "A senha deve possuir pelo menos 6 caracteres."
+            );
+        }
+
+        // Valida campos específicos do ouvinte
         if (model.TipoUsuario == "Ouvinte")
         {
             if (!model.DataNascimento.HasValue)
             {
-                ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
+                ModelState.AddModelError(
+                    "DataNascimento",
+                    "Informe a data de nascimento."
+                );
             }
             else if (model.DataNascimento.Value >= DateOnly.FromDateTime(DateTime.Today))
             {
-                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida.");
+                ModelState.AddModelError(
+                    "DataNascimento",
+                    "Data de nascimento inválida."
+                );
             }
         }
 
-        // Valida os campos específicos do administrador
+        // Valida campos específicos do administrador
         if (model.TipoUsuario == "Administrador")
         {
             if (string.IsNullOrWhiteSpace(model.NIF))
@@ -71,11 +156,15 @@ public class UsuarioController : Controller
             }
             else
             {
-                bool nifExiste = await _context.Administrador.AnyAsync(a => a.Nif == model.NIF);
+                bool nifExiste = await _context.Administrador
+                    .AnyAsync(a => a.Nif == model.NIF);
 
                 if (nifExiste)
                 {
-                    ModelState.AddModelError("NIF", "Este NIF já está cadastrado.");
+                    ModelState.AddModelError(
+                        "NIF",
+                        "Este NIF já está cadastrado."
+                    );
                 }
             }
         }
@@ -85,7 +174,10 @@ public class UsuarioController : Controller
         {
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
-            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+            string[] extensoesPermitidas =
+            {
+            ".jpg", ".jpeg", ".png", ".webp"
+        };
 
             if (!extensoesPermitidas.Contains(extensao))
             {
@@ -93,12 +185,12 @@ public class UsuarioController : Controller
             }
         }
 
-        // Verifica se existem erros de validação
         if (!ModelState.IsValid)
         {
             return View(model);
         }
 
+        // Cria o usuário
         Usuario usuario = new Usuario
         {
             Nome = model.Nome,
@@ -107,12 +199,19 @@ public class UsuarioController : Controller
             Excluido = false
         };
 
-        // Gera o hash da senha
-        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
+        usuario.SenhaHash = _passwordHasher.HashPassword(
+            usuario,
+            model.Senha
+        );
 
+        // Salva a foto do usuário, se houver
         if (model.Foto != null)
         {
-            var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+            var pasta = Path.Combine(
+                _environment.WebRootPath,
+                "imgs",
+                "usuarios"
+            );
 
             Directory.CreateDirectory(pasta);
 
@@ -125,11 +224,9 @@ public class UsuarioController : Controller
                 await model.Foto.CopyToAsync(stream);
             }
 
-            // Define o caminho da foto no banco de dados (coluna ImagemUsuario)
             usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
         }
 
-        // Adiciona o usuário ao contexto
         _context.Usuario.Add(usuario);
 
         // Cria o registro específico do ouvinte
@@ -157,13 +254,13 @@ public class UsuarioController : Controller
             _context.Administrador.Add(administrador);
         }
 
-        // Salva o usuário e seu respectivo perfil (adm ou ouvinte)
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
 
         return RedirectToAction("Index");
     }
+
 
     [HttpGet]
     public async Task<IActionResult> Index(string? busca, string? tipoUsuario, bool? excluido)
