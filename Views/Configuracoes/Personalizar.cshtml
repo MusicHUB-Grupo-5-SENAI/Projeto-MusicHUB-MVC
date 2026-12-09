@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Configurações";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/configuracoes.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+
+    <div class="configuracoes">
+        <h1 class="configuracoes-titulos">Configurações</h1>
+
+        <nav class="configuracoes-aba">
+            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba">Conta</a>
+            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">Informações</a>
+            <a href="#" class="item-aba-ativa">Personalizar perfil</a>
+        </nav>
+
+        <hr class="divisao" />
+    </div>
+
+    <div class="grid-alterar-foto">
+        <h1 class="configuracoes-titulo">Alterar foto de perfil</h1>
+        <span></span>
+        <p class="configuracoes-subtitulo">Altere a sua foto de perfil.</p>
+        <button><img src="../imgs/editar-foto.png" alt=""></button>
+    </div>
+
+    <h1 class="configuracoes-titulo">Alterar nome de usuário</h1>
+    <div class="grid-alterar-nome">
+        <p class="configuracoes-subtitulo">Altere o seu nome de usuário.</p>
+        <button class="botao-configuracoes">Alterar nome</button>
+    </div>
+
+    <h1 class="configuracoes-titulo">Privacidade do perfil</h1>
+    <div class="grid-privacidade">
+        <p class="configuracoes-subtitulo">Altere a privacidade da sua conta.</p>
+        <button class="botao-configuracoes">Pública
+            <img src="../imgs/seta-baixo.svg" alt="">
+        </button>
+    </div>
+
+    <h1 class="configuracoes-titulo">Status</h1>
+    <div class="grid-status">
+        <p class="configuracoes-subtitulo">alterne o Status do seu perfil.</p>
+        <button class="botao-configuracoes">Online
+            <img src="../imgs/seta-baixo.svg" alt="">
+        </button>
+    </div>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
