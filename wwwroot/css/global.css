@@ -305,12 +305,13 @@ button:hover {
 
 .menu-lateral-esquerdo a:hover,
 .menu-lateral-esquerdo a.ativo,
-.menu-lateral-esquerdo button:hover { 
-  opacity: 1; 
-  transform: scale(1.1); 
+.menu-lateral-esquerdo button:hover {
+  opacity: 1;
+  transform: scale(1.1);
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
+/* Tamanho padrão de todas as imagens do menu */
 .menu-lateral-esquerdo a img,
 .menu-lateral-esquerdo button img {
   width: 30px;
@@ -318,9 +319,20 @@ button:hover {
   object-fit: contain;
 }
 
-.menu-lateral-esquerdo a img.icone-gestao {
+/* Ícones de gestão: cada um com seu tamanho */
+.menu-lateral-esquerdo a img.icone-usuario {
   width: 38px;
   height: 38px;
+}
+
+.menu-lateral-esquerdo a img.icone-musica {
+  width: 38px;
+  height: 38px;
+}
+
+.menu-lateral-esquerdo a img.icone-cards {
+  width: 32px;
+  height: 32px;
 }
 
 .menu-lateral-esquerdo hr {

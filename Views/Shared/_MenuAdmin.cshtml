@@ -34,16 +34,16 @@
     <div class="menu-grupo">
         <a asp-controller="Usuario" asp-action="Cadastrar" class="@(cadastrarUsuarioAtivo ? "ativo" : "")"
            title="Cadastrar usuário">
-            <img class="icone-gestao" src="~/imgs/cadastrar-usuario.svg" alt="Cadastrar usuários">
+            <img class="icone-gestao icone-usuario" src="~/imgs/cadastrar-usuario.svg" alt="Cadastrar usuário">
         </a>
 
         <a href="#" class="@(cadastrarArtistaAtivo ? "ativo" : "")" title="Cadastrar relacionados (em breve)">
-            <img class="icone-gestao" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar artista">
+            <img class="icone-gestao icone-musica" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar artista">
         </a>
 
         <a asp-controller="Usuario" asp-action="Index" class="@(listarUsuariosAtivo ? "ativo" : "")"
            title="Listar usuários">
-            <img class="icone-gestao" src="~/imgs/listar-usuarios.svg" alt="Listar usuários">
+            <img class="icone-gestao icone-cards" src="~/imgs/listar-usuarios.svg" alt="Listar usuários">
         </a>
     </div>
 
