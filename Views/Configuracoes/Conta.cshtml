@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Configurações";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/configuracoes.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+
+<main class="conteudo-principal">
+
+    <div class="configuracoes">
+        <h1 class="configuracoes-titulos">Configurações</h1>
+
+        <nav class="configuracoes-aba">
+            <a href="" class="item-aba-ativa">Conta</a>
+            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">Informações</a>
+            <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba">Personalizar perfil</a>
+        </nav>
+
+        <hr class="divisao" />
+    </div>
+
+    <div class="grid-seu-email">
+        <div class="email-colunas">
+            <h2 class="configuracoes-titulo">Seu E-Mail</h2>
+            <p class="configuracoes-subtitulo">Adicione mais um ou mude de E-Mail.</p>
+        </div>
+
+        <div class="email-colunas">
+            <button class="botao-configuracoes">Adicionar E-mail</button>
+            <div class="email-informacoes">
+                <span class="email-texto-transparente">E-Mails adicionados:</span>
+                <span class="email-texto">email@alunosenai2.com</span>
+            </div>
+        </div>
+
+        <div class="email-colunas">
+            <button class="botao-configuracoes">Alterar E-mail</button>
+            <div class="email-informacoes">
+                <span class="email-texto-transparente">E-Mail principal:</span>
+                <span class="email-texto">email@alunosenai.com</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="configuracoes-titulo">Sua senha</h2>
+    <div class="grid-senha">
+        <p class="configuracoes-subtitulo">Altere a sua senha atual (alteração permitida a cada 15 dias).</p>
+        <button class="botao-configuracoes">Alterar senha</button>
+    </div>
+
+    <h2 class="configuracoes-titulo">Idioma</h2>
+    <div class="grid-idiomas">
+        <p class="configuracoes-subtitulo">Escolha um idioma. As alterações são feitas instantaneamente.</p>
+        <button class="botao-configuracoes">Português(Brasil)
+            <img src="../imgs/seta-baixo.svg" alt="">
+        </button>
+    </div>
+
+    <h2 class="configuracoes-titulo">Plano plus</h2>
+    <div class="grid-plano-plus">
+        <p class="configuracoes-subtitulo">Promoção de 67% de desconto(5 dias restantes).</p>
+        <button class="botao-configuracoes">Assinar plano</button>
+    </div>
+
+    <h2 class="configuracoes-titulo">Sua(s) Conta(s)</h2>
+    <div class="grid-suas-contas">
+        <p class="configuracoes-subtitulo">Delete a sua conta ou escolha a conta logada nos E-Mails adicionados.
+        </p>
+        <button class="botao-configuracoes-preto">DELETAR CONTA</button>
+    </div>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
