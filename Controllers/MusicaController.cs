@@ -39,9 +39,16 @@ public class MusicaController : Controller
 
         if (User.IsInRole("Ouvinte") && int.TryParse(userIdClaim, out int idUsuario))
         {
-            ehFavorita = await _context.FavoritoMusica
+            var ouvinte = await _context.Ouvinte
                 .AsNoTracking()
-                .AnyAsync(fm => fm.IdUsuario == idUsuario && fm.IdMusica == id);
+                .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+            if (ouvinte != null)
+            {
+                ehFavorita = await _context.FavoritoMusica
+                    .AsNoTracking()
+                    .AnyAsync(fm => fm.IdOuvinte == ouvinte.IdOuvinte && fm.IdMusica == id);
+            }
         }
 
         var viewModel = new MusicaViewModel
@@ -52,7 +59,7 @@ public class MusicaController : Controller
             ArquivoMusica = musica.ArquivoMusica,
             AnoLancamento = musica.DataLancamento.Year,
             DataLancamentoFormatada = musica.DataLancamento.ToString("dd/MM/yyyy"),
-            DuracaoFormatada = DuracaoHelper.Formatar(musica.DuracaoSegundos),
+            DuracaoFormatada = DuracaoHelper.Musica(musica.DuracaoSegundos),
             IdAlbum = musica.IdAlbum,
             TituloAlbum = musica.IdAlbumNavigation?.TituloAlbum,
             EhFavorita = ehFavorita,
@@ -60,7 +67,7 @@ public class MusicaController : Controller
             {
                 IdArtista = a.IdArtista,
                 Nome = a.Nome,
-                Foto = a.Foto
+                Foto = string.IsNullOrEmpty(a.ImagemArtista) ? "imgs/artista-padrao.png" : a.ImagemArtista
             }).ToList(),
             Generos = musica.IdGeneroMusical.Select(g => g.Nome).ToList()
         };
