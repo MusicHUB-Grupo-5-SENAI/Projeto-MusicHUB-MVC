@@ -152,15 +152,10 @@ public class UsuarioController : Controller
             Excluido = false
         };
 
-<<<<<<< HEAD
-        // gera o hash da senha
-        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
-=======
         usuario.SenhaHash = _passwordHasher.HashPassword(
             usuario,
             model.Senha
         );
->>>>>>> develop
 
         // Salva a foto do usuário, se houver
         if (model.Foto != null)
@@ -182,26 +177,13 @@ public class UsuarioController : Controller
                 await model.Foto.CopyToAsync(stream);
             }
 
-<<<<<<< HEAD
-            // Define o caminho da foto no banco de dados
             usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
-
-=======
-            usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
->>>>>>> develop
         }
 
         _context.Usuario.Add(usuario);
 
-<<<<<<< HEAD
-// *******************************************************************************************************
-
-        // Cria o registro específico do ouvinte
-        if(model.TipoUsuario == "Ouvinte")
-=======
         // Cria o registro específico do ouvinte
         if (model.TipoUsuario == "Ouvinte")
->>>>>>> develop
         {
             Ouvinte ouvinte = new Ouvinte
             {
@@ -213,33 +195,18 @@ public class UsuarioController : Controller
             _context.Ouvinte.Add(ouvinte);
         }
 
-<<<<<<< HEAD
-
-        if(model.TipoUsuario == "Administrador")
-        {
-            Administrador administrador = new Administrador
-            {
-                IdAdministradorNavigation = usuario,
-=======
         // Cria o registro específico do administrador
         if (model.TipoUsuario == "Administrador")
         {
             Administrador administrador = new Administrador
             {
                 IdUsuarioNavigation = usuario,
->>>>>>> develop
                 Nif = model.NIF!
             };
 
             _context.Administrador.Add(administrador);
         }
 
-<<<<<<< HEAD
- // *******************************************************************************************************
-
-        // Salva o usuário e seu respectivo perfil (adm ou aluno)
-=======
->>>>>>> develop
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
@@ -261,13 +228,8 @@ public class UsuarioController : Controller
             consulta = consulta.Where(u =>
                 u.Nome.Contains(busca) ||
                 u.Email.Contains(busca) ||
-<<<<<<< HEAD
-                (u.Ouvinte != null && 
-                    u.Ouvinte.Celular.Contains(busca)) 
-=======
                 (u.Ouvinte != null && u.Ouvinte.Celular != null && u.Ouvinte.Celular.Contains(busca)) ||
                 (u.Administrador != null && u.Administrador.Nif.Contains(busca))
->>>>>>> develop
             );
         }
 
@@ -338,21 +300,12 @@ public class UsuarioController : Controller
             return NotFound();
         }
 
-<<<<<<< HEAD
-
-        var model = new EditarUsuarioViewModel 
-=======
         var model = new EditarUsuarioViewModel
->>>>>>> develop
         {
             IdUsuario = usuario.IdUsuario,
             Nome = usuario.Nome,
             Email = usuario.Email,
-<<<<<<< HEAD
-            CaminhoFoto = usuario.ImagemUsuario,
-=======
             ImagemUsuario = usuario.ImagemUsuario,
->>>>>>> develop
 
             TipoUsuario = usuario.Administrador != null
                 ? "Administrador"
@@ -383,13 +336,8 @@ public class UsuarioController : Controller
             ? "Administrador"
             : "Ouvinte";
 
-<<<<<<< HEAD
-        // Mantem o caminho da foto atual // *******************************************************************
-        model.CaminhoFoto = usuario.ImagemUsuario;
-=======
         // Mantém o caminho da foto atual
         model.ImagemUsuario = usuario.ImagemUsuario;
->>>>>>> develop
 
         bool emailExiste = await _context.Usuario
             .AnyAsync(a =>
@@ -424,11 +372,7 @@ public class UsuarioController : Controller
                 bool nifExiste = await _context.Administrador
                     .AnyAsync(a =>
                         a.Nif == model.NIF &&
-<<<<<<< HEAD
-                        a.IdAdministrador != model.IdUsuario);
-=======
                         a.IdUsuario != model.IdUsuario);
->>>>>>> develop
 
                 if (nifExiste)
                 {
@@ -437,11 +381,7 @@ public class UsuarioController : Controller
             }
         }
 
-<<<<<<< HEAD
-        if(model.Foto != null)
-=======
         if (model.Foto != null)
->>>>>>> develop
         {
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
@@ -462,13 +402,9 @@ public class UsuarioController : Controller
         usuario.Nome = model.Nome;
         usuario.Email = model.Email;
 
-        if (!string.IsNullOrWhiteSpace(model.SenhaHash))
+        if (!string.IsNullOrWhiteSpace(model.Senha))
         {
-<<<<<<< HEAD
-            usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
-=======
             usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
->>>>>>> develop
         }
 
         if (usuario.Ouvinte != null)
@@ -482,11 +418,7 @@ public class UsuarioController : Controller
             usuario.Administrador.Nif = model.NIF!;
         }
 
-<<<<<<< HEAD
-        if(model.Foto != null)
-=======
         if (model.Foto != null)
->>>>>>> develop
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
 
@@ -502,10 +434,6 @@ public class UsuarioController : Controller
             }
 
             usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
-<<<<<<< HEAD
-
-=======
->>>>>>> develop
         }
 
         await _context.SaveChangesAsync();
