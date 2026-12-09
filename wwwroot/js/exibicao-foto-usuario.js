@@ -7,6 +7,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const conteudoOriginal = campoFoto.innerHTML;
 
+    const formatosPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
     inputFoto.addEventListener("change", function () {
         const arquivo = this.files[0];
 
@@ -15,12 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const formatosPermitidos = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
-
         if (!formatosPermitidos.includes(arquivo.type)) {
             alert("Selecione uma imagem JPG, PNG ou WEBP.");
             this.value = "";
@@ -28,15 +28,28 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        if (arquivo.size > 5 * 1024 * 1024) {
+            alert("A imagem deve ter no máximo 5 MB.");
+            this.value = "";
+            campoFoto.innerHTML = conteudoOriginal;
+            return;
+        }
+
         const leitor = new FileReader();
 
-        leitor.onload = function (e) {
+        leitor.onload = function (evento) {
             campoFoto.innerHTML = `
                 <img
-                    src="${e.target.result}"
+                    src="${evento.target.result}"
                     class="foto-atual"
-                    alt="Pré-visualização da foto do usuário">
+                    alt="Pré-visualização da foto">
             `;
+        };
+
+        leitor.onerror = function () {
+            alert("Não foi possível carregar a imagem.");
+            inputFoto.value = "";
+            campoFoto.innerHTML = conteudoOriginal;
         };
 
         leitor.readAsDataURL(arquivo);
