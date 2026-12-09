@@ -1,3 +1,4 @@
+
 using System.ComponentModel.DataAnnotations;
 
 namespace Projeto_MusicHUB_MVC_1.ViewModels;
@@ -5,7 +6,7 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels;
 public class CadastrarUsuarioViewModel
 {
     [Required(ErrorMessage = "Informe o nome completo.")]
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "O nome deve possuir no máximo 100 caracteres.")]
     public string Nome { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Informe o e-mail.")]
@@ -13,7 +14,7 @@ public class CadastrarUsuarioViewModel
     [StringLength(150)]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Selecione o tipo de usuário.")]
+    [Required(ErrorMessage = "Selecione o tipo de cadastro.")]
     public string TipoUsuario { get; set; } = string.Empty;
 
     [StringLength(20)]
