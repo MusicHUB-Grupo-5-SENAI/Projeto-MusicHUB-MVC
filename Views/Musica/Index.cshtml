@@ -1,0 +1,106 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.MusicaViewModel
+
+@{
+    ViewData["Title"] = Model.NomeMusica;
+    var artistaPrincipal = Model.Artistas.FirstOrDefault();
+    var nomesArtistas = Model.Artistas.Any()
+        ? string.Join(", ", Model.Artistas.Select(a => a.Nome))
+        : "Artista Desconhecido";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/album.css" asp-append-version="true" />
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+    <section class="cabecalho-album">
+        <img src="@Url.Content(Model.ImagemMusica)" alt="Capa de @Model.NomeMusica" class="capa-album" />
+
+        <div class="info-album">
+            <span class="tipo-colecao">@(Model.IdAlbum.HasValue ? "FAIXA DE ÁLBUM" : "SINGLE")</span>
+            <h1>@Model.NomeMusica</h1>
+
+            <div class="metadados-album">
+                @if (artistaPrincipal != null)
+                {
+                    <img src="@Url.Content(artistaPrincipal.Foto)" alt="@artistaPrincipal.Nome" class="avatar-artista-mini" />
+                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@artistaPrincipal.IdArtista">
+                        @nomesArtistas
+                    </a>
+                }
+                else
+                {
+                    <span>@nomesArtistas</span>
+                }
+
+                <span>•</span>
+                <span>@Model.AnoLancamento</span>
+                <span>•</span>
+                <span>@Model.DuracaoFormatada</span>
+
+                @if (Model.IdAlbum.HasValue && !string.IsNullOrEmpty(Model.TituloAlbum))
+                {
+                    <span>•</span>
+                    <a asp-controller="Album" asp-action="Index" asp-route-id="@Model.IdAlbum.Value">
+                        Álbum: @Model.TituloAlbum
+                    </a>
+                }
+            </div>
+
+            @if (Model.Generos.Any())
+            {
+                <div class="generos-musica">
+                    <span>Gêneros: @string.Join(", ", Model.Generos)</span>
+                </div>
+            }
+
+            <div class="acoes-album">
+                <button type="button"
+                        class="btn-play-principal"
+                        data-audio="@Url.Content(Model.ArquivoMusica)"
+                        data-titulo="@Model.NomeMusica"
+                        data-artista="@nomesArtistas"
+                        data-capa="@Url.Content(Model.ImagemMusica)">
+                    <i class="fa-solid fa-play"></i> Reproduzir
+                </button>
+
+                @if (User.IsInRole("Ouvinte"))
+                {
+                    <button type="button"
+                            class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                            data-id-musica="@Model.IdMusica"
+                            title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+                        <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+                    </button>
+                }
+
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-controller="Musica" asp-action="Editar" asp-route-id="@Model.IdMusica" class="btn-admin">
+                        <i class="fa-solid fa-pen"></i> Editar
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="detalhes-faixa">
+        <h2>Ficha Técnica</h2>
+        <div class="lista-musicas">
+            <div class="item-musica">
+                <span class="numero-faixa">1</span>
+                <div class="info-faixa">
+                    <strong>@Model.NomeMusica</strong>
+                    <span>@nomesArtistas</span>
+                </div>
+                <span class="data-lancamento">@Model.DataLancamentoFormatada</span>
+                <span class="duracao-faixa">@Model.DuracaoFormatada</span>
+            </div>
+        </div>
+    </section>
+
+    <partial name="_Rodape" />
+</main>
