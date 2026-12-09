@@ -1,0 +1,22 @@
+using System.ComponentModel.DataAnnotations;
+using Projeto_MusicHUB_MVC_1.Models;
+
+namespace Projeto_MusicHUB_MVC_1.ViewModels;
+
+public class CadastrarArtistaViewModel
+{
+    [Required(ErrorMessage = "Informe o nome do artista.")]
+    [StringLength(50, ErrorMessage = "O nome do artista deve possuir no máximo 50 caracteres.")]
+    public string Nome { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Informe a nacionalidade do artista.")]
+    [StringLength(50, ErrorMessage = "A nacionalidade deve possuir no máximo 50 caracteres.")]
+    public string Nacionalidade { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Selecione a foto do artista.")]
+    public IFormFile? Foto { get; set; }
+
+    public List<int> GenerosSelecionados { get; set; } = new();
+
+    public List<GeneroMusical> GenerosDisponiveis { get; set; } = new();
+}
