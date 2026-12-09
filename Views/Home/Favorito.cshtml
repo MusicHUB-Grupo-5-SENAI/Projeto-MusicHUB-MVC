@@ -1,3 +1,5 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.HomeFavoritoViewModel
+
 @{
     ViewData["Title"] = "Favorito";
 }
@@ -6,255 +8,109 @@
     <link rel="stylesheet" href="~/css/favorito.css">
 }
 
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
 
+<!--! CONTEUDO PRINCIPAL (FAVORITOS) -->
+<main class="conteudo-principal">
 
+    <!--! PLAYLISTS -->
+    <section class="playlists">
+        <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
 
-
-    <partial name="_Cabecalho" />
-    <partial name="_MenuLateral" />
-
-    <!--! CONTEUDO PRINCIPAL (FAVORITOS) -->
-    <main class="conteudo-principal">
-
-        <!--! PLAYLISTS -->
-        <section class="playlists">
-            <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
-
-            <div class="playlist-grid">
-
-                <a href="../tela-playlist/tela-playlist.html">
+        <div class="playlist-grid">
+            @foreach (var playlist in Model.Playlists)
+            {
+                <a asp-controller="Playlist" asp-action="Index" asp-route-id="@playlist.IdPlaylist">
                     <article class="playlist-item">
-                        <img src="../imgs/Playlist.png" alt="Imagem dgit a playlist salva">
+                        <img src="@Url.Content("~/" + playlist.ImagemPlaylist.TrimStart('/'))" alt="@playlist.NomePlaylist">
                         <div class="playlist-info">
-                            <p>Playlist Maniezo</p>
+                            <p>@playlist.NomePlaylist</p>
                         </div>
                     </article>
                 </a>
+            }
+        </div>
+    </section>
 
-                <article class="playlist-item">
-                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
-                    <div class="playlist-info">
-                        <p>Playlist Guilherme</p>
-                    </div>
-                </article>
+    <!--! ARTISTAS -->
+    <section class="artistas-favoritos">
+        <h2 class="titulo-secao">ARTISTAS <span>FAVORITOS</span></h2>
 
-                <article class="playlist-item">
-                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
-                    <div class="playlist-info">
-                        <p>Playlist Nicolas</p>
-                    </div>
-                </article>
-
-                <article class="playlist-item">
-                    <img src="../imgs/Playlist.png" alt="Imagem da playlist salva">
-                    <div class="playlist-info">
-                        <p>Playlist Fabricio</p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!--! ARTISTAS -->
-        <section class="artistas-favoritos">
-            <h2 class="titulo-secao">ARTISTAS <span>FAVORITOS</span></h2>
-
-            <div class="artistas-grid">
-                <a href="../tela-artista/tela-artista.html">
+        <div class="artistas-grid">
+            @foreach (var artista in Model.ArtistasFavoritos)
+            {
+                <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
                     <article class="artista-item">
                         <div class="favorito-imagem">
                             <div class="favorito-icone-artista">
                                 <i class="fa-regular fa-heart"></i>
                             </div>
-                            <img src="../imgs/artistas-matuezao.png" alt="">
+                            <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
                         </div>
-    
-                        <p>Matue</p>
+
+                        <p>@artista.Nome</p>
                     </article>
                 </a>
+            }
+        </div>
+    </section>
 
-                <article class="artista-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone-artista">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/artistas-periclao_novo.png" alt="">
-                    </div>
+    <!--! MUSICAS -->
+    <section class="musicas-favoritas">
+        <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
 
-                    <p>Pericles</p>
-                </article>
-
-                <article class="artista-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone-artista">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/artistas-Marilia_Mendonca.png" alt="">
-                    </div>
-
-
-                    <p>Marilia Mendonça</p>
-                </article>
-
-                <article class="artista-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone-artista">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/artistas-Michael_Jackson.png" alt="">
-                    </div>
-
-                    <p>Michael Jackson</p>
-                </article>
-            </div>
-        </section>
-
-        <!--! MUSICAS -->
-        <section class="musicas-favoritas">
-            <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
-
-            <div class="musicas-grid">
-
-                <article class="musica-item">
-
+        <div class="musicas-grid">
+            @foreach (var musica in Model.MusicasFavoritas)
+            {
+                <article class="musica-item" data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
                     <div class="favorito-imagem">
                         <div class="favorito-icone">
                             <i class="fa-regular fa-heart"></i>
                         </div>
-                        <img src="../imgs/musica_recomenda-Vidinha_de_balada.png" alt="">
-                    </div>
-
-
-                    <div class="musica-info">
-                        <strong>Vidinha de Balada</strong>
-                        <p>Henrique & Juliano</p>
-                    </div>
-                </article>
-
-                <article class="musica-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/musica_recomenda-Cupido.png" alt="">
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
                     </div>
 
                     <div class="musica-info">
-                        <strong>Cupido</strong>
-                        <p>MC Hariel</p>
+                        <strong>@musica.NomeMusica</strong>
+                        <p>@(string.IsNullOrEmpty(musica.NomesArtistas) ? "Artista desconhecido" : musica.NomesArtistas)</p>
                     </div>
                 </article>
+            }
+        </div>
+    </section>
 
-                <article class="musica-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/musica_recomenda-Backstage.png" alt="">
-                    </div>
+    <!--! ALBUNS -->
+    <section class="albuns-favoritos">
+        <h2 class="titulo-secao">ÁLBUNS <span>FAVORITOS</span></h2>
 
-
-                    <div class="musica-info">
-                        <strong>BACKSTAGE</strong>
-                        <p>Matuê, Azul Wynter, BNYX, Bryan Yepes</p>
-                    </div>
-                </article>
-
-                <article class="musica-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/musica_recomenda-Artista_generico.png" alt="">
-                    </div>
-
-
-                    <div class="musica-info">
-                        <strong>Artista Genérico</strong>
-                        <p>Veigh, Supernova Ent</p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!--! ALBUNS -->
-        <section class="albuns-favoritos">
-            <h2 class="titulo-secao">ÁLBUNS <span>FAVORITOS</span></h2>
-
-            <div class="albuns-grid">
-
-                <a href="../tela-album/tela-album.html">
+        <div class="albuns-grid">
+            @foreach (var album in Model.AlbunsFavoritos)
+            {
+                <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
                     <article class="albun-item">
                         <div class="favorito-imagem">
                             <div class="favorito-icone">
                                 <i class="fa-regular fa-heart"></i>
                             </div>
-                            <img src="../imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))" alt="@album.TituloAlbum">
                         </div>
 
-
                         <div class="albun-info">
-                            <strong>Contradições</strong>
-                            <p>Kayblack</p>
+                            <strong>@album.TituloAlbum</strong>
+                            <p>@(string.IsNullOrEmpty(album.NomesArtistas) ? "Artista desconhecido" : album.NomesArtistas)</p>
                         </div>
                     </article>
                 </a>
-                    
-                <article class="albun-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
-                    </div>
+            }
+        </div>
+    </section>
 
+    <partial name="_Rodape"/>
 
-                    <div class="albun-info">
-                        <strong>Sorriso no rosto</strong>
-                        <p>Mc IG</p>
-                    </div>
-                </article>
+</main>
 
-                <article class="albun-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/novidades_semana-Medo_bobo.png" alt="">
-                    </div>
-
-
-                    <div class="albun-info">
-                        <strong>Medo bobo</strong>
-                        <p>Maiara e Maraisa</p>
-                    </div>
-                </article>
-
-                <article class="albun-item">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="../imgs/novidades_semana-Te_esperando.png" alt="">
-                    </div>
-
-
-                    <div class="albun-info">
-                        <strong>Te esperando</strong>
-                        <p>Luan Santana</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <partial name="_Rodape"/>
-
-    </main>
-
-    <partial name="_Player" />
-
-
+<partial name="_Player" />
 
 @section Scripts {
     <script src="~/js/favorito.js"></script>
