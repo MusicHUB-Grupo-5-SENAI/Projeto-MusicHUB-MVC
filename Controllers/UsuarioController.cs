@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Projeto_Bibliotec_MVC.ViewModels;
 using Projeto_MusicHUB_MVC_1.Data;
 using Projeto_MusicHUB_MVC_1.Models;
 using Projeto_MusicHUB_MVC_1.ViewModels;
@@ -121,7 +122,7 @@ public class UsuarioController : Controller
         };
 
         // gera o hash da senha
-        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
+        usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
 
         if(model.Foto != null)
         {
@@ -154,38 +155,41 @@ public class UsuarioController : Controller
             }
 
             // Define o caminho da foto no banco de dados
-            usuario.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo; // *******************************************************************
+            usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
 
         }
 
         // adiciona o usuário ao contexto
         _context.Usuario.Add(usuario);
 
-        // Cria o registro específico do aluno // *******************************************************************
-        if(model.TipoUsuario == "Aluno")
+// *******************************************************************************************************
+
+        // Cria o registro específico do ouvinte
+        if(model.TipoUsuario == "Ouvinte")
         {
             Ouvinte ouvinte = new Ouvinte
             {
                 IdOuvinteNavigation = usuario,
                 Celular = model.Celular,
-                DataNascimento = model.DataNascimento!.Value,
-                EmailVerificado = false
+                DataNascimento = model.DataNascimento!.Value
             };
 
             _context.Ouvinte.Add(ouvinte);
         }
 
-        if(model.TipoUsuario == "Administrador") // *******************************************************************
+
+        if(model.TipoUsuario == "Administrador")
         {
             Administrador administrador = new Administrador
             {
                 IdAdministradorNavigation = usuario,
-                NIF = model.NIF!,
-                NivelAcesso = 1
+                Nif = model.NIF!
             };
 
             _context.Administrador.Add(administrador);
         }
+
+ // *******************************************************************************************************
 
         // Salva o usuário e seu respectivo perfil (adm ou aluno)
         await _context.SaveChangesAsync();
@@ -218,7 +222,7 @@ public class UsuarioController : Controller
                 u.Nome.Contains(busca) ||
                 u.Email.Contains(busca) ||
                 (u.Ouvinte != null && 
-                    u.Ouvinte.Celular.Nome.Contains(busca)) 
+                    u.Ouvinte.Celular.Contains(busca)) 
             );
         }
 
@@ -297,12 +301,12 @@ public class UsuarioController : Controller
         }
 
 
-        var model = new EditarUsuarioViewModel // *******************************************************************
+        var model = new EditarUsuarioViewModel 
         {
             IdUsuario = usuario.IdUsuario,
             Nome = usuario.Nome,
             Email = usuario.Email,
-            CaminhoFoto = usuario.CaminhoFoto,
+            CaminhoFoto = usuario.ImagemUsuario,
 
             TipoUsuario = usuario.Administrador != null
                 ? "Administrador"
@@ -310,7 +314,7 @@ public class UsuarioController : Controller
 
             Celular = usuario.Ouvinte?.Celular,
             DataNascimento = usuario.Ouvinte?.DataNascimento,
-            NIF = usuario.Administrador?.NIF
+            NIF = usuario.Administrador?.Nif
         };
 
         return View(model);
@@ -334,7 +338,7 @@ public class UsuarioController : Controller
             : "Ouvinte";
 
         // Mantem o caminho da foto atual // *******************************************************************
-        model.CaminhoFoto = usuario.CaminhoFoto;
+        model.CaminhoFoto = usuario.ImagemUsuario;
 
         bool emailExiste = await _context.Usuario
                     .AnyAsync(a =>
@@ -369,7 +373,7 @@ public class UsuarioController : Controller
             {
                 bool nifExiste = await _context.Administrador
                     .AnyAsync(a =>
-                        a.NIF == model.NIF &&
+                        a.Nif == model.NIF &&
                         a.IdAdministrador != model.IdUsuario);
 
                 if (nifExiste)
@@ -379,7 +383,7 @@ public class UsuarioController : Controller
             }
         }
 
-        if(model.Foto != null) // *******************************************************************
+        if(model.Foto != null)
         {
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
@@ -400,9 +404,9 @@ public class UsuarioController : Controller
         usuario.Nome = model.Nome;
         usuario.Email = model.Email;
 
-        if (!string.IsNullOrWhiteSpace(model.Senha))
+        if (!string.IsNullOrWhiteSpace(model.SenhaHash))
         {
-            usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+            usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
         }
 
         if(usuario.Ouvinte != null)
@@ -413,10 +417,10 @@ public class UsuarioController : Controller
 
         if(usuario.Administrador != null)
         {
-            usuario.Administrador.NIF = model.NIF!;
+            usuario.Administrador.Nif = model.NIF!;
         }
 
-        if(model.Foto != null) // *******************************************************************
+        if(model.Foto != null)
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
 
@@ -433,7 +437,7 @@ public class UsuarioController : Controller
                 await model.Foto.CopyToAsync(stream);
             }
 
-            usuario.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo;
+            usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
 
         }
 

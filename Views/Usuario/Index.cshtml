@@ -73,9 +73,9 @@
                     <!-- NOME E FOTO -->
                     <div class="identificacao-usuario">
                         
-                        @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
+                        @if (!string.IsNullOrWhiteSpace(usuario.ImagemUsuario))
                         {
-                            <img class="foto-usuario" src="@Url.Content(usuario.CaminhoFoto)" alt="Foto do usuário" />
+                            <img class="foto-usuario" src="@Url.Content(usuario.ImagemUsuario)" alt="Foto do usuário" />
                         }
                         else
                         {
