@@ -4,7 +4,7 @@
 
         <i class="fa-solid fa-magnifying-glass"></i>
 
-        <input type="text" id="busca" name="busca" value="@ViewBag.Busca" placeholder="Buscar usuário por nome ou e-mail...">
+        <input type="text" id="busca" name="busca" value="@ViewBag.Busca" placeholder="Buscar por nome, e-mail, celular ou NIF...">
 
     </div>
 
@@ -36,16 +36,12 @@
 
                     <option value="">Todos</option>
 
-                    <option value="Artista" selected="@(ViewBag.TipoUsuario == "Artista")">
-                        Artista
+                    <option value="Ouvinte" selected="@(ViewBag.TipoUsuario == "Ouvinte")">
+                        Ouvinte
                     </option>
 
                     <option value="Administrador" selected="@(ViewBag.TipoUsuario == "Administrador")">
                         Administrador
-                    </option>
-
-                    <option value="Usuario" selected="@(ViewBag.TipoUsuario == "Usuario")">
-                        Usuario
                     </option>
 
                 </select>

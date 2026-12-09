@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Projeto_MusicHUB_MVC_1.ViewModels;
 
 namespace Projeto_MusicHUB_MVC_1.Controllers;
 
+[Authorize]
 public class EstacoesController : Controller
 {
     public IActionResult Index()

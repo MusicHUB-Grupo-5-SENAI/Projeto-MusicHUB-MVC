@@ -1,4 +1,4 @@
-@using Projeto_Bibliotec_MVC.ViewModels
+@using Projeto_MusicHUB_MVC_1.ViewModels
 @model EditarUsuarioViewModel
 
 @{
@@ -30,9 +30,9 @@
 
                 <label for="foto" class="campo-foto" id="campo-foto">
 
-                    @if (!string.IsNullOrEmpty(Model.CaminhoFoto))
+                    @if (!string.IsNullOrEmpty(Model.ImagemUsuario))
                     {
-                        <img src="@Url.Content(Model.CaminhoFoto)" class="foto-atual" alt="Foto do usuário">
+                        <img src="@Url.Content(Model.ImagemUsuario)" class="foto-atual" alt="Foto do usuário">
                     }
                     else
                     {
@@ -72,12 +72,12 @@
             <!-- SENHA -->
             <div class="campo-formulario">
 
-                <label asp-for="SenhaHash">Nova senha</label>
-                <input asp-for="SenhaHash" type="password" placeholder="Informe uma nova senha">
+                <label asp-for="Senha">Nova senha</label>
+                <input asp-for="Senha" type="password" placeholder="Informe uma nova senha">
 
                 <p class="texto-orientacao">Deixe em branco para manter a senha atual.</p>
 
-                <span asp-validation-for="SenhaHash" class="mensagem-erro"></span>
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
             </div>
 
@@ -89,7 +89,7 @@
 
             </div>
 
-            @if (Model.TipoUsuario == "Aluno")
+            @if (Model.TipoUsuario == "Ouvinte")
             {
                 <!-- CELULAR -->
                 <div class="campo-formulario">
@@ -110,7 +110,6 @@
                     <span asp-validation-for="DataNascimento" class="mensagem-erro"></span>
 
                 </div>
-
             }
 
             @if (Model.TipoUsuario == "Administrador")

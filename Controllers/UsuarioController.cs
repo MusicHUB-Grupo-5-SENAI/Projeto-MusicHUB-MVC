@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -9,8 +8,7 @@ using Projeto_MusicHUB_MVC_1.Data;
 using Projeto_MusicHUB_MVC_1.Models;
 using Projeto_MusicHUB_MVC_1.ViewModels;
 
-
-namespace Projeto_Bibliotec_MVC.Controllers;
+namespace Projeto_MusicHUB_MVC_1.Controllers;
 
 [Authorize(Roles = "Administrador")]
 public class UsuarioController : Controller
@@ -22,8 +20,8 @@ public class UsuarioController : Controller
     private readonly IPasswordHasher<Usuario> _passwordHasher;
 
     public UsuarioController(
-        AppDbContext context, 
-        IWebHostEnvironment environment, 
+        AppDbContext context,
+        IWebHostEnvironment environment,
         IPasswordHasher<Usuario> passwordHasher)
     {
         _context = context;
@@ -32,144 +30,183 @@ public class UsuarioController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Cadastrar()
+    public IActionResult Cadastrar()
     {
-        // retorna a view com uma viewmodel vazia
-        // por boas práticas, é legal retornar a view model para garantir que o model seja inicializado
-        // instanciando o objeto CadastrarUsuarioViewModel
         return View(new CadastrarUsuarioViewModel());
     }
+
 
     [HttpPost]
     public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
     {
-        if(model.TipoUsuario != "Ouvinte" && model.TipoUsuario != "Administrador")
+        // Verifica se o tipo selecionado é válido
+        if (model.TipoUsuario != "Ouvinte" &&
+            model.TipoUsuario != "Administrador")
         {
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
+            return View(model);
         }
 
-        bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
+        
 
-        if(emailExiste)
+        // A PARTIR DAQUI, O CADASTRO É DE USUÁRIO
+        if (string.IsNullOrWhiteSpace(model.Email))
         {
-            ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            ModelState.AddModelError("Email", "Informe o e-mail.");
         }
-
-        // valida campos específicos de aluno
-        if(model.TipoUsuario == "Ouvinte")
+        else if (!new System.ComponentModel.DataAnnotations.EmailAddressAttribute()
+            .IsValid(model.Email))
         {
-            // valida se o campo está vazio ou se possui espaços em branco
-            
-            if(!model.DataNascimento.HasValue)
+            ModelState.AddModelError("Email", "Informe um e-mail válido.");
+        }
+        else
+        {
+            bool emailExiste = await _context.Usuario
+                .AnyAsync(u => u.Email == model.Email);
+
+            if (emailExiste)
             {
-                ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
+                ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Senha))
+        {
+            ModelState.AddModelError("Senha", "Informe a senha.");
+        }
+        else if (model.Senha.Length < 6)
+        {
+            ModelState.AddModelError(
+                "Senha",
+                "A senha deve possuir pelo menos 6 caracteres."
+            );
+        }
+
+        // Valida campos específicos do ouvinte
+        if (model.TipoUsuario == "Ouvinte")
+        {
+            if (!model.DataNascimento.HasValue)
+            {
+                ModelState.AddModelError(
+                    "DataNascimento",
+                    "Informe a data de nascimento."
+                );
             }
             else if (model.DataNascimento.Value >= DateOnly.FromDateTime(DateTime.Today))
             {
-                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida.");
+                ModelState.AddModelError(
+                    "DataNascimento",
+                    "Data de nascimento inválida."
+                );
             }
-
         }
 
-        // Valida os campos específicos do administrador
-        if(model.TipoUsuario == "Administrador")
+        // Valida campos específicos do administrador
+        if (model.TipoUsuario == "Administrador")
         {
-            if(string.IsNullOrWhiteSpace(model.NIF))
+            if (string.IsNullOrWhiteSpace(model.NIF))
             {
-                ModelState.AddModelError("NIF", "Informe o NIF");
+                ModelState.AddModelError("NIF", "Informe o NIF.");
             }
             else
             {
-                bool nifExiste = await _context.Administrador.AnyAsync(a => a.NIF == model.NIF);
+                bool nifExiste = await _context.Administrador
+                    .AnyAsync(a => a.Nif == model.NIF);
 
-                if(nifExiste)
+                if (nifExiste)
                 {
-                    ModelState.AddModelError("NIF", "Este NIF já está cadastrado.");
+                    ModelState.AddModelError(
+                        "NIF",
+                        "Este NIF já está cadastrado."
+                    );
                 }
             }
         }
 
-        // verifica a extensão da imagem // *******************************************************************
-        if(model.Foto != null)
+        // Verifica a extensão da imagem
+        if (model.Foto != null)
         {
-            // obtém a extensão do arquivo e converte para letras minúsculas
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
-            string[] extensoesPermitidas = {".jpg", ".jpeg", ".png", ".webp"};
+            string[] extensoesPermitidas =
+            {
+            ".jpg", ".jpeg", ".png", ".webp"
+        };
 
-            // Verifica se a extensão do arquivo está entre as permitidas
-            // Contains(extensao) -> verifica se determinado valor está dentro do array e retorna true ou false
-            if(!extensoesPermitidas.Contains(extensao))
+            if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("Foto", "Formato de imagem inválido.");
             }
         }
 
-        // Verifica se existem erros de validação // *******************************************************************
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            // temos que carregar os cursos novamente, pois o viewbag não mantém os dados entre as requisições
-            // para preencher o select novamente, precisamos chamar CarregarCursos()
             return View(model);
         }
 
+        // Cria o usuário
         Usuario usuario = new Usuario
         {
-          Nome = model.Nome,
-          Email = model.Email,
-          DataCadastro = DateTime.Now,
-          Excluido = false  
+            Nome = model.Nome,
+            Email = model.Email,
+            DataCadastro = DateTime.Now,
+            Excluido = false
         };
 
+<<<<<<< HEAD
         // gera o hash da senha
         usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
+=======
+        usuario.SenhaHash = _passwordHasher.HashPassword(
+            usuario,
+            model.Senha
+        );
+>>>>>>> develop
 
-        if(model.Foto != null)
+        // Salva a foto do usuário, se houver
+        if (model.Foto != null)
         {
-            // Define a pasta onde as fotos serão armazenadas
-            // _environment.WebRootPath: retorna o caminho físico da pasta wwwroot
-            // Path.Combine(): combina as partes do caminho, utilizando separadores do sistema operacional
-            // "imgs", "usuarios": são as subpastas onde as imagens serão armazenadas.
-            // wwwroot/imgs/usuarios
-            var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+            var pasta = Path.Combine(
+                _environment.WebRootPath,
+                "imgs",
+                "usuarios"
+            );
 
-            // Cria a pasta caso ela não exista
             Directory.CreateDirectory(pasta);
 
-            // Obtém a extensão da imagem (que já validamos antes)
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
-
-            // "ex: 123456.png"
             var nomeArquivo = Guid.NewGuid().ToString() + extensao;
-
-            // Monta o caminho completo do arquivo
             var caminho = Path.Combine(pasta, nomeArquivo);
 
-            // Salva a imagem
-            // FileStream(): classe utilizada para realizar operações de leitura e escrita em arquivos
-            // FileMode.Create: cria um novo arquivo ou sobrescreve um arquivo existente
             using (var stream = new FileStream(caminho, FileMode.Create))
             {
-                // CopyToAsync(stream): copia o conteúdo da foto que o usuário enviou (model.Foto) enviando para o arquivo.
                 await model.Foto.CopyToAsync(stream);
             }
 
+<<<<<<< HEAD
             // Define o caminho da foto no banco de dados
             usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
 
+=======
+            usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
+>>>>>>> develop
         }
 
-        // adiciona o usuário ao contexto
         _context.Usuario.Add(usuario);
 
+<<<<<<< HEAD
 // *******************************************************************************************************
 
         // Cria o registro específico do ouvinte
         if(model.TipoUsuario == "Ouvinte")
+=======
+        // Cria o registro específico do ouvinte
+        if (model.TipoUsuario == "Ouvinte")
+>>>>>>> develop
         {
             Ouvinte ouvinte = new Ouvinte
             {
-                IdOuvinteNavigation = usuario,
+                IdUsuarioNavigation = usuario,
                 Celular = model.Celular,
                 DataNascimento = model.DataNascimento!.Value
             };
@@ -177,86 +214,89 @@ public class UsuarioController : Controller
             _context.Ouvinte.Add(ouvinte);
         }
 
+<<<<<<< HEAD
 
         if(model.TipoUsuario == "Administrador")
         {
             Administrador administrador = new Administrador
             {
                 IdAdministradorNavigation = usuario,
+=======
+        // Cria o registro específico do administrador
+        if (model.TipoUsuario == "Administrador")
+        {
+            Administrador administrador = new Administrador
+            {
+                IdUsuarioNavigation = usuario,
+>>>>>>> develop
                 Nif = model.NIF!
             };
 
             _context.Administrador.Add(administrador);
         }
 
+<<<<<<< HEAD
  // *******************************************************************************************************
 
         // Salva o usuário e seu respectivo perfil (adm ou aluno)
+=======
+>>>>>>> develop
         await _context.SaveChangesAsync();
 
-        // armazena uma mensagem temporária de sucesso
-        // podemos estilizar depois
-        TempData["Sucesso"] = "Usuário cadastrado com sucesso";
+        TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
 
         return RedirectToAction("Index");
     }
 
 
     [HttpGet]
-    public async Task<IActionResult> Index(string? busca, int? idCurso, string? tipoUsuario, bool? excluido)
+    public async Task<IActionResult> Index(string? busca, string? tipoUsuario, bool? excluido)
     {
-        // Cria a consulta dos usuários e seus relacionamentos (JOIN)
         var consulta = _context.Usuario
-            // Carrega os dados do aluno e do curso associado a ele
-            // Include: carrega um relacionamento direto da entidade principal (Usuario)
             .Include(u => u.Ouvinte)
             .Include(u => u.Administrador)
-            // AsQueryable(): Permite construir a consulta antes de executá-la
-            // possibilita adicionar filtros, ordenações e outras condições antes da busca no banco de dados
             .AsQueryable();
 
-        // se existir alguma coisa na busca, vai procurar por email, nome ou curso
-        if(!string.IsNullOrWhiteSpace(busca)) // *******************************************************************
+        if (!string.IsNullOrWhiteSpace(busca))
         {
-            consulta = consulta.Where(u => 
+            consulta = consulta.Where(u =>
                 u.Nome.Contains(busca) ||
                 u.Email.Contains(busca) ||
+<<<<<<< HEAD
                 (u.Ouvinte != null && 
                     u.Ouvinte.Celular.Contains(busca)) 
+=======
+                (u.Ouvinte != null && u.Ouvinte.Celular != null && u.Ouvinte.Celular.Contains(busca)) ||
+                (u.Administrador != null && u.Administrador.Nif.Contains(busca))
+>>>>>>> develop
             );
         }
 
-        
         // Filtra pelo tipo de usuário
-        if(tipoUsuario == "Ouvinte")
+        if (tipoUsuario == "Ouvinte")
         {
             consulta = consulta.Where(u => u.Ouvinte != null);
         }
-        else if(tipoUsuario == "Administrador")
+        else if (tipoUsuario == "Administrador")
         {
             consulta = consulta.Where(u => u.Administrador != null);
         }
 
         // Filtra pelo status do usuário
-        if(excluido.HasValue)
+        if (excluido.HasValue)
         {
             consulta = consulta.Where(u => u.Excluido == excluido.Value);
         }
 
-
-        // Mantém os valores preenchidos nos campos de busca e filtros
         ViewBag.Busca = busca;
         ViewBag.TipoUsuario = tipoUsuario;
         ViewBag.Excluido = excluido;
 
-        // executa a consulta e ordena os usuários pelo nome
         var usuarios = await consulta
             .OrderBy(u => u.Nome)
             .ToListAsync();
 
-        // retorna a visualização da index(listagem de usuários), com os usuários encontrados (com filtro ou não).
         return View(usuarios);
-        
     }
 
     [HttpPost]
@@ -264,7 +304,7 @@ public class UsuarioController : Controller
     {
         var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        if(idUsuarioLogado == id.ToString())
+        if (idUsuarioLogado == id.ToString())
         {
             TempData["Erro"] = "Você não pode excluir sua própria conta.";
             return RedirectToAction("Index");
@@ -272,7 +312,7 @@ public class UsuarioController : Controller
 
         var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
 
-        if(usuario == null)
+        if (usuario == null)
         {
             return NotFound();
         }
@@ -281,10 +321,9 @@ public class UsuarioController : Controller
 
         await _context.SaveChangesAsync();
 
-        TempData["Success"] = "Usuário excluído com sucesso!";
+        TempData["Sucesso"] = "Usuário excluído com sucesso!";
 
         return RedirectToAction("Index");
-
     }
 
     [HttpGet]
@@ -295,18 +334,26 @@ public class UsuarioController : Controller
             .Include(u => u.Administrador)
             .FirstOrDefaultAsync(u => u.IdUsuario == id);
 
-        if(usuario == null)
+        if (usuario == null)
         {
             return NotFound();
         }
 
+<<<<<<< HEAD
 
         var model = new EditarUsuarioViewModel 
+=======
+        var model = new EditarUsuarioViewModel
+>>>>>>> develop
         {
             IdUsuario = usuario.IdUsuario,
             Nome = usuario.Nome,
             Email = usuario.Email,
+<<<<<<< HEAD
             CaminhoFoto = usuario.ImagemUsuario,
+=======
+            ImagemUsuario = usuario.ImagemUsuario,
+>>>>>>> develop
 
             TipoUsuario = usuario.Administrador != null
                 ? "Administrador"
@@ -328,7 +375,7 @@ public class UsuarioController : Controller
             .Include(u => u.Administrador)
             .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
 
-        if(usuario == null)
+        if (usuario == null)
         {
             return NotFound();
         }
@@ -337,35 +384,39 @@ public class UsuarioController : Controller
             ? "Administrador"
             : "Ouvinte";
 
+<<<<<<< HEAD
         // Mantem o caminho da foto atual // *******************************************************************
         model.CaminhoFoto = usuario.ImagemUsuario;
+=======
+        // Mantém o caminho da foto atual
+        model.ImagemUsuario = usuario.ImagemUsuario;
+>>>>>>> develop
 
         bool emailExiste = await _context.Usuario
-                    .AnyAsync(a =>
-                        a.Email == model.Email &&
-                        a.IdUsuario != model.IdUsuario);
+            .AnyAsync(a =>
+                a.Email == model.Email &&
+                a.IdUsuario != model.IdUsuario);
 
         if (emailExiste)
         {
             ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
         }
 
-        if(usuario.Ouvinte != null)
+        if (usuario.Ouvinte != null)
         {
-            
             if (!model.DataNascimento.HasValue)
             {
-                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida");
+                ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
             }
-            else if(model.DataNascimento.Value >= DateOnly.FromDateTime(DateTime.Now))
+            else if (model.DataNascimento.Value >= DateOnly.FromDateTime(DateTime.Today))
             {
-                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida");
+                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida.");
             }
         }
 
-        if(usuario.Administrador != null)
+        if (usuario.Administrador != null)
         {
-            if(string.IsNullOrWhiteSpace(model.NIF))
+            if (string.IsNullOrWhiteSpace(model.NIF))
             {
                 ModelState.AddModelError("NIF", "Informe o NIF.");
             }
@@ -374,28 +425,36 @@ public class UsuarioController : Controller
                 bool nifExiste = await _context.Administrador
                     .AnyAsync(a =>
                         a.Nif == model.NIF &&
+<<<<<<< HEAD
                         a.IdAdministrador != model.IdUsuario);
+=======
+                        a.IdUsuario != model.IdUsuario);
+>>>>>>> develop
 
                 if (nifExiste)
                 {
-                    ModelState.AddModelError("NIF", "Este NIF já está cadastrado");
+                    ModelState.AddModelError("NIF", "Este NIF já está cadastrado.");
                 }
             }
         }
 
+<<<<<<< HEAD
         if(model.Foto != null)
+=======
+        if (model.Foto != null)
+>>>>>>> develop
         {
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
-            string[] extensoesPermitidas = {".jpg", ".jpeg", ".png", ".webp"};
+            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-            if(!extensoesPermitidas.Contains(extensao))
+            if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("Foto", "Formato de imagem inválido.");
             }
         }
 
-        if(!ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             return View(model);
         }
@@ -406,30 +465,36 @@ public class UsuarioController : Controller
 
         if (!string.IsNullOrWhiteSpace(model.SenhaHash))
         {
+<<<<<<< HEAD
             usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.SenhaHash);
+=======
+            usuario.SenhaHash = _passwordHasher.HashPassword(usuario, model.Senha);
+>>>>>>> develop
         }
 
-        if(usuario.Ouvinte != null)
+        if (usuario.Ouvinte != null)
         {
             usuario.Ouvinte.Celular = model.Celular;
             usuario.Ouvinte.DataNascimento = model.DataNascimento!.Value;
         }
 
-        if(usuario.Administrador != null)
+        if (usuario.Administrador != null)
         {
             usuario.Administrador.Nif = model.NIF!;
         }
 
+<<<<<<< HEAD
         if(model.Foto != null)
+=======
+        if (model.Foto != null)
+>>>>>>> develop
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
 
             Directory.CreateDirectory(pasta);
 
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
-
             var nomeArquivo = Guid.NewGuid().ToString() + extensao;
-
             var caminho = Path.Combine(pasta, nomeArquivo);
 
             using (var stream = new FileStream(caminho, FileMode.Create))
@@ -438,16 +503,16 @@ public class UsuarioController : Controller
             }
 
             usuario.ImagemUsuario = "/imgs/usuarios/" + nomeArquivo;
+<<<<<<< HEAD
 
+=======
+>>>>>>> develop
         }
 
-        // Salva alterações no banco de dados
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário atualizado com sucesso.";
 
         return RedirectToAction("Index");
-
     }
-
 }

@@ -1,31 +1,55 @@
 @{
     var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
     var actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool homeAtivo = controllerAtual == "Home" && actionAtual == "Index";
+    bool exploreAtivo = controllerAtual == "Home" && actionAtual == "Explore";
+    bool favoritoAtivo = controllerAtual == "Home" && actionAtual == "Favorito";
+    bool capsulaAtiva = controllerAtual == "Capsula" && actionAtual == "Index";
+    bool estacoesAtiva = controllerAtual == "Estacoes" && actionAtual == "Index";
 }
 
 <nav class="menu-lateral-esquerdo">
     <div class="menu-grupo">
-        <a asp-controller="Home" asp-action="Index"
-           class="@(controllerAtual == "Home" && actionAtual == "Index" ? "ativo" : "")"><i
-            class="fa-solid fa-house"></i></a>
-            <a asp-controller="Home" asp-action="Explore"
-               class="@(controllerAtual == "Home" && actionAtual == "Explore" ? "ativo" : "")"><i
-                class="fa-regular fa-compass"></i></a>
-                <a asp-controller="Home" asp-action="Favorito" 
-                class="@(controllerAtual == "Home" && actionAtual == "Favorito" ? "ativo" : "")"><i 
-                class="fa-regular fa-heart"></i></a>
-                <a asp-controller="Capsula" asp-action="Index"
-                   class="@(controllerAtual == "Capsula" && actionAtual == "Index" ? "ativo" : "")"><img
-                    src="~/imgs/musicas.svg" alt="Músicas"></a>
-                    <a asp-controller="Estacoes" asp-action="Index"
-                       class="@(controllerAtual == "Estacoes" && actionAtual == "Index" ? "ativo" : "")"></a>
-                    </div>
+        <a asp-controller="Home" asp-action="Index" class="@(homeAtivo ? "ativo" : "")" title="Início">
+            @if (homeAtivo)
+            {
+                <i class="fa-solid fa-house"></i>
+            }
+            else
+            {
+                <img src="~/imgs/home.svg" alt="Início">
+            }
+        </a>
 
-                    <hr>
+        <a asp-controller="Home" asp-action="Explore" class="@(exploreAtivo ? "ativo" : "")" title="Explorar">
+            <i class="@(exploreAtivo ? "fa-solid" : "fa-regular") fa-compass"></i>
+        </a>
 
-                    <div class="menu-grupo">
-                        <a href="~/configurações/conta.html"><img src="~/imgs/configuracoes.svg" alt="Configurações"></a>
-                        <a href="~/usuarios_nao_logados/naoLogado_home.html"><img src="~/imgs/sair.svg" alt="Sair"></a>
-                    </div>
+        <a asp-controller="Home" asp-action="Favorito" class="@(favoritoAtivo ? "ativo" : "")" title="Favoritos">
+            <i class="@(favoritoAtivo ? "fa-solid" : "fa-regular") fa-heart"></i>
+        </a>
 
-                </nav>
+        <a asp-controller="Capsula" asp-action="Index" class="@(capsulaAtiva ? "ativo" : "")" title="Cápsula Sonora">
+            <img src="~/imgs/musicas.svg" alt="Cápsula Sonora">
+        </a>
+
+        <a asp-controller="Estacoes" asp-action="Index" class="@(estacoesAtiva ? "ativo" : "")" title="Estações">
+            <i class="@(estacoesAtiva ? "fa-solid" : "fa-regular") fa-circle-play"></i>
+        </a>
+    </div>
+
+    <hr>
+
+    <div class="menu-grupo">
+        <a href="#" title="Configurações (em breve)">
+            <img src="~/imgs/configuracoes.svg" alt="Configurações">
+        </a>
+
+        <form asp-controller="Login" asp-action="Logout" method="post">
+            <button type="submit" title="Sair" aria-label="Sair">
+                <img src="~/imgs/sair.svg" alt="Sair">
+            </button>
+        </form>
+    </div>
+</nav>
