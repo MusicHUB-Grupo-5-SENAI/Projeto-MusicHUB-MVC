@@ -126,18 +126,14 @@ input,
 .campo input {
     border: 1px solid var(--vermelho);
     outline: none;
-
-    background-color: var(--branco);
-
+    background-color: var(--fundo-escuro);
+    color: var(--texto-principal);
     padding: 0 20px;
-
     font-size: 1em;
-
-    color: #ffffff50;
 }
 
 .campo input::placeholder {
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.5);
     font-style: italic;
 }
 

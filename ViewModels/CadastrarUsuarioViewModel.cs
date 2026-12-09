@@ -1,13 +1,12 @@
+
 using System.ComponentModel.DataAnnotations;
 
-namespace Projeto_Bibliotec_MVC.ViewModels;
+namespace Projeto_MusicHUB_MVC_1.ViewModels;
 
-public class EditarUsuarioViewModel
+public class CadastrarUsuarioViewModel
 {
-    public int IdUsuario { get; set; }
-
     [Required(ErrorMessage = "Informe o nome completo.")]
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "O nome deve possuir no máximo 100 caracteres.")]
     public string Nome { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Informe o e-mail.")]
@@ -15,9 +14,7 @@ public class EditarUsuarioViewModel
     [StringLength(150)]
     public string Email { get; set; } = string.Empty;
 
-    [MinLength(6, ErrorMessage = "A senha deve possuir pelo menos 6 caracteres.")]
-    public string? SenhaHash { get; set; }
-
+    [Required(ErrorMessage = "Selecione o tipo de cadastro.")]
     public string TipoUsuario { get; set; } = string.Empty;
 
     [StringLength(20)]
@@ -28,7 +25,9 @@ public class EditarUsuarioViewModel
     [StringLength(20)]
     public string? NIF { get; set; }
 
-    public string? CaminhoFoto { get; set; }
-
     public IFormFile? Foto { get; set; }
+
+    [Required(ErrorMessage = "Informe a senha.")]
+    [MinLength(6, ErrorMessage = "A senha deve possuir pelo menos 6 caracteres.")]
+    public string Senha { get; set; } = string.Empty;
 }
