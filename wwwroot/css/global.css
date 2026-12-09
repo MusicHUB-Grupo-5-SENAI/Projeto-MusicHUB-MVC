@@ -97,6 +97,43 @@ button:hover {
   box-shadow: inset 0 4px 10px rgba(230, 57, 70, 0.25);
 }
 
+/* ===== LAYOUT SEM PLAYER ===== */
+.layout:not(:has(.player-lateral)),
+.layout.sem-player {
+  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu      conteudo";
+}
+
+/* ===== CABEÇALHO E CARD PADRÃO DE PÁGINA ===== */
+.cabecalho-pagina {
+  margin-bottom: 30px;
+}
+
+.cabecalho-pagina h1 {
+  color: var(--texto-principal);
+  font-family: var(--fonte-principal);
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.cabecalho-pagina p {
+  color: #AAB7C4;
+  font-size: 15px;
+}
+
+.card-listagem {
+  width: 100%;
+  margin: 0 auto 30px;
+  padding: 35px;
+  border: 1px solid var(--borda-card);
+  border-radius: 14px;
+  background: var(--fundo-card);
+  box-shadow: var(--sombra-painel);
+}
+
 /* ===== HEADER ===== */
 .cabecalho {
   grid-area: cabecalho;
