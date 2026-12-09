@@ -1,5 +1,26 @@
 /* ÁREA DE BUSCA */
 
+.banner {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.banner-chamada { 
+  text-align: left;
+  font-size: 28px; 
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 20px; 
+}
+
+.banner-chamada span { 
+  color: var(--vermelho); 
+}
+
+.banner-chamada p {
+    font-size: 20px;
+}
+
 .area-busca {
     display: flex;
     gap: 20px;
@@ -16,7 +37,7 @@
     height: 50px;
     padding: 0 15px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 10px;
 
     background-color: var(--branco);
@@ -24,7 +45,7 @@
 
 .campo-busca i {
     font-size: 24px;
-    color: var(--texto);
+    color: var(--branco);
 }
 
 .campo-busca input {
@@ -37,6 +58,8 @@
 
     font-family: inherit;
     font-size: 1em;
+
+    color: var(--branco);
 }
 
 
@@ -56,11 +79,11 @@
     height: 50px;
     padding: 0 25px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 10px;
 
     background-color: var(--branco);
-    color: var(--texto);
+    color: var(--branco);
 
     font-family: inherit;
     font-size: 1em;
@@ -83,7 +106,7 @@
     width: 300px;
     padding: 25px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 10px;
 
     background-color: var(--branco);
@@ -128,7 +151,7 @@
 
     padding: 0 10px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 8px;
 
     background-color: var(--branco);
@@ -147,7 +170,7 @@
 
     padding: 10px;
 
-    border: 1px solid var(--cor-destaque);
+    border: 1px solid var(--vermelho);
     border-radius: 8px;
 
     font-family: inherit;
@@ -155,7 +178,7 @@
     text-align: center;
     text-decoration: none;
 
-    color: var(--azul-escuro);
+    color: var(--branco);
 
     cursor: pointer;
 }
@@ -165,7 +188,7 @@
 }
 
 .botao-aplicar {
-    background-color: var(--cor-destaque);
+    background-color: var(--vermelho);
 }
 
 
@@ -214,7 +237,7 @@
     min-height: 75px;
     padding: 12px 10px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 10px;
 
     font-size: 0.85em;
@@ -255,8 +278,8 @@
     align-items: center;
     justify-content: center;
 
-    background-color: var(--cor-destaque);
-    color: var(--azul-escuro);
+    background-color: var(--vermelho);
+    color: var(--branco);
 
     font-weight: 700;
 }
@@ -265,18 +288,17 @@
 /* INFORMAÇÕES */
 
 .email-usuario,
-.curso-usuario,
 .tipo-usuario {
     text-align: center;
 }
 
 .tipo-usuario {
-    color: var(--azul-escuro);
+    color: var(--branco);
     font-weight: 700;
 }
 
 .tipo-usuario.administrador {
-    color: #004B88;
+    color: var(--texto-suave);
 }
 
 
@@ -300,8 +322,8 @@
 }
 
 .status-usuario.ativo {
-    background-color: var(--cor-destaque);
-    color: var(--azul-escuro);
+    background-color: var(--vermelho);
+    color: var(--branco);
 }
 
 .status-usuario.inativo {
@@ -327,7 +349,7 @@
     width: 35px;
     height: 35px;
 
-    border: 1px solid var(--cor-bordas);
+    border: 1px solid var(--borda-brilho);
     border-radius: 8px;
 
     font-size: 14px;
@@ -339,7 +361,7 @@
 
 .botao-editar {
     background-color: var(--branco);
-    color: var(--azul-escuro);
+    color: var(--branco);
 }
 
 .botao-excluir {
@@ -349,7 +371,7 @@
 }
 
 .botao-editar:hover {
-    background-color: var(--cor-destaque);
+    background-color: var(--vermelho);
 }
 
 .botao-excluir:hover {
@@ -368,9 +390,9 @@
     margin-top: 45px;
     padding-top: 25px;
 
-    border-top: 1px solid var(--cor-bordas);
+    border-top: 1px solid var(--borda-brilho);
 
-    color: var(--texto);
+    color: var(--branco);
     font-weight: 700;
 }
 
@@ -384,7 +406,7 @@
     border: none;
     background-color: transparent;
 
-    color: var(--texto);
+    color: var(--branco);
     font-size: 20px;
 
     cursor: pointer;
@@ -405,7 +427,7 @@
 
     border-radius: 8px;
 
-    background-color: var(--azul-escuro);
+    background-color: var(--vermelho);
     color: var(--branco);
 }
 
@@ -415,7 +437,7 @@
 .mensagem-vazia {
     padding: 30px;
     text-align: center;
-    color: var(--texto);
+    color: var(--branco);
     display: none;
 }
 
@@ -423,12 +445,11 @@
     padding: 20px;
     margin-bottom: 25px;
 
-    border: 1px solid var(--cor-destaque);
+    border: 1px solid var(--vermelho);
     border-radius: 10px;
 
     background-color: var(--fundos);
-    color: var(--azul-escuro);
-
+    color: var(--branco);
     font-weight: 600;
 }
 
