@@ -76,7 +76,6 @@
 .grid-seu-email {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 30px 60px;
   align-items: start;
   margin-top: 30px;
   color: #ffffff;
