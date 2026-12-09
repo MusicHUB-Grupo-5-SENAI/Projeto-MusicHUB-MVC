@@ -54,18 +54,40 @@ public class ArtistaController : Controller
         return View(model);
     }
 
+
     [Authorize(Roles = "Administrador")]
     [HttpPost]
     public async Task<IActionResult> Cadastrar(CadastrarArtistaViewModel model)
     {
-        if (model.Foto != null)
+        // Validação da foto
+        if (model.Foto == null || model.Foto.Length == 0)
+        {
+            ModelState.AddModelError("Foto", "Selecione uma foto para o artista.");
+        }
+        else
         {
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+
             string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
             if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("Foto", "Formato de imagem inválido. Use JPG, PNG ou WEBP.");
+            }
+        }
+
+        // Validar gênero selecionado
+        if (model.GeneroSelecionado.HasValue)
+        {
+            bool generoExiste = await _context.GeneroMusical
+                .AnyAsync(g => g.IdGeneroMusical == model.GeneroSelecionado.Value);
+
+            if (!generoExiste)
+            {
+                ModelState.AddModelError(
+                    "GeneroSelecionado",
+                    "O gênero selecionado é inválido."
+                );
             }
         }
 
@@ -79,7 +101,7 @@ public class ArtistaController : Controller
             return View(model);
         }
 
-        // Salva a foto do artista em wwwroot/imgs/artistas
+        // Salvar foto
         var pasta = Path.Combine(_environment.WebRootPath, "imgs", "artistas");
         Directory.CreateDirectory(pasta);
 
@@ -92,24 +114,21 @@ public class ArtistaController : Controller
             await model.Foto.CopyToAsync(stream);
         }
 
+        // Criar artista
         var artista = new Artista
         {
             Nome = model.Nome,
             Nacionalidade = model.Nacionalidade,
-            // Confira em Models/Artista.cs se a coluna se chama ImagemArtista ou Foto
             ImagemArtista = "/imgs/artistas/" + nomeArquivo
         };
 
-        if (model.GenerosSelecionados.Any())
-        {
-            var generos = await _context.GeneroMusical
-                .Where(g => model.GenerosSelecionados.Contains(g.IdGeneroMusical))
-                .ToListAsync();
+        // Associar gênero ao artista
+        var genero = await _context.GeneroMusical
+            .FirstOrDefaultAsync(g => g.IdGeneroMusical == model.GeneroSelecionado);
 
-            foreach (var genero in generos)
-            {
-                artista.IdGeneroMusical.Add(genero);
-            }
+        if (genero != null)
+        {
+            artista.IdGeneroMusical.Add(genero);
         }
 
         _context.Artista.Add(artista);
@@ -119,4 +138,5 @@ public class ArtistaController : Controller
 
         return RedirectToAction(nameof(Index), new { id = artista.IdArtista });
     }
+
 }

@@ -16,7 +16,8 @@ public class CadastrarArtistaViewModel
     [Required(ErrorMessage = "Selecione a foto do artista.")]
     public IFormFile? Foto { get; set; }
 
-    public List<int> GenerosSelecionados { get; set; } = new();
+    [Required(ErrorMessage = "Selecione um gênero musical.")]
+    public int? GeneroSelecionado { get; set; }
 
     public List<GeneroMusical> GenerosDisponiveis { get; set; } = new();
 }

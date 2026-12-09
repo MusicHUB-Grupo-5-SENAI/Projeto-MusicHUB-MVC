@@ -46,8 +46,6 @@ public class UsuarioController : Controller
             return View(model);
         }
 
-        
-
         // A PARTIR DAQUI, O CADASTRO É DE USUÁRIO
         if (string.IsNullOrWhiteSpace(model.Email))
         {

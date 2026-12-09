@@ -1,16 +1,35 @@
+@using System.Security.Claims
+
 <header class="cabecalho">
-            <a href="#" class="logo">
-                <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg" alt="MusicHUB Logo">
+    <a asp-controller="Home" asp-action="Index" class="logo">
+        <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg" alt="MusicHUB Logo">
+    </a>
+
+    <div class="busca">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="O que você busca?">
+    </div>
+
+    <div class="acoes">
+        <button type="button" class="icone-btn sino" aria-label="Notificações">
+            <i class="fa-regular fa-bell"></i>
+        </button>
+
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Usuario"
+               asp-action="Editar"
+               asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
+               class="icone-btn avatar"
+               aria-label="Perfil">
+                <i class="fa-solid fa-circle-user"></i>
             </a>
-
-            <div class="busca">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="O que você busca?">
-            </div>
-
-            <div class="acoes">
-                <button class="icone-btn sino" aria-label="Notificações"><i class="fa-regular fa-bell"></i></button>
-                <a href="../login/login.html"><button class="icone-btn avatar" aria-label="Perfil"><i
-                            class="fa-solid fa-circle-user"></i></button></a>
-            </div>
-        </header>
+        }
+        else
+        {
+            <a href="#" class="icone-btn avatar" aria-label="Perfil">
+                <i class="fa-solid fa-circle-user"></i>
+            </a>
+        }
+    </div>
+</header>
