@@ -9,6 +9,7 @@ public class CadastrarUsuarioViewModel
     [StringLength(100, ErrorMessage = "O nome deve possuir no máximo 100 caracteres.")]
     public string Nome { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Informe o e-mail.")]
     [EmailAddress(ErrorMessage = "Informe um e-mail válido.")]
     [StringLength(150)]
     public string Email { get; set; } = string.Empty;
@@ -24,10 +25,9 @@ public class CadastrarUsuarioViewModel
     [StringLength(20)]
     public string? NIF { get; set; }
 
-    [StringLength(50, ErrorMessage = "A nacionalidade deve possuir no máximo 50 caracteres.")]
-    public string? Nacionalidade { get; set; }
-
     public IFormFile? Foto { get; set; }
 
+    [Required(ErrorMessage = "Informe a senha.")]
+    [MinLength(6, ErrorMessage = "A senha deve possuir pelo menos 6 caracteres.")]
     public string Senha { get; set; } = string.Empty;
 }

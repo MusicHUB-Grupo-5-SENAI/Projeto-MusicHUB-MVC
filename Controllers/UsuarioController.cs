@@ -40,60 +40,13 @@ public class UsuarioController : Controller
     {
         // Verifica se o tipo selecionado é válido
         if (model.TipoUsuario != "Ouvinte" &&
-            model.TipoUsuario != "Administrador" &&
-            model.TipoUsuario != "Artista")
+            model.TipoUsuario != "Administrador")
         {
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
             return View(model);
         }
 
-        // CADASTRO DE ARTISTA MUSICAL
-        // O artista não é um usuário do sistema.
-        if (model.TipoUsuario == "Artista")
-        {
-            if (string.IsNullOrWhiteSpace(model.Nacionalidade))
-            {
-                ModelState.AddModelError(
-                    "Nacionalidade",
-                    "Informe a nacionalidade do artista."
-                );
-            }
-            else if (model.Nacionalidade.Length > 50)
-            {
-                ModelState.AddModelError(
-                    "Nacionalidade",
-                    "A nacionalidade deve possuir no máximo 50 caracteres."
-                );
-            }
-
-            // A coluna Nome da tabela Artista aceita até 50 caracteres.
-            if (model.Nome.Length > 50)
-            {
-                ModelState.AddModelError(
-                    "Nome",
-                    "O nome do artista deve possuir no máximo 50 caracteres."
-                );
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-
-            Artista artista = new Artista
-            {
-                Nome = model.Nome,
-                Nacionalidade = model.Nacionalidade!
-            };
-
-            _context.Artista.Add(artista);
-
-            await _context.SaveChangesAsync();
-
-            TempData["Sucesso"] = "Artista musical cadastrado com sucesso!";
-
-            return RedirectToAction(nameof(Cadastrar));
-        }
+        
 
         // A PARTIR DAQUI, O CADASTRO É DE USUÁRIO
         if (string.IsNullOrWhiteSpace(model.Email))

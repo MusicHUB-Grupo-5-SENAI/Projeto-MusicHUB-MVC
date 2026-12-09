@@ -1,10 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Projeto_MusicHUB_MVC_1.ViewModels;
 
 namespace Projeto_MusicHUB_MVC_1.Controllers;
 
+    [Authorize(Roles = "Ouvinte")]
 public class CapsulaController : Controller
-{
+{   
     public IActionResult Index()
     {
         var capsula = new CapsulaViewModel
@@ -24,7 +26,7 @@ public class CapsulaController : Controller
                 MusicaMaisOuvidaCapa = "musica_recomenda-Artista_generico.png"
             }
         };
-
+        
         return View(capsula);
     }
 }
