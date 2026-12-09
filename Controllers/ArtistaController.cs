@@ -1,7 +1,9 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHUB_MVC_1.Data;
+using Projeto_MusicHUB_MVC_1.Helpers;
 using Projeto_MusicHUB_MVC_1.Models;
 using Projeto_MusicHUB_MVC_1.ViewModels;
 
@@ -21,21 +23,91 @@ public class ArtistaController : Controller
 
     // Rota: /Artista/Index/1
     [HttpGet]
-    public async Task<IActionResult> Index(int id)
+    public async Task<IActionResult> Index(int? id)
     {
-        Artista? artista = await _context.Artista
+        var query = _context.Artista
             .AsNoTracking()
+            .Include(a => a.FavoritoArtista)
             .Include(a => a.IdGeneroMusical)
             .Include(a => a.IdAlbum)
+                .ThenInclude(al => al.IdArtista)
             .Include(a => a.IdMusica)
-            .FirstOrDefaultAsync(a => a.IdArtista == id);
+                .ThenInclude(m => m.IdArtista)
+            .AsQueryable();
+
+        var artista = id.HasValue
+            ? await query.FirstOrDefaultAsync(a => a.IdArtista == id.Value)
+            : await query.FirstOrDefaultAsync();
 
         if (artista == null)
         {
             return NotFound();
         }
 
-        return View(artista);
+        bool usuarioInscrito = false;
+        if (User.IsInRole("Ouvinte"))
+        {
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (int.TryParse(userIdStr, out var idUsuario))
+            {
+                var ouvinte = await _context.Ouvinte
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+                if (ouvinte != null)
+                {
+                    usuarioInscrito = artista.FavoritoArtista
+                        .Any(fa => fa.IdOuvinte == ouvinte.IdOuvinte);
+                }
+            }
+        }
+
+        var generoPrincipal = artista.IdGeneroMusical.Any()
+            ? string.Join(", ", artista.IdGeneroMusical.Select(g => g.Nome))
+            : "Artista";
+
+        var albuns = artista.IdAlbum
+            .OrderByDescending(al => al.DataLancamento)
+            .Select(al => new AlbumCardViewModel
+            {
+                IdAlbum = al.IdAlbum,
+                TituloAlbum = al.TituloAlbum,
+                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum) ? "imgs/album-padrao.png" : al.ImagemAlbum,
+                NomesArtistas = al.IdArtista.Any()
+                    ? string.Join(", ", al.IdArtista.Select(a => a.Nome))
+                    : artista.Nome
+            })
+            .ToList();
+
+        var musicas = artista.IdMusica
+            .OrderBy(m => m.IdMusica)
+            .Select((m, i) => new ArtistaMusicaItemViewModel
+            {
+                IdMusica = m.IdMusica,
+                Numero = i + 1,
+                NomeMusica = m.NomeMusica,
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
+                NomesArtistas = m.IdArtista.Any()
+                    ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
+                    : artista.Nome,
+                Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
+                ArquivoMusica = m.ArquivoMusica ?? string.Empty
+            })
+            .ToList();
+
+        var vm = new ArtistaViewModel
+        {
+            IdArtista = artista.IdArtista,
+            Nome = artista.Nome,
+            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista) ? "imgs/artista-padrao.png" : artista.ImagemArtista,
+            GeneroPrincipal = generoPrincipal,
+            TotalInscritos = artista.FavoritoArtista.Count,
+            UsuarioInscrito = usuarioInscrito,
+            AlbunsPrincipais = albuns,
+            MusicasPrincipais = musicas
+        };
+
+        return View(vm);
     }
 
     // Rota: /Artista/Cadastrar
@@ -96,7 +168,6 @@ public class ArtistaController : Controller
         {
             Nome = model.Nome,
             Nacionalidade = model.Nacionalidade,
-            // Confira em Models/Artista.cs se a coluna se chama ImagemArtista ou Foto
             ImagemArtista = "/imgs/artistas/" + nomeArquivo
         };
 
