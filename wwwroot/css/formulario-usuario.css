@@ -109,6 +109,8 @@
     cursor: pointer;
     text-align: center;
 
+    overflow: hidden;
+
     transition: 0.3s ease;
 }
 
@@ -134,6 +136,18 @@
     max-width: 110px;
     color: #AAB7C4;
     font-size: 11px;
+}
+
+/* Pré-visualização da imagem selecionada */
+
+.foto-atual {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    display: block;
 }
 
 #foto {
@@ -309,7 +323,6 @@
     }
 }
 
-
 /* =========================================
    CADASTRO - OCUPAR TODA A LARGURA DA TELA
    ========================================= */
@@ -327,6 +340,7 @@
 }
 
 /* Conteúdo ocupa todo o espaço restante */
+
 .conteudo-listagem {
     grid-area: conteudo;
 
@@ -340,12 +354,14 @@
 }
 
 /* Card acompanha a largura da tela */
+
 .card-listagem {
     width: 100%;
     max-width: none;
 }
 
 /* Mantém o cabeçalho na área superior */
+
 .cabecalho {
     grid-area: cabecalho;
 }

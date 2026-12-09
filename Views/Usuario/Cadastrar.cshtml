@@ -29,11 +29,9 @@
             <div class="area-foto">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
-
                     <i class="fa-solid fa-pencil"></i>
                     <p>Adicionar foto</p>
                     <span>Clique para selecionar uma imagem</span>
-
                 </label>
 
                 <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
@@ -137,5 +135,5 @@
 </main>
 
 @section Scripts {
-    <script src="~/js/cadastro-usuario.js"></script>
+    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
 }
