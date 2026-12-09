@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="~/css/filtro-usuario.css">
+
 <form asp-controller="Usuario" asp-action="Index" method="get" class="area-busca">
 
     <div class="campo-busca">
@@ -82,3 +84,7 @@
     </div>
 
 </form>
+
+@section Scripts {
+    <script src="~/js/filtro-usuario.js" asp-append-version="true"></script>
+}
