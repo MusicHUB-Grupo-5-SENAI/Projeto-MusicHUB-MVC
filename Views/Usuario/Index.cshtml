@@ -13,11 +13,12 @@
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
-<main class="conteudo-listagem">
-
-    <section class="cabecalho-pagina">
-        <h1>Listar usuários</h1>
-        <p>Visualize, edite ou remova os usuários do sistema</p>
+<main class="conteudo-principal listagem">
+    
+    <section class="banner">
+        <h2 class="banner-chamada">LISTAR <span>USUÁRIOS</span>
+        <p>VISUALIZE, EDITE OU REMOVA OS USUÁRIOS DO SISTEMA</p>
+        </h2>
     </section>
 
     <section class="card-listagem">
@@ -68,7 +69,7 @@
 
                     <!-- NOME E FOTO -->
                     <div class="identificacao-usuario">
-
+                        
                         @if (!string.IsNullOrWhiteSpace(usuario.ImagemUsuario))
                         {
                             <img class="foto-usuario" src="@Url.Content(usuario.ImagemUsuario)" alt="Foto do usuário" />
