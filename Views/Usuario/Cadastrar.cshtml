@@ -79,7 +79,6 @@
                     <option value="">Selecione o tipo de usuário</option>
                     <option value="Ouvinte">Ouvinte</option>
                     <option value="Administrador">Administrador</option>
-                    <option value="Artista">Artista</option>
                 </select>
 
                 <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
@@ -111,12 +110,6 @@
                 <input asp-for="NIF" placeholder="Informe o NIF">
                 <span asp-validation-for="NIF" class="mensagem-erro"></span>
 
-            </div>
-
-            <div class="campo-formulario campo-artista">
-                <label asp-for="Nacionalidade">Nacionalidade</label>
-                <input asp-for="Nacionalidade" placeholder="Informe a nacionalidade">
-                <span asp-validation-for="Nacionalidade" class="mensagem-erro"></span>
             </div>
 
             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>

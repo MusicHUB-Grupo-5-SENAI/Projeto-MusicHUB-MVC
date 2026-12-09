@@ -248,7 +248,14 @@ button:hover {
   width: 100%;
 }
 
-.menu-lateral-esquerdo a {
+.menu-lateral-esquerdo form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-lateral-esquerdo a,
+.menu-lateral-esquerdo button {
   color: var(--vermelho);
   font-size: 30px;
   opacity: 0.8;
@@ -259,13 +266,15 @@ button:hover {
 }
 
 .menu-lateral-esquerdo a:hover,
-.menu-lateral-esquerdo a.ativo { 
+.menu-lateral-esquerdo a.ativo,
+.menu-lateral-esquerdo button:hover { 
   opacity: 1; 
   transform: scale(1.1); 
-filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
-.menu-lateral-esquerdo a img {
+.menu-lateral-esquerdo a img,
+.menu-lateral-esquerdo button img {
   width: 30px;
   height: 30px;
   object-fit: contain;
