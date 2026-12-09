@@ -1,3 +1,4 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarArtistaViewModel
 
 @{
@@ -5,52 +6,92 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/formulario-usuario.css">
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
-<main class="conteudo-principal">
-    <h1>Cadastrar Artista</h1>
+<main class="conteudo-listagem">
 
-    <form asp-controller="Artista" asp-action="Cadastrar" method="post" enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+    <section class="cabecalho-pagina">
+        <h1>Cadastrar Artista</h1>
+        <p>Preencha as informações para cadastrar um novo artista no MusicHUB.</p>
+    </section>
 
-        <div class="campo-formulario">
-            <label asp-for="Nome">Nome do Artista</label>
-            <input asp-for="Nome" maxlength="50" placeholder="Ex.: Matuê" />
-            <span asp-validation-for="Nome" class="mensagem-erro"></span>
-        </div>
+    <section class="card-listagem">
 
-        <div class="campo-formulario">
-            <label asp-for="Nacionalidade">Nacionalidade</label>
-            <input asp-for="Nacionalidade" maxlength="50" placeholder="Ex.: Brasileira" />
-            <span asp-validation-for="Nacionalidade" class="mensagem-erro"></span>
-        </div>
+        <form asp-controller="Artista" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              class="formulario-usuario">
 
-        <div class="campo-formulario">
-            <label asp-for="Foto">Foto do Artista</label>
-            <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp" />
-            <span asp-validation-for="Foto" class="mensagem-erro"></span>
-        </div>
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
+            </div>
 
-        <div class="campo-formulario">
-            <label>Gêneros Musicais</label>
-            @foreach (var genero in Model.GenerosDisponiveis)
-            {
-                <label>
-                    <input type="checkbox" name="GenerosSelecionados" value="@genero.IdGeneroMusical"
-                    @(Model.GenerosSelecionados.Contains(genero.IdGeneroMusical) ? "checked" : "") />
-                    @genero.Nome
+            <!-- FOTO DO ARTISTA -->
+            <div class="area-foto">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    <i class="fa-solid fa-pencil"></i>
+                    <p>Adicionar foto</p>
+                    <span>Clique para selecionar uma imagem</span>
                 </label>
-            }
-        </div>
 
-        <button type="submit">Cadastrar Artista</button>
-    </form>
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- NOME DO ARTISTA -->
+            <div class="campo-formulario">
+
+                <label asp-for="Nome">Nome do Artista</label>
+
+                <input asp-for="Nome" maxlength="50" placeholder="Ex.: Matuê">
+
+                <span asp-validation-for="Nome" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- NACIONALIDADE -->
+            <div class="campo-formulario">
+
+                <label asp-for="Nacionalidade">Nacionalidade</label>
+
+                <input asp-for="Nacionalidade" maxlength="50" placeholder="Ex.: Brasileira">
+
+                <span asp-validation-for="Nacionalidade" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- GÊNERO MUSICAL -->
+            
+            <div class="campo-formulario">
+                <label asp-for="GeneroSelecionado">Gênero Musical</label>
+
+                <select asp-for="GeneroSelecionado"
+                        asp-items="@(new SelectList(Model.GenerosDisponiveis, "IdGeneroMusical", "Nome"))">
+                    <option value="">Selecione um gênero</option>
+                </select>
+
+                <span asp-validation-for="GeneroSelecionado" class="mensagem-erro"></span>
+            </div>
+
+            <!-- BOTÃO CADASTRAR -->
+            <div class="area-botao">
+
+                <button type="submit" class="botao-cadastrar">
+                    Cadastrar Artista
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
 
     <partial name="_Rodape" />
+
 </main>
 
 @section Scripts {
