@@ -252,12 +252,12 @@
 }
 
 .artista-item img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--vermelho);
-  box-shadow: 0 4px 25px var(--vermelho);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--vermelho);
+    box-shadow: 0 4px 25px var(--vermelho);
 }
 
 .artista-item p {
