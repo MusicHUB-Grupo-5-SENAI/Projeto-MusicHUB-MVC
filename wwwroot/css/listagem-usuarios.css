@@ -10,15 +10,16 @@
   font-size: 28px; 
   font-weight: 500;
   letter-spacing: 1px;
-  margin-bottom: 20px; 
+  margin-bottom: 10px; 
 }
 
 .banner-chamada span { 
   color: var(--vermelho); 
 }
 
-.banner-chamada p {
+.banner p {
     font-size: 20px;
+    text-align: left;
 }
 
 .area-busca {
@@ -456,4 +457,13 @@
 .botao-excluir:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+.card-listagem .usuario,
+.card-listagem .campo-busca,
+.card-listagem .botao-filtro,
+.card-listagem .caixa-filtros,
+.card-listagem .campo-filtro select,
+.card-listagem .botao-acao {
+    border-width: 2px;
 }

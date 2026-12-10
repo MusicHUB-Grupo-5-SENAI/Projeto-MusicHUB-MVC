@@ -5,18 +5,20 @@
     bool homeAtivo = controllerAtual == "Home" && actionAtual == "Index";
     bool exploreAtivo = controllerAtual == "Home" && actionAtual == "Explore";
 
-    bool cadastrarUsuarioAtivo =
-        controllerAtual == "Usuario" && actionAtual == "Cadastrar";
-
     bool cadastrarConteudoAtivo =
         (controllerAtual == "Album" && (actionAtual == "SelecionarCadastro" || actionAtual == "Cadastrar")) ||
         (controllerAtual == "Artista" && actionAtual == "Cadastrar") ||
         (controllerAtual == "Estacoes" && actionAtual == "Cadastrar") ||
         (controllerAtual == "Musica" && actionAtual == "Cadastrar");
 
+    bool cadastrarUsuarioAtivo =
+        controllerAtual == "Usuario" && actionAtual == "Cadastrar";
+
     bool listarUsuariosAtivo =
         controllerAtual == "Usuario" &&
         (actionAtual == "Index" || actionAtual == "Editar");
+
+    bool configuracoesAtivo = controllerAtual == "Configuracoes";
 }
 
 <nav class="menu-lateral-esquerdo">
@@ -55,21 +57,23 @@
         <a asp-controller="Usuario" asp-action="Cadastrar" class="@(cadastrarUsuarioAtivo ? "ativo" : "")"
            title="Cadastrar usuário">
 
-            <img class="icone-gestao" src="~/imgs/cadastrar-usuario.svg" alt="Cadastrar usuários">
+            <img class="icone-gestao icone-usuario" src="~/imgs/cadastrar-usuario.svg" alt="Cadastrar usuário">
 
         </a>
+
+        <!-- CADASTRAR CONTEÚDO -->
 
         <a asp-controller="Album" asp-action="SelecionarCadastro" class="@(cadastrarConteudoAtivo ? "ativo" : "")"
            title="Cadastrar conteúdo">
 
-            <img class="icone-gestao" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar conteúdo">
+            <img class="icone-gestao icone-musica" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar conteúdo">
 
         </a>
 
         <a asp-controller="Usuario" asp-action="Index" class="@(listarUsuariosAtivo ? "ativo" : "")"
            title="Listar usuários">
 
-            <img class="icone-gestao" src="~/imgs/listar-usuarios.svg" alt="Listar usuários">
+            <img class="icone-gestao icone-cards" src="~/imgs/listar-usuarios.svg" alt="Listar usuários">
 
         </a>
 
@@ -81,8 +85,18 @@
 
     <div class="menu-grupo">
 
-        <a href="#" title="Configurações (em breve)">
-            <img src="~/imgs/configuracoes.svg" alt="Configurações">
+        <a asp-controller="Configuracoes" asp-action="Conta" class="@(configuracoesAtivo ? "ativo" : "")"
+           title="Configurações">
+
+            @if (configuracoesAtivo)
+            {
+                <img src="~/imgs/configuracoes-cheio.svg" alt="Configurações">
+            }
+            else
+            {
+                <img src="~/imgs/configuracoes.svg" alt="Configurações">
+            }
+
         </a>
 
         <form asp-controller="Login" asp-action="Logout" method="post">

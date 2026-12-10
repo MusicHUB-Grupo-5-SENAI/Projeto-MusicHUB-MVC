@@ -45,7 +45,8 @@
     max-width: none;
     margin: 0 auto 30px;
     padding: 35px;
-    border: 1px solid var(--borda-card);
+
+    border: 2px solid var(--borda-card);
     border-radius: 14px;
     background: var(--fundo-card);
     box-shadow: var(--sombra-painel);
@@ -153,7 +154,8 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 15px;
-    border: 1px solid var(--borda-card);
+
+    border: 2px solid var(--borda-card);
     border-radius: 8px;
     outline: none;
     background: #101F30;

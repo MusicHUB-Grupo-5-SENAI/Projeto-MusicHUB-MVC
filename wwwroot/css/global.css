@@ -128,7 +128,7 @@ button:hover {
   width: 100%;
   margin: 0 auto 30px;
   padding: 35px;
-  border: 1px solid var(--borda-card);
+  border: 2px solid var(--borda-card);
   border-radius: 14px;
   background: var(--fundo-card);
   box-shadow: var(--sombra-painel);
@@ -276,12 +276,10 @@ button:hover {
   width: 100%;
 }
 
-/* No menu do Ouvinte (2 grupos), o grupo superior ocupa mais espaço */
 .menu-lateral-esquerdo:not(:has(.menu-grupo:nth-child(5))) .menu-grupo:first-child {
   flex: 2;
 }
 
-/* No menu do Admin (3 grupos), o bloco central de gestão ganha mais destaque */
 .menu-lateral-esquerdo .menu-grupo:nth-child(3):not(:last-child) {
   flex: 1.6;
 }
@@ -305,9 +303,9 @@ button:hover {
 
 .menu-lateral-esquerdo a:hover,
 .menu-lateral-esquerdo a.ativo,
-.menu-lateral-esquerdo button:hover { 
-  opacity: 1; 
-  transform: scale(1.1); 
+.menu-lateral-esquerdo button:hover {
+  opacity: 1;
+  transform: scale(1.1);
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
@@ -318,9 +316,19 @@ button:hover {
   object-fit: contain;
 }
 
-.menu-lateral-esquerdo a img.icone-gestao {
+.menu-lateral-esquerdo a img.icone-usuario {
   width: 38px;
   height: 38px;
+}
+
+.menu-lateral-esquerdo a img.icone-musica {
+  width: 38px;
+  height: 38px;
+}
+
+.menu-lateral-esquerdo a img.icone-cards {
+  width: 32px;
+  height: 32px;
 }
 
 .menu-lateral-esquerdo hr {

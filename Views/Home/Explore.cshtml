@@ -1,4 +1,3 @@
-@model Projeto_MusicHUB_MVC_1.ViewModels.HomeExploreViewModel
 
 @{
     ViewData["Title"] = "Explore";
@@ -15,62 +14,94 @@
 
     <section class="novidades">
         <h2 class="banner-chamada">MÚSICAS EM <span>ALTA</span><i class="fa-solid fa-fire-flame-curved"></i></h2>
+
         <div class="cards-carrossel">
-            @foreach (var musica in Model.MusicasEmAlta)
-            {
-                <div class="card-capa" data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
-                    <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
-                    <p class="card-nome">@musica.NomeMusica</p>
-                    <span class="card-sub">@(string.IsNullOrEmpty(musica.NomesArtistas) ? "Artista desconhecido" : musica.NomesArtistas)</span>
-                </div>
-            }
+            <div class="card-capa">
+                <img src="~/imgs/musica_recomenda-Largado_as_tracas.png" alt="">
+                <p class="card-nome">Largado as traças</p>
+                <span class="card-sub">Nicolas e Guilherme</span>
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
+                <p class="card-nome">Sorriso no rosto</p>
+                <span class="card-sub">Mc IG</span>
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
+                <p class="card-nome">Medo bobo</p>
+                <span class="card-sub">Maiara e Maraisa</span>
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
+                <p class="card-nome">Te esperando</p>
+                <span class="card-sub">Luan Santana</span>
+            </div>
         </div>
     </section>
 
     <section class="top-rankings">
         <h2 class="banner-chamada">TOP <span>RANKINGS</span><i class="fa-solid fa-trophy"></i></h2>
+
         <div class="cards-carrossel">
             <div class="card-capa">
                 <img src="~/imgs/Widget global.png" alt="Top Global">
             </div>
+
             <div class="card-capa">
                 <img src="~/imgs/Widget Brasil.png" alt="Top Brasil">
             </div>
+
             <div class="card-capa">
                 <img src="~/imgs/Widget salvos.png" alt="Mais Salvos">
             </div>
+
             <div class="card-capa">
-                <img src="~/imgs/Widget compartilhadas.png" alt="Mais Compartilhadas">
+                <img src="~/imgs/Widget compartilhadas.png" alt="Mais Compartilhados">
             </div>
         </div>
     </section>
 
     <section class="estilos">
         <h2 class="banner-chamada">ESTILOS EM <span>ALTA</span><i class="fa-solid fa-fire-flame-curved"></i></h2>
+
         <div class="cards-carrossel">
-            @foreach (var estilo in Model.EstilosEmAlta)
-            {
-                <a asp-controller="Estacoes" asp-action="Index" asp-route-generoId="@estilo.IdGeneroMusical">
-                    <div class="card-capa">
-                        <img src="@Url.Content("~/" + estilo.ImagemGenero)" alt="@estilo.Nome">
-                    </div>
-                </a>
-            }
+            <div class="card-capa">
+                <img src="~/imgs/Trap.png" alt="Trap">
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/Funk.png" alt="Funk">
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/Phonk.png" alt="Phonk">
+            </div>
+
+            <div class="card-capa">
+                <img src="~/imgs/Afrobeats.png" alt="Afrobeats">
+            </div>
         </div>
     </section>
 
     <section class="descobertas">
         <h2 class="banner-chamada"><span>DESCOBERTAS</span><i class="fa-solid fa-lightbulb"></i></h2>
+
         <div class="cards-carrossel">
             <div class="card-capa">
                 <img src="~/imgs/Músicas para a madrugada.png" alt="Músicas para a madrugada">
             </div>
+
             <div class="card-capa">
                 <img src="~/imgs/Músicas clássicas.png" alt="Músicas clássicas">
             </div>
+
             <div class="card-capa">
                 <img src="~/imgs/Good vibes.png" alt="Good vibes">
             </div>
+
             <div class="card-capa">
                 <img src="~/imgs/Novos artistas.png" alt="Novos artistas">
             </div>

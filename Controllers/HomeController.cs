@@ -81,43 +81,9 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public async Task<IActionResult> Explore()
+    public IActionResult Explore()
     {
-        // 1. Músicas em Alta (ordenadas por quantidade de favoritos no banco)
-        var musicasEmAlta = await _context.Musica
-            .AsNoTracking()
-            .Include(m => m.IdArtista)
-            .OrderByDescending(m => m.FavoritoMusica.Count)
-            .Take(4)
-            .Select(m => new MusicaCardViewModel
-            {
-                IdMusica = m.IdMusica,
-                NomeMusica = m.NomeMusica,
-                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
-                ArquivoMusica = m.ArquivoMusica ?? string.Empty,
-                NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome))
-            })
-            .ToListAsync();
-
-        // 2. Estilos em Alta (busca da tabela GeneroMusical e associa com suas imagens em imgs/)
-        var estilosEmAlta = await _context.GeneroMusical
-            .AsNoTracking()
-            .Take(4)
-            .Select(g => new GeneroCardViewModel
-            {
-                IdGeneroMusical = g.IdGeneroMusical,
-                Nome = g.Nome,
-                ImagemGenero = $"imgs/{g.Nome}.png"
-            })
-            .ToListAsync();
-
-        var viewModel = new HomeExploreViewModel
-        {
-            MusicasEmAlta = musicasEmAlta,
-            EstilosEmAlta = estilosEmAlta
-        };
-
-        return View(viewModel);
+        return View();
     }
 
     [Authorize(Roles = "Ouvinte")]
