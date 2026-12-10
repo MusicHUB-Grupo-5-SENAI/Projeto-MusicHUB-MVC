@@ -1,0 +1,257 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Música";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-listagem">
+
+    <section class="cabecalho-pagina">
+        <h1>Cadastrar Música</h1>
+        <p>Preencha as informações para cadastrar uma nova música.</p>
+    </section>
+
+    <section class="card-listagem">
+
+        <form asp-controller="Musica" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              class="formulario-usuario">
+
+            @Html.AntiForgeryToken()
+
+            <!-- IMAGEM DA MÚSICA -->
+
+            <div class="area-foto">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    <i class="fa-solid fa-pencil"></i>
+                    <p>Adicionar capa da música</p>
+                    <span>Clique para selecionar uma imagem</span>
+                </label>
+
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- NOME DA MÚSICA -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="NomeMusica">Nome da Música</label>
+
+                <input asp-for="NomeMusica" maxlength="100" placeholder="Ex.: Nome da música">
+
+                <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- TIPO DE CADASTRO -->
+
+            <div class="campo-formulario">
+
+                <label for="tipo-cadastro">O que deseja cadastrar?</label>
+
+                <select id="tipo-cadastro">
+                    <option value="">Selecione uma opção</option>
+                    <option value="artista">Artista</option>
+                    <option value="album">Álbum</option>
+                    <option value="estacao">Estação</option>
+                    <option value="musica" selected>Música</option>
+                </select>
+
+            </div>
+
+
+            <!-- DATA DE LANÇAMENTO -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="DataLancamento">Data de Lançamento</label>
+
+                <input asp-for="DataLancamento" type="date">
+
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- DURAÇÃO -->
+
+            <div class="campo-formulario">
+
+                <label>Duração da Música</label>
+
+                <div class="campos-duracao">
+
+                    <div>
+                        <input asp-for="DuracaoMinutos" type="number" min="0" max="600" placeholder="Minutos">
+                        <small>Minutos</small>
+                    </div>
+
+                    <div>
+                        <input asp-for="DuracaoSegundosParte" type="number" min="0" max="59" placeholder="Segundos">
+                        <small>Segundos</small>
+                    </div>
+
+                </div>
+
+                <span asp-validation-for="DuracaoMinutos" class="mensagem-erro"></span>
+                <span asp-validation-for="DuracaoSegundosParte" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- ÁLBUM -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="IdAlbumSelecionado">Álbum</label>
+
+                <select asp-for="IdAlbumSelecionado"
+                        asp-items="@(new SelectList(Model.AlbunsDisponiveis, "IdAlbum", "TituloAlbum"))">
+
+                    <option value="">Música sem álbum</option>
+
+                </select>
+
+                <span asp-validation-for="IdAlbumSelecionado" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- ARTISTAS -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="ArtistasSelecionados">Artistas da Música</label>
+
+                <select asp-for="ArtistasSelecionados"
+                        asp-items="@(new MultiSelectList(Model.ArtistasDisponiveis, "IdArtista", "Nome"))" multiple>
+                </select>
+
+                <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro"></span>
+
+                <small>
+                    Para selecionar vários artistas, mantenha Ctrl pressionado enquanto clica.
+                </small>
+
+            </div>
+
+            <!-- GÊNEROS MUSICAIS -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="GenerosSelecionados">Gêneros Musicais</label>
+
+                <select asp-for="GenerosSelecionados"
+                        asp-items="@(new MultiSelectList(Model.GenerosDisponiveis, "IdGeneroMusical", "Nome"))" multiple>
+                </select>
+
+                <span asp-validation-for="GenerosSelecionados" class="mensagem-erro"></span>
+
+                <small>
+                    Para selecionar vários gêneros, mantenha Ctrl pressionado enquanto clica.
+                </small>
+
+            </div>
+
+           
+            <!-- ARQUIVO DE ÁUDIO -->
+
+            <div class="campo-formulario campo-arquivo-audio">
+
+                <label asp-for="ArquivoAudio">Arquivo de Áudio</label>
+
+                <input asp-for="ArquivoAudio" type="file" id="arquivo-audio" class="input-arquivo-audio"
+                       accept=".mp3,audio/mpeg">
+
+                <label for="arquivo-audio" class="botao-selecionar-audio">
+
+                    <span class="icone-upload-audio">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </span>
+
+                    <span class="texto-upload-audio">
+                        <strong>Selecionar arquivo de áudio</strong>
+                        <span>Clique para escolher uma música em MP3</span>
+                    </span>
+
+                </label>
+
+                <div id="nome-arquivo-audio" class="nome-arquivo-audio">
+                    <i class="fa-solid fa-file-audio"></i>
+                    <span>Nenhum arquivo selecionado</span>
+                </div>
+
+                <div id="pre-visualizacao-audio" class="player-audio">
+
+                    <button type="button" id="botao-play-audio" class="botao-play-audio" aria-label="Reproduzir áudio">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+
+                    <div class="controles-audio">
+
+                        <div class="informacoes-tempo-audio">
+                            <span id="tempo-atual-audio">0:00</span>
+                            <span id="duracao-audio">0:00</span>
+                        </div>
+
+                        <input type="range" id="barra-progresso-audio" class="barra-progresso-audio" min="0" max="100"
+                               value="0" aria-label="Progresso da música">
+
+                    </div>
+
+                    <div class="controle-volume-audio">
+                        <i class="fa-solid fa-volume-high"></i>
+
+                        <input type="range" id="barra-volume-audio" class="barra-volume-audio" min="0" max="1"
+                               step="0.01" value="1" aria-label="Volume">
+                    </div>
+
+                </div>
+
+                <span asp-validation-for="ArquivoAudio" class="mensagem-erro"></span>
+
+                <small>Formato permitido: MP3.</small>
+
+            </div>
+
+
+            <!-- RESUMO DE VALIDAÇÃO -->
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+
+            <!-- BOTÃO -->
+
+            <div class="area-botao">
+
+                <button type="submit" class="botao-cadastrar">
+                    Cadastrar Música
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+@section Scripts {
+
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
+    <script src="~/js/exibicao-audio-musica.js" asp-append-version="true"></script>
+
+}

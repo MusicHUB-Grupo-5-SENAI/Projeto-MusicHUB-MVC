@@ -1,0 +1,132 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarAlbumViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Álbum";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-listagem">
+
+    <section class="cabecalho-pagina">
+        <h1>Cadastrar Álbum</h1>
+        <p>Preencha as informações para cadastrar um novo álbum.</p>
+    </section>
+
+    <section class="card-listagem">
+
+        <form asp-controller="Album" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              class="formulario-usuario">
+
+            @Html.AntiForgeryToken()
+
+            <!-- FOTO DO ÁLBUM -->
+
+            <div class="area-foto">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    <i class="fa-solid fa-pencil"></i>
+                    <p>Adicionar capa do álbum</p>
+                    <span>Clique para selecionar uma imagem</span>
+                </label>
+
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- TÍTULO -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="TituloAlbum">Título do Álbum</label>
+
+                <input asp-for="TituloAlbum" maxlength="150" placeholder="Ex.: Máquina do Tempo">
+
+                <span asp-validation-for="TituloAlbum" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- DATA DE LANÇAMENTO -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="DataLancamento">Data de Lançamento</label>
+
+                <input asp-for="DataLancamento" type="date">
+
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- TIPO DE CADASTRO -->
+
+            <div class="campo-formulario">
+
+                <label for="tipo-cadastro">O que deseja cadastrar?</label>
+
+                <select id="tipo-cadastro">
+                    <option value="">Selecione uma opção</option>
+                    <option value="artista">Artista</option>
+                    <option value="album" selected>Álbum</option>
+                    <option value="estacao">Estação</option>
+                    <option value="musica">Música</option>
+                </select>
+
+            </div>
+
+            <!-- ARTISTAS -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="ArtistasSelecionados">Artistas do Álbum</label>
+
+                <select asp-for="ArtistasSelecionados"
+                        asp-items="@(new MultiSelectList(Model.ArtistasDisponiveis, "IdArtista", "Nome"))" multiple>
+                </select>
+
+                <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro"></span>
+
+                <small>
+                    Para selecionar vários artistas, mantenha Ctrl pressionado enquanto clica.
+                </small>
+
+            </div>
+
+            <!-- VALIDAÇÃO -->
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+
+            <!-- BOTÃO -->
+
+            <div class="area-botao">
+
+                <button type="submit" class="botao-cadastrar">
+                    Cadastrar Álbum
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+@section Scripts {
+
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
+}

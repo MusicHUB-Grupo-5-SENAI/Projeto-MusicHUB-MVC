@@ -3,6 +3,7 @@
 
 @{
     ViewData["Title"] = "Cadastrar Artista";
+    ViewData["BodyClass"] = "pagina-listagem";
 }
 
 @section Styles {
@@ -24,10 +25,15 @@
         <form asp-controller="Artista" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
               class="formulario-usuario">
 
+            @Html.AntiForgeryToken()
+
+            <!-- VALIDAÇÃO -->
+
             <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
             </div>
 
             <!-- FOTO DO ARTISTA -->
+
             <div class="area-foto">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
@@ -43,6 +49,7 @@
             </div>
 
             <!-- NOME DO ARTISTA -->
+
             <div class="campo-formulario">
 
                 <label asp-for="Nome">Nome do Artista</label>
@@ -54,6 +61,7 @@
             </div>
 
             <!-- NACIONALIDADE -->
+
             <div class="campo-formulario">
 
                 <label asp-for="Nacionalidade">Nacionalidade</label>
@@ -64,20 +72,41 @@
 
             </div>
 
-            <!-- GÊNERO MUSICAL -->
-            
+            <!-- SELEÇÃO DO TIPO DE CADASTRO -->
+
             <div class="campo-formulario">
+
+                <label for="tipo-cadastro">O que deseja cadastrar?</label>
+
+                <select id="tipo-cadastro">
+                    <option value="">Selecione uma opção</option>
+                    <option value="artista" selected>Artista</option>
+                    <option value="album">Álbum</option>
+                    <option value="estacao">Estação</option>
+                    <option value="musica">Música</option>
+                </select>
+
+            </div>
+
+            <!-- GÊNERO MUSICAL -->
+
+            <div class="campo-formulario">
+
                 <label asp-for="GeneroSelecionado">Gênero Musical</label>
 
                 <select asp-for="GeneroSelecionado"
                         asp-items="@(new SelectList(Model.GenerosDisponiveis, "IdGeneroMusical", "Nome"))">
+
                     <option value="">Selecione um gênero</option>
+
                 </select>
 
                 <span asp-validation-for="GeneroSelecionado" class="mensagem-erro"></span>
+
             </div>
 
             <!-- BOTÃO CADASTRAR -->
+
             <div class="area-botao">
 
                 <button type="submit" class="botao-cadastrar">
@@ -95,6 +124,9 @@
 </main>
 
 @section Scripts {
-    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
+
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
     <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
 }

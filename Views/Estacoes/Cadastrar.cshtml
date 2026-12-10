@@ -1,0 +1,142 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarEstacaoViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Estação";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-listagem">
+
+    <section class="cabecalho-pagina">
+        <h1>Cadastrar Estação</h1>
+        <p>Preencha as informações para cadastrar uma nova estação musical.</p>
+    </section>
+
+    <section class="card-listagem">
+
+        <form asp-controller="Estacoes" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              class="formulario-usuario">
+
+            @Html.AntiForgeryToken()
+
+            <!-- IMAGEM DA ESTAÇÃO -->
+
+            <div class="area-foto">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    <i class="fa-solid fa-pencil"></i>
+                    <p>Adicionar imagem da estação</p>
+                    <span>Clique para selecionar uma imagem</span>
+                </label>
+
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- NOME DA ESTAÇÃO -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="NomeEstacao">Nome da Estação</label>
+
+                <input asp-for="NomeEstacao" maxlength="100" placeholder="Ex.: Estação Pop">
+
+                <span asp-validation-for="NomeEstacao" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- TIPO DE CADASTRO -->
+
+            <div class="campo-formulario">
+
+                <label for="tipo-cadastro">O que deseja cadastrar?</label>
+
+                <select id="tipo-cadastro">
+                    <option value="">Selecione uma opção</option>
+                    <option value="artista">Artista</option>
+                    <option value="album">Álbum</option>
+                    <option value="estacao" selected>Estação</option>
+                    <option value="musica">Música</option>
+                </select>
+
+            </div>
+
+            <!-- GÊNEROS MUSICAIS -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="GenerosSelecionados">Gêneros Musicais</label>
+
+                <select asp-for="GenerosSelecionados" asp-items="@(new MultiSelectList(
+                            Model.GenerosDisponiveis,
+                            "IdGeneroMusical",
+                            "Nome"))" multiple>
+                </select>
+
+                <span asp-validation-for="GenerosSelecionados" class="mensagem-erro"></span>
+
+                <small>
+                    Para selecionar vários gêneros, mantenha Ctrl pressionado enquanto clica.
+                </small>
+
+            </div>
+
+            <!-- MÚSICAS -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="MusicasSelecionadas">Músicas da Estação</label>
+
+                <select asp-for="MusicasSelecionadas" asp-items="@(new MultiSelectList(
+                            Model.MusicasDisponiveis,
+                            "IdMusica",
+                            "NomeMusica"))" multiple>
+                </select>
+
+                <span asp-validation-for="MusicasSelecionadas" class="mensagem-erro"></span>
+
+                <small>
+                    Para selecionar várias músicas, mantenha Ctrl pressionado enquanto clica.
+                </small>
+
+            </div>
+
+            <!-- VALIDAÇÃO -->
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
+
+            <!-- BOTÃO -->
+
+            <div class="area-botao">
+
+                <button type="submit" class="botao-cadastrar">
+                    Cadastrar Estação
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+@section Scripts {
+
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
+}
