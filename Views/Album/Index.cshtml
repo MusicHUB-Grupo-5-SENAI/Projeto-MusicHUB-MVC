@@ -1,9 +1,11 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.AlbumViewModel
+
 @{
-    ViewData["Title"] = "Album";
+    ViewData["Title"] = Model.TituloAlbum;
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-album.css">
+    <link rel="stylesheet" href="~/css/tela-album.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -11,32 +13,34 @@
 
 <main class="conteudo-principal">
 
-
     <div class="caixas-conteudo">
 
         <div class="musica-principal">
 
             <div class="capa">
-                <img src="~/imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                <img src="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))" alt="Capa de @Model.TituloAlbum">
             </div>
 
             <div class="album">
                 <div class="infos-album">
                     <p class="tipo">Album</p>
-                    <h3>Contradições</h3>
+                    <h3>@Model.TituloAlbum</h3>
                     <p class="detalhes">
-                        <span>Kayblack</span>
-                        <span>2023</span>
-                        <span>7 músicas, 17 min 50 s</span>
+                        <span>@Model.NomesArtistas</span>
+                        <span>@Model.AnoLancamento</span>
+                        <span>@Model.TotalMusicas @(Model.TotalMusicas == 1 ? "música" : "músicas"), @Model.DuracaoTotal</span>
                     </p>
                 </div>
 
                 <div class="infos-icones">
-                    <i class="fa-solid fa-play"></i>
-                    <i class="fa-solid fa-heart"></i>
-                    <i class="fa-solid fa-shuffle"></i>
-                    <i class="fa-regular fa-circle-down"></i>
-                    <i class="fa-solid fa-ellipsis"></i>
+                    <i class="fa-solid fa-play" title="Reproduzir álbum"></i>
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <i class="fa-solid fa-heart" title="Favoritar álbum"></i>
+                    }
+                    <i class="fa-solid fa-shuffle" title="Ordem aleatória"></i>
+                    <i class="fa-regular fa-circle-down" title="Baixar"></i>
+                    <i class="fa-solid fa-ellipsis" title="Mais opções"></i>
                 </div>
             </div>
 
@@ -53,110 +57,62 @@
                 </div>
             </div>
 
-            <hr> <!-- Linha de divisao -->
+            <hr>
 
             <div class="musicas-recomendadas">
-                <div class="musica-linha">
-                    <span class="numero">1</span>
-                    <div class="musica-textos">
-                        <strong>Desejos</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:08</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">2</span>
-                    <div class="musica-textos">
-                        <strong>Segredo</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">1:44</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">3</span>
-                    <div class="musica-textos">
-                        <strong>Preferida</strong>
-                        <span>Kayblack, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:10</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">4</span>
-                    <div class="musica-textos">
-                        <strong>Sal e Pimenta</strong>
-                        <span>Kayblack, Veigh, Vulgo FK, WEY, Nagalli</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">3:26</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">5</span>
-                    <div class="musica-textos">
-                        <strong>Superficial</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:16</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">6</span>
-                    <div class="musica-textos">
-                        <strong>Melhor Só</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">3:49</span>
-                </div>
-
-                <div class="musica-linha">
-                    <span class="numero">7</span>
-                    <div class="musica-textos">
-                        <strong>C'est la vie (Bônus)</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:04</span>
-                </div>
+                @if (Model.Faixas.Any())
+                {
+                    @foreach (var faixa in Model.Faixas)
+                    {
+                        <div class="musica-linha"
+                             data-audio="@Url.Content("~/" + faixa.ArquivoMusica.TrimStart('/'))"
+                             data-titulo="@faixa.NomeMusica"
+                             data-artista="@faixa.NomesArtistas"
+                             data-capa="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))">
+                            <span class="numero">@faixa.Numero</span>
+                            <div class="musica-textos">
+                                <strong>
+                                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@faixa.IdMusica" style="color: inherit; text-decoration: none;">
+                                        @faixa.NomeMusica
+                                    </a>
+                                </strong>
+                                <span>@faixa.NomesArtistas</span>
+                            </div>
+                            @if (User.IsInRole("Ouvinte"))
+                            {
+                                <i class="fa-regular fa-heart" data-id-musica="@faixa.IdMusica"></i>
+                            }
+                            <span class="duracao">@faixa.Duracao</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p style="padding: 16px; opacity: 0.7;">Nenhuma faixa cadastrada neste álbum ainda.</p>
+                }
             </div>
 
         </div>
 
     </div>
 
-    <section class="relacionados">
-        <h2 class="secao-titulo">RELACIONADOS AO <span>ARTISTA</span></h2>
+    @if (Model.RelacionadosArtista.Any())
+    {
+        <section class="relacionados">
+            <h2 class="secao-titulo">RELACIONADOS AO <span>ARTISTA</span></h2>
 
-        <div class="cards-carrossel">
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Carnivoro.png" alt="">
-                <p class="card-nome">Carnivoro</p>
-                <span class="card-sub">Mc Jacaré, Mc Lele JP, Mc Negão Original & DJ Japa NK</span>
+            <div class="cards-carrossel">
+                @foreach (var rel in Model.RelacionadosArtista)
+                {
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@rel.IdMusica" class="card-capa" style="text-decoration: none; color: inherit;">
+                        <img src="@Url.Content("~/" + rel.ImagemMusica.TrimStart('/'))" alt="@rel.NomeMusica">
+                        <p class="card-nome">@rel.NomeMusica</p>
+                        <span class="card-sub">@rel.NomesArtistas</span>
+                    </a>
+                }
             </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
-                <p class="card-nome">Sorriso no rosto</p>
-                <span class="card-sub">Mc IG</span>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
-                <p class="card-nome">Medo bobo</p>
-                <span class="card-sub">Maiara e Maraisa</span>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
-                <p class="card-nome">Te esperando</p>
-                <span class="card-sub">Luan santana</span>
-            </div>
-        </div>
-    </section>
+        </section>
+    }
 
     <partial name="_Rodape" />
 

@@ -187,12 +187,14 @@
                     <img src="~/imgs/trap_e_funk-grupo_estacoes.png" alt="">
                     <p class="card-nome">Trap e Funk</p>
                 </div>
-                <a href="~/tela_Estacoes/estacoes.html">
+
+                <a asp-controller="Estacoes" asp-action="Index" class="@(estacoesAtiva ? "ativo" : "")" title="Estações">
                     <div class="card-capa">
                         <img src="~/imgs/sertanejo_e_pagode-grupo_estacoes.png" alt="">
                         <p class="card-nome">Sertanejo e Pagode</p>
                     </div>
                 </a>
+
                 <div class="card-capa">
                     <img src="~/imgs/trap_e_pop-grupo_estacoes.png" alt="">
                     <p class="card-nome">Trap e Pop</p>
@@ -212,4 +214,7 @@
 
 @section Scripts {
     <script src="~/js/home.js"></script>
+}
+@functions {
+    private bool estacoesAtiva;
 }

@@ -26,7 +26,7 @@ public class ArtistaController : Controller
     public async Task<IActionResult> Index(int? id)
     {
         var query = _context.Artista
-            .AsNoTracking()
+            .AsNoTrackingWithIdentityResolution()
             .Include(a => a.FavoritoArtista)
             .Include(a => a.IdGeneroMusical)
             .Include(a => a.IdAlbum)
@@ -34,14 +34,37 @@ public class ArtistaController : Controller
             .Include(a => a.IdMusica)
                 .ThenInclude(m => m.IdArtista)
             .AsQueryable();
-
+            
         var artista = id.HasValue
             ? await query.FirstOrDefaultAsync(a => a.IdArtista == id.Value)
             : await query.FirstOrDefaultAsync();
 
+        // Fallback: enquanto o banco estiver vazio, exibe o perfil padrão do protótipo
         if (artista == null)
         {
-            return NotFound();
+            var vmPadrao = new ArtistaViewModel
+            {
+                IdArtista = 0,
+                Nome = "Matuê",
+                ImagemArtista = "imgs/artistas-matuezao.png",
+                GeneroPrincipal = "Trap",
+                TotalInscritos = 9999,
+                UsuarioInscrito = false,
+                AlbunsPrincipais = new List<AlbumCardViewModel>
+                {
+                    new() { IdAlbum = 0, TituloAlbum = "Xtranho", ImagemAlbum = "imgs/musica_recomenda-Backstage.png", NomesArtistas = "Matuê" },
+                    new() { IdAlbum = 0, TituloAlbum = "333", ImagemAlbum = "imgs/Capa_do_álbum_333.png", NomesArtistas = "Matuê" },
+                    new() { IdAlbum = 0, TituloAlbum = "Maquina do tempo", ImagemAlbum = "imgs/Capa_do_álbum_Máquina_do_Tempo 1.png", NomesArtistas = "Matuê" }
+                },
+                MusicasPrincipais = new List<ArtistaMusicaItemViewModel>
+                {
+                    new() { IdMusica = 0, Numero = 1, NomeMusica = "Gorilla Roxo", ImagemMusica = "imgs/Capa_do_álbum_Máquina_do_Tempo 1.png", NomesArtistas = "Matuê", Duracao = "2:45", ArquivoMusica = "" },
+                    new() { IdMusica = 0, Numero = 2, NomeMusica = "Máquina do Tempo", ImagemMusica = "imgs/Capa_do_álbum_Máquina_do_Tempo 1.png", NomesArtistas = "Matuê", Duracao = "3:50", ArquivoMusica = "" },
+                    new() { IdMusica = 0, Numero = 3, NomeMusica = "Backstage", ImagemMusica = "imgs/musica_recomenda-Backstage.png", NomesArtistas = "Matuê", Duracao = "4:14", ArquivoMusica = "" }
+                }
+            };
+
+            return View(vmPadrao);
         }
 
         bool usuarioInscrito = false;
@@ -72,7 +95,7 @@ public class ArtistaController : Controller
             {
                 IdAlbum = al.IdAlbum,
                 TituloAlbum = al.TituloAlbum,
-                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum) ? "imgs/album-padrao.png" : al.ImagemAlbum,
+                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum) ? "imgs/album-padrao.png" : al.ImagemAlbum.TrimStart('/'),
                 NomesArtistas = al.IdArtista.Any()
                     ? string.Join(", ", al.IdArtista.Select(a => a.Nome))
                     : artista.Nome
@@ -86,7 +109,7 @@ public class ArtistaController : Controller
                 IdMusica = m.IdMusica,
                 Numero = i + 1,
                 NomeMusica = m.NomeMusica,
-                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica.TrimStart('/'),
                 NomesArtistas = m.IdArtista.Any()
                     ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
                     : artista.Nome,
@@ -99,7 +122,7 @@ public class ArtistaController : Controller
         {
             IdArtista = artista.IdArtista,
             Nome = artista.Nome,
-            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista) ? "imgs/artista-padrao.png" : artista.ImagemArtista,
+            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista) ? "imgs/artista-padrao.png" : artista.ImagemArtista.TrimStart('/'),
             GeneroPrincipal = generoPrincipal,
             TotalInscritos = artista.FavoritoArtista.Count,
             UsuarioInscrito = usuarioInscrito,
