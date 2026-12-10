@@ -196,3 +196,89 @@
     color: #ccc;
     text-align: right;
 }
+
+/* ===== BOTÕES DE FAVORITOS ===== */
+
+.infos-icones .btn-favorito,
+.musica-linha .btn-favorito {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.infos-icones .btn-favorito i {
+    font-size: 35px;
+    color: var(--vermelho);
+}
+
+.musica-linha .btn-favorito i {
+    font-size: 20px;
+    color: var(--vermelho);
+}
+
+.btn-favorito.favoritado i {
+    color: var(--vermelho);
+    opacity: 1;
+}
+
+.btn-favorito:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+/* ===== LINKS DAS MÚSICAS E ARTISTAS ===== */
+
+.musica-textos a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.musica-textos a:hover {
+    text-decoration: underline;
+}
+
+.musica-textos span a {
+    font-size: inherit;
+    color: inherit;
+}
+
+.detalhes a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.detalhes a:hover {
+    text-decoration: underline;
+}
+
+/* ===== AJUSTES DE ALINHAMENTO ===== */
+
+.capa {
+    flex-shrink: 0;
+}
+
+.album {
+    min-width: 0;
+}
+
+.musica-textos {
+    min-width: 0;
+}
+
+.musica-linha {
+    grid-template-columns: 40px minmax(0, 1fr) 24px 60px;
+}
+
+.album {
+    flex: 1;
+    min-width: 0;
+}
+
+.caixas-conteudo {
+    width: 100%;
+}

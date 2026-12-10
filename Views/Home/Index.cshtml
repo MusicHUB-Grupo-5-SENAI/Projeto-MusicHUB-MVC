@@ -68,7 +68,20 @@
                             <strong>@musica.NomeMusica</strong>
                         </a>
 
-                        <span>@musica.NomesArtistas</span>
+                        <span>
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+                        </span>
                     </div>
 
                     <button aria-label="Mais opções">
@@ -88,17 +101,29 @@
 
             @foreach (var musica in Model.NovidadesSemana)
             {
-                <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+                <div class="card-capa">
 
-                    <div class="card-capa">
-
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
                         <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
 
                         <p class="card-nome">@musica.NomeMusica</p>
-                        <span class="card-sub">@musica.NomesArtistas</span>
+                    </a>
 
-                    </div>
-                </a>
+                    <span class="card-sub">
+                        @for (int i = 0; i < musica.Artistas.Count; i++)
+                        {
+                            var artista = musica.Artistas[i];
+
+                            <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                            @if (i < musica.Artistas.Count - 1)
+                            {
+                                <text>, </text>
+                            }
+                        }
+                    </span>
+
+                </div>
             }
 
         </div>
@@ -108,24 +133,20 @@
         <h2 class="secao-titulo">ARTISTAS</h2>
 
         <div class="artistas-carrossel">
-            <a href="~/tela-artista/tela-artista.html">
-                <div class="artista-item">
-                    <img src="~/imgs/artistas-matuezao.png" alt="">
-                    <p>Matue</p>
-                </div>
-            </a>
-            <div class="artista-item">
-                <img src="~/imgs/artistas-periclao_novo.png" alt="">
-                <p>Pericles</p>
-            </div>
-            <div class="artista-item">
-                <img src="~/imgs/artistas-Marilia_Mendonca.png" alt="">
-                <p>Marilia Mendonça</p>
-            </div>
-            <div class="artista-item">
-                <img src="~/imgs/artistas-Michael_Jackson.png" alt="">
-                <p>Michael Jackson</p>
-            </div>
+
+            @foreach (var artista in Model.Artistas)
+            {
+                <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
+
+                    <div class="artista-item">
+                        <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
+
+                        <p>@artista.Nome</p>
+                    </div>
+
+                </a>
+            }
+
         </div>
     </section>
 
@@ -133,24 +154,20 @@
         <h2 class="secao-titulo">ESTAÇÕES</h2>
 
         <div class="cards-carrossel">
-            <div class="card-capa">
-                <img src="~/imgs/trap_e_funk-grupo_estacoes.png" alt="">
-                <p class="card-nome">Trap e Funk</p>
-            </div>
-            <a href="~/tela_Estacoes/estacoes.html">
-                <div class="card-capa">
-                    <img src="~/imgs/sertanejo_e_pagode-grupo_estacoes.png" alt="">
-                    <p class="card-nome">Sertanejo e Pagode</p>
-                </div>
-            </a>
-            <div class="card-capa">
-                <img src="~/imgs/trap_e_pop-grupo_estacoes.png" alt="">
-                <p class="card-nome">Trap e Pop</p>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/pop_e_hip_hop-grupo_estacoes.png" alt="">
-                <p class="card-nome">Pop e Hip Hop</p>
-            </div>
+
+            @foreach (var estacao in Model.Estacoes)
+            {
+                <a asp-controller="Estacoes" asp-action="Index" asp-route-id="@estacao.IdEstacao">
+
+                    <div class="card-capa">
+                        <img src="@Url.Content("~/" + estacao.ImagemEstacao.TrimStart('/'))" alt="@estacao.NomeEstacao">
+
+                        <p class="card-nome">@estacao.NomeEstacao</p>
+                    </div>
+
+                </a>
+            }
+
         </div>
     </section>
 

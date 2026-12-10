@@ -2,6 +2,7 @@ const botoes = document.querySelectorAll(".btn-favorito");
 
 botoes.forEach(botao => {
     botao.addEventListener("click", async () => {
+
         const id = botao.dataset.id;
         const url = botao.dataset.url;
         const parametro = botao.dataset.parametro;
@@ -29,25 +30,52 @@ botoes.forEach(botao => {
             }
 
             const dados = await resposta.json();
-            const icone = botao.querySelector("i");
 
             botao.classList.toggle("favoritado", dados.favoritada);
-            icone.classList.toggle("fa-solid", dados.favoritada);
-            icone.classList.toggle("fa-regular", !dados.favoritada);
 
-            botao.title = dados.favoritada
-                ? "Remover dos favoritos"
-                : "Adicionar aos favoritos";
+            if (botao.dataset.tipo === "artista") {
+
+                botao.textContent = dados.favoritada
+                    ? "Inscrito"
+                    : "Inscrever-se";
+
+                const totalInscritos = document.querySelector("#total-inscritos");
+
+                if (totalInscritos) {
+                    totalInscritos.textContent = dados.totalInscritos + " Inscritos";
+                }
+
+            } else {
+
+                const icone = botao.querySelector("i");
+
+                if (icone) {
+                    icone.classList.toggle("fa-solid", dados.favoritada);
+                    icone.classList.toggle("fa-regular", !dados.favoritada);
+                }
+
+                botao.title = dados.favoritada
+                    ? "Remover dos favoritos"
+                    : "Adicionar aos favoritos";
+            }
 
             if (!dados.favoritada && botao.dataset.removerCard === "true") {
-                botao.closest(".musica-item")?.remove();
+
+                botao.closest(
+                    ".musica-item, .artista-item, .albun-item, .estacao-item"
+                )?.remove();
+
             }
 
         } catch (erro) {
+
             console.error(erro);
             alert("Não foi possível alterar o favorito.");
+
         } finally {
+
             botao.disabled = false;
+
         }
     });
 });

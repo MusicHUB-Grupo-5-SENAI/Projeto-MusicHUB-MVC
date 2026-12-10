@@ -7,16 +7,19 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/capsula-sonora.css">
 }
+
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
 <main class="conteudo-principal">
     <section class="banner">
         <h2 class="banner-chamada">ATIVIDADE <span>SONORA</span></h2>
+
         <div class="caixas">
 
             <article class="retangulo">
                 <p class="pequeno-titulo">@Model.MesAtual.Mes</p>
+
                 @if (Model.MesAtual.EmAnalise)
                 {
                     <h2>Ainda estamos analisando sua atividade desse mês.</h2>
@@ -25,6 +28,7 @@
             </article>
 
             <article class="retangulo2">
+
                 <div class="informacoes-retangulo">
                     <p class="pequeno-titulo">@Model.MesAnterior.Mes</p>
                     <span>Tempo ouvindo</span>
@@ -32,27 +36,50 @@
                 </div>
 
                 <div class="informacoes-musica">
-                    <a href="#">
-                        <div class="maisOuvido">
-                            <span>Artista mais ouvido</span>
+
+                    <div class="maisOuvido">
+
+                        <span>Artista mais ouvido</span>
+
+                        <a asp-controller="Artista"
+                           asp-action="Index"
+                           asp-route-id="@Model.MesAnterior.IdArtista">
+
                             <h2>@Model.MesAnterior.ArtistaMaisOuvido</h2>
-                            <img src="~/imgs/@Model.MesAnterior.ArtistaImagem"
+
+                            <img src="@Url.Content("~/" + Model.MesAnterior.ArtistaImagem.TrimStart('/'))"
                                  alt="@Model.MesAnterior.ArtistaMaisOuvido mais ouvido">
-                        </div>
-                    </a>
+
+                        </a>
+
+                    </div>
 
                     <div class="musicaOuvida">
+
                         <span>Música mais ouvida</span>
-                        <h2>@Model.MesAnterior.MusicaMaisOuvidaTitulo</h2>
-                        <img src="~/imgs/@Model.MesAnterior.MusicaMaisOuvidaCapa" alt="Música mais escutada">
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@Model.MesAnterior.IdMusica">
+
+                            <h2>@Model.MesAnterior.MusicaMaisOuvidaTitulo</h2>
+
+                            <img src="@Url.Content("~/" + Model.MesAnterior.MusicaMaisOuvidaCapa.TrimStart('/'))"
+                                 alt="Música mais escutada">
+
+                        </a>
+
                     </div>
+
                 </div>
+
             </article>
+
         </div>
     </section>
 
     <partial name="_Rodape" />
-    
+
 </main>
 
 <partial name="_Player" />

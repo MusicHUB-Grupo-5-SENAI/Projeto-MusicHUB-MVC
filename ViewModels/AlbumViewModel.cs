@@ -9,6 +9,10 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels
         public string AnoLancamento { get; set; } = string.Empty;
         public int TotalMusicas { get; set; }
         public string DuracaoTotal { get; set; } = string.Empty;
+
+        public bool EhFavorito { get; set; }
+
+        public List<ArtistaViewModel> Artistas { get; set; } = new();
         public List<AlbumMusicaItemViewModel> Faixas { get; set; } = new();
         public List<MusicaCardViewModel> RelacionadosArtista { get; set; } = new();
     }
@@ -21,5 +25,9 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels
         public string NomesArtistas { get; set; } = string.Empty;
         public string Duracao { get; set; } = string.Empty;
         public string ArquivoMusica { get; set; } = string.Empty;
+
+        public bool EhFavorita { get; set; }
+
+        public List<ArtistaViewModel> Artistas { get; set; } = new();
     }
 }

@@ -24,8 +24,7 @@
         <div class="musica-principal">
 
             <div class="capa">
-                <img src="@Url.Content(Model.ImagemMusica)"
-                     alt="@Model.NomeMusica">
+                <img src="@Url.Content(Model.ImagemMusica)" alt="@Model.NomeMusica">
             </div>
 
             <div class="album">
@@ -39,17 +38,24 @@
                     <p class="detalhes">
 
                         <span>
-                            @if (artistaPrincipal != null)
+                            @if (Model.Artistas.Any())
                             {
-                                <a asp-controller="Artista"
-                                   asp-action="Index"
-                                   asp-route-id="@artistaPrincipal.IdArtista">
-                                    @nomesArtistas
-                                </a>
+                                for (int i = 0; i < Model.Artistas.Count; i++)
+                                {
+                                    var artista = Model.Artistas[i];
+
+                                    <a asp-controller="Artista" asp-action="Index"
+                                       asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                    @if (i < Model.Artistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
                             }
                             else
                             {
-                                @nomesArtistas
+                                <text>Artista Desconhecido</text>
                             }
                         </span>
 
@@ -62,13 +68,9 @@
 
                 <div class="infos-icones">
 
-                    <button type="button"
-                            class="btn-play-principal"
-                            data-audio="@Url.Content(Model.ArquivoMusica)"
-                            data-titulo="@Model.NomeMusica"
-                            data-artista="@nomesArtistas"
-                            data-capa="@Url.Content(Model.ImagemMusica)"
-                            title="Reproduzir">
+                    <button type="button" class="btn-play-principal" data-audio="@Url.Content(Model.ArquivoMusica)"
+                            data-titulo="@Model.NomeMusica" data-artista="@nomesArtistas"
+                            data-capa="@Url.Content(Model.ImagemMusica)" title="Reproduzir">
 
                         <i class="fa-solid fa-play"></i>
 
@@ -78,10 +80,8 @@
                     {
                         @Html.AntiForgeryToken()
 
-                        <button type="button"
-                                class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
-                                data-id="@Model.IdMusica"
-                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                        <button type="button" class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                                data-id="@Model.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
                                 data-parametro="idMusica"
                                 title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -98,10 +98,7 @@
 
                     @if (User.IsInRole("Administrador"))
                     {
-                        <a asp-controller="Musica"
-                           asp-action="Editar"
-                           asp-route-id="@Model.IdMusica"
-                           title="Editar música">
+                        <a asp-controller="Musica" asp-action="Editar" asp-route-id="@Model.IdMusica" title="Editar música">
 
                             <i class="fa-solid fa-pen"></i>
 

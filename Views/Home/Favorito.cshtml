@@ -14,54 +14,86 @@
 <!--! CONTEUDO PRINCIPAL (FAVORITOS) -->
 <main class="conteudo-principal">
 
+    @Html.AntiForgeryToken()
+
     <!--! PLAYLISTS -->
     <section class="playlists">
+
         <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
 
         <div class="playlist-grid">
+
             @foreach (var playlist in Model.Playlists)
             {
                 <a asp-controller="Playlist" asp-action="Index" asp-route-id="@playlist.IdPlaylist">
+
                     <article class="playlist-item">
+
                         <img src="@Url.Content("~/" + playlist.ImagemPlaylist.TrimStart('/'))" alt="@playlist.NomePlaylist">
+
                         <div class="playlist-info">
                             <p>@playlist.NomePlaylist</p>
                         </div>
+
                     </article>
+
                 </a>
             }
+
         </div>
+
     </section>
 
     <!--! ARTISTAS -->
     <section class="artistas-favoritos">
+
         <h2 class="titulo-secao">ARTISTAS <span>FAVORITOS</span></h2>
 
         <div class="artistas-grid">
+
             @foreach (var artista in Model.ArtistasFavoritos)
             {
-                <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
-                    <article class="artista-item">
-                        <div class="favorito-imagem">
-                            <div class="favorito-icone-artista">
-                                <i class="fa-regular fa-heart"></i>
-                            </div>
+                <article class="artista-item">
+
+                    <div class="favorito-imagem">
+
+                        <button type="button"
+                                class="favorito-icone-artista btn-favorito favoritado"
+                                data-id="@artista.IdArtista"
+                                data-url="@Url.Action("ToggleFavorito", "Artista")"
+                                data-parametro="idArtista"
+                                data-remover-card="true"
+                                title="Remover dos favoritos">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </button>
+
+                        <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
+
                             <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
-                        </div>
+
+                        </a>
+
+                    </div>
+
+                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
 
                         <p>@artista.Nome</p>
-                    </article>
-                </a>
+
+                    </a>
+
+                </article>
             }
+
         </div>
+
     </section>
 
     <!--! MUSICAS -->
     <section class="musicas-favoritas">
 
         <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
-
-        @Html.AntiForgeryToken()
 
         <div class="musicas-grid">
 
@@ -71,9 +103,13 @@
 
                     <div class="favorito-imagem">
 
-                        <button type="button" class="favorito-icone btn-favorito favoritado" data-id="@musica.IdMusica"
-                                data-url="@Url.Action("ToggleFavorito", "Musica")" data-parametro="idMusica"
-                                data-remover-card="true" title="Remover dos favoritos">
+                        <button type="button"
+                                class="favorito-icone btn-favorito favoritado"
+                                data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-parametro="idMusica"
+                                data-remover-card="true"
+                                title="Remover dos favoritos">
 
                             <i class="fa-solid fa-heart"></i>
 
@@ -95,7 +131,27 @@
 
                         </a>
 
-                        <p>@(string.IsNullOrEmpty(musica.NomesArtistas) ? "Artista desconhecido" : musica.NomesArtistas)</p>
+                        <p>
+                            @if (musica.Artistas.Any())
+                            {
+                                @for (int i = 0; i < musica.Artistas.Count; i++)
+                                {
+                                    var artista = musica.Artistas[i];
+
+                                    <a asp-controller="Artista" asp-action="Index"
+                                       asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                    @if (i < musica.Artistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <text>Artista desconhecido</text>
+                            }
+                        </p>
 
                     </div>
 
@@ -108,29 +164,124 @@
 
     <!--! ALBUNS -->
     <section class="albuns-favoritos">
+
         <h2 class="titulo-secao">ÁLBUNS <span>FAVORITOS</span></h2>
 
         <div class="albuns-grid">
+
             @foreach (var album in Model.AlbunsFavoritos)
             {
-                <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
-                    <article class="albun-item">
-                        <div class="favorito-imagem">
-                            <div class="favorito-icone">
-                                <i class="fa-regular fa-heart"></i>
-                            </div>
-                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))" alt="@album.TituloAlbum">
-                        </div>
+                <article class="albun-item">
 
-                        <div class="albun-info">
+                    <div class="favorito-imagem">
+
+                        <button type="button"
+                                class="favorito-icone btn-favorito favoritado"
+                                data-id="@album.IdAlbum"
+                                data-url="@Url.Action("ToggleFavorito", "Album")"
+                                data-parametro="idAlbum"
+                                data-remover-card="true"
+                                title="Remover dos favoritos">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </button>
+
+                        <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
+
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))" alt="@album.TituloAlbum">
+
+                        </a>
+
+                    </div>
+
+                    <div class="albun-info">
+
+                        <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
+
                             <strong>@album.TituloAlbum</strong>
-                            <p>@(string.IsNullOrEmpty(album.NomesArtistas) ? "Artista desconhecido" : album.NomesArtistas)
-                            </p>
-                        </div>
-                    </article>
-                </a>
+
+                        </a>
+
+                        <p>
+                            @if (album.Artistas.Any())
+                            {
+                                @for (int i = 0; i < album.Artistas.Count; i++)
+                                {
+                                    var artista = album.Artistas[i];
+
+                                    <a asp-controller="Artista" asp-action="Index"
+                                       asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                    @if (i < album.Artistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <text>Artista desconhecido</text>
+                            }
+                        </p>
+
+                    </div>
+
+                </article>
             }
+
         </div>
+
+    </section>
+
+    <!--! ESTACOES -->
+    <section class="albuns-favoritos">
+
+        <h2 class="titulo-secao">ESTAÇÕES <span>FAVORITAS</span></h2>
+
+        <div class="albuns-grid">
+
+            @foreach (var estacao in Model.EstacoesFavoritas)
+            {
+                <article class="albun-item estacao-item">
+
+                    <div class="favorito-imagem">
+
+                        <button type="button"
+                                class="favorito-icone btn-favorito favoritado"
+                                data-id="@estacao.IdEstacao"
+                                data-url="@Url.Action("ToggleFavorito", "Estacoes")"
+                                data-parametro="idEstacao"
+                                data-remover-card="true"
+                                title="Remover dos favoritos">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </button>
+
+                        <a asp-controller="Estacoes" asp-action="Index" asp-route-id="@estacao.IdEstacao">
+
+                            <img src="@Url.Content("~/" + estacao.ImagemEstacao.TrimStart('/'))" alt="@estacao.NomeEstacao">
+
+                        </a>
+
+                    </div>
+
+                    <div class="albun-info">
+
+                        <a asp-controller="Estacoes" asp-action="Index" asp-route-id="@estacao.IdEstacao">
+
+                            <strong>@estacao.NomeEstacao</strong>
+
+                        </a>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
     </section>
 
     <partial name="_Rodape" />

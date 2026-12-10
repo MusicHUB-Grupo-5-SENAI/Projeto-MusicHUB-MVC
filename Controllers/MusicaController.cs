@@ -48,7 +48,9 @@ public class MusicaController : Controller
             {
                 ehFavorita = await _context.FavoritoMusica
                     .AsNoTracking()
-                    .AnyAsync(fm => fm.IdOuvinte == ouvinte.IdOuvinte && fm.IdMusica == id);
+                    .AnyAsync(fm =>
+                        fm.IdOuvinte == ouvinte.IdOuvinte &&
+                        fm.IdMusica == id);
             }
         }
 
@@ -64,13 +66,19 @@ public class MusicaController : Controller
             IdAlbum = musica.IdAlbum,
             TituloAlbum = musica.IdAlbumNavigation?.TituloAlbum,
             EhFavorita = ehFavorita,
-            Artistas = musica.IdArtista.Select(a => new ArtistaResumoViewModel
+
+            Artistas = musica.IdArtista.Select(a => new ArtistaViewModel
             {
                 IdArtista = a.IdArtista,
                 Nome = a.Nome,
-                Foto = string.IsNullOrEmpty(a.ImagemArtista) ? "imgs/artista-padrao.png" : a.ImagemArtista
+                ImagemArtista = string.IsNullOrEmpty(a.ImagemArtista)
+                    ? "imgs/artista-padrao.png"
+                    : a.ImagemArtista
             }).ToList(),
-            Generos = musica.IdGeneroMusical.Select(g => g.Nome).ToList()
+
+            Generos = musica.IdGeneroMusical
+                .Select(g => g.Nome)
+                .ToList()
         };
 
         return View(viewModel);
@@ -82,46 +90,50 @@ public class MusicaController : Controller
     {
         var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        if (User.IsInRole("Ouvinte") && int.TryParse(userIdClaim, out int idUsuario))
+        if (!User.IsInRole("Ouvinte") || !int.TryParse(userIdClaim, out int idUsuario))
         {
-            var ouvinte = await _context.Ouvinte
-                .AsNoTracking()
-                .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
-
-            if(ouvinte == null)
-            {
-                return NotFound();
-            }
-
-            bool musicaExiste = await _context.Musica.AnyAsync(m => m.IdMusica == idMusica);
-
-            if(!musicaExiste)
-            {
-                return NotFound();
-            }
-
-            var favorito = await _context.FavoritoMusica.FirstOrDefaultAsync(fm => fm.IdOuvinte == ouvinte.IdOuvinte && fm.IdMusica == idMusica);
-
-            if(favorito == null)
-            {
-                var novoFavorito = new FavoritoMusica()
-                {
-                    IdOuvinte = ouvinte.IdOuvinte,
-                    IdMusica = idMusica
-                };
-
-                _context.FavoritoMusica.Add(novoFavorito);
-            }
-
-            else
-            {
-                _context.FavoritoMusica.Remove(favorito);
-            }
-
-            await _context.SaveChangesAsync();
-            return Ok(new { favoritada = favorito == null});
+            return Forbid();
         }
 
-        return Forbid();
+        var ouvinte = await _context.Ouvinte
+            .AsNoTracking()
+            .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+        if (ouvinte == null)
+        {
+            return NotFound();
+        }
+
+        bool musicaExiste = await _context.Musica
+            .AnyAsync(m => m.IdMusica == idMusica);
+
+        if (!musicaExiste)
+        {
+            return NotFound();
+        }
+
+        var favorito = await _context.FavoritoMusica
+            .FirstOrDefaultAsync(fm =>
+                fm.IdOuvinte == ouvinte.IdOuvinte &&
+                fm.IdMusica == idMusica);
+
+        if (favorito == null)
+        {
+            var novoFavorito = new FavoritoMusica
+            {
+                IdOuvinte = ouvinte.IdOuvinte,
+                IdMusica = idMusica
+            };
+
+            _context.FavoritoMusica.Add(novoFavorito);
+        }
+        else
+        {
+            _context.FavoritoMusica.Remove(favorito);
+        }
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new { favoritada = favorito == null });
     }
 }

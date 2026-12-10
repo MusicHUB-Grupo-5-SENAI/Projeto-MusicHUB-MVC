@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -18,21 +19,45 @@ public class AlbumController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index(int? id)
+    public async Task<IActionResult> Index(int id)
     {
-        var query = _context.Album
-            .AsNoTracking()
+        var album = await _context.Album
+            .AsTracking()
             .Include(a => a.IdArtista)
             .Include(a => a.Musica)
                 .ThenInclude(m => m.IdArtista)
-            .AsQueryable();
-
-        var album = id.HasValue
-            ? await query.FirstOrDefaultAsync(a => a.IdAlbum == id.Value)
-            : await query.FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(a => a.IdAlbum == id);
 
         if (album == null)
+        {
             return NotFound();
+        }
+
+        bool ehFavorito = false;
+        var musicasFavoritas = new List<int>();
+
+        if (User.IsInRole("Ouvinte"))
+        {
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (int.TryParse(userIdStr, out var idUsuario))
+            {
+                var ouvinte = await _context.Ouvinte
+                    .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+                if (ouvinte != null)
+                {
+                    ehFavorito = await _context.FavoritoAlbum
+                        .AnyAsync(fa => fa.IdAlbum == id &&
+                                       fa.IdOuvinte == ouvinte.IdOuvinte);
+
+                    musicasFavoritas = await _context.FavoritoMusica
+                        .Where(fm => fm.IdOuvinte == ouvinte.IdOuvinte)
+                        .Select(fm => fm.IdMusica)
+                        .ToListAsync();
+                }
+            }
+        }
 
         var faixasOrdenadas = album.Musica
             .OrderBy(m => m.IdMusica)
@@ -40,24 +65,36 @@ public class AlbumController : Controller
 
         var totalSegundos = faixasOrdenadas.Sum(m => m.DuracaoSegundos);
 
-        var idsArtistasDoAlbum = album.IdArtista.Select(a => a.IdArtista).ToList();
+        var idsArtistasDoAlbum = album.IdArtista
+            .Select(a => a.IdArtista)
+            .ToList();
 
         var relacionados = await _context.Musica
             .AsNoTracking()
             .Include(m => m.IdArtista)
-            .Where(m => m.IdAlbum != album.IdAlbum && m.IdArtista.Any(a => idsArtistasDoAlbum.Contains(a.IdArtista)))
+            .Where(m => m.IdAlbum != album.IdAlbum &&
+                        m.IdArtista.Any(a => idsArtistasDoAlbum.Contains(a.IdArtista)))
             .Take(4)
             .Select(m => new MusicaCardViewModel
             {
                 IdMusica = m.IdMusica,
                 NomeMusica = m.NomeMusica,
-                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
+
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                    ? "imgs/musica-padrao.png"
+                    : m.ImagemMusica,
+
                 ArquivoMusica = m.ArquivoMusica ?? string.Empty,
-                NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome))
+                NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome)),
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+                }).ToList()
             })
             .ToListAsync();
 
-        // Fallback caso o artista ainda não tenha outras músicas fora deste álbum
         if (!relacionados.Any())
         {
             relacionados = await _context.Musica
@@ -70,9 +107,19 @@ public class AlbumController : Controller
                 {
                     IdMusica = m.IdMusica,
                     NomeMusica = m.NomeMusica,
-                    ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
+
+                    ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                        ? "imgs/musica-padrao.png"
+                        : m.ImagemMusica,
+
                     ArquivoMusica = m.ArquivoMusica ?? string.Empty,
-                    NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome))
+                    NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome)),
+
+                    Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                    {
+                        IdArtista = a.IdArtista,
+                        Nome = a.Nome
+                    }).ToList()
                 })
                 .ToListAsync();
         }
@@ -81,27 +128,105 @@ public class AlbumController : Controller
         {
             IdAlbum = album.IdAlbum,
             TituloAlbum = album.TituloAlbum,
-            ImagemAlbum = string.IsNullOrEmpty(album.ImagemAlbum) ? "imgs/album-padrao.png" : album.ImagemAlbum,
+
+            ImagemAlbum = string.IsNullOrEmpty(album.ImagemAlbum)
+                ? "imgs/album-padrao.png"
+                : album.ImagemAlbum,
+
             NomesArtistas = album.IdArtista.Any()
                 ? string.Join(", ", album.IdArtista.Select(a => a.Nome))
                 : "Artista desconhecido",
+
+            Artistas = album.IdArtista.Select(a => new ArtistaViewModel
+            {
+                IdArtista = a.IdArtista,
+                Nome = a.Nome
+            }).ToList(),
+
             AnoLancamento = album.DataLancamento.Year.ToString(),
             TotalMusicas = faixasOrdenadas.Count,
             DuracaoTotal = DuracaoHelper.Total(totalSegundos),
+            EhFavorito = ehFavorito,
+
             Faixas = faixasOrdenadas.Select((m, i) => new AlbumMusicaItemViewModel
             {
                 IdMusica = m.IdMusica,
                 Numero = i + 1,
                 NomeMusica = m.NomeMusica,
+
                 NomesArtistas = m.IdArtista.Any()
                     ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
                     : "Artista desconhecido",
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+                }).ToList(),
+
                 Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
-                ArquivoMusica = m.ArquivoMusica ?? string.Empty
+                ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+                EhFavorita = musicasFavoritas.Contains(m.IdMusica)
+
             }).ToList(),
+
             RelacionadosArtista = relacionados
         };
 
         return View(vm);
+    }
+
+    [Authorize(Roles = "Ouvinte")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleFavorito(int idAlbum)
+    {
+        var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdStr, out var idUsuario))
+        {
+            return Unauthorized();
+        }
+
+        var ouvinte = await _context.Ouvinte
+            .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+        if (ouvinte == null)
+        {
+            return NotFound();
+        }
+
+        var albumExiste = await _context.Album
+            .AnyAsync(a => a.IdAlbum == idAlbum);
+
+        if (!albumExiste)
+        {
+            return NotFound();
+        }
+
+        var favorito = await _context.FavoritoAlbum
+            .FirstOrDefaultAsync(fa =>
+                fa.IdAlbum == idAlbum &&
+                fa.IdOuvinte == ouvinte.IdOuvinte);
+
+        if (favorito == null)
+        {
+            _context.FavoritoAlbum.Add(new FavoritoAlbum
+            {
+                IdAlbum = idAlbum,
+                IdOuvinte = ouvinte.IdOuvinte
+            });
+        }
+        else
+        {
+            _context.FavoritoAlbum.Remove(favorito);
+        }
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new
+        {
+            favoritada = favorito == null
+        });
     }
 }
