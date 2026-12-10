@@ -58,26 +58,52 @@
 
     <!--! MUSICAS -->
     <section class="musicas-favoritas">
+
         <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
 
+        @Html.AntiForgeryToken()
+
         <div class="musicas-grid">
+
             @foreach (var musica in Model.MusicasFavoritas)
             {
                 <article class="musica-item" data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
+
                     <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
-                        </div>
-                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                        <button type="button" class="favorito-icone btn-favorito favoritado" data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")" data-parametro="idMusica"
+                                data-remover-card="true" title="Remover dos favoritos">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </button>
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                        </a>
+
                     </div>
 
                     <div class="musica-info">
-                        <strong>@musica.NomeMusica</strong>
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <strong>@musica.NomeMusica</strong>
+
+                        </a>
+
                         <p>@(string.IsNullOrEmpty(musica.NomesArtistas) ? "Artista desconhecido" : musica.NomesArtistas)</p>
+
                     </div>
+
                 </article>
             }
+
         </div>
+
     </section>
 
     <!--! ALBUNS -->
@@ -98,7 +124,8 @@
 
                         <div class="albun-info">
                             <strong>@album.TituloAlbum</strong>
-                            <p>@(string.IsNullOrEmpty(album.NomesArtistas) ? "Artista desconhecido" : album.NomesArtistas)</p>
+                            <p>@(string.IsNullOrEmpty(album.NomesArtistas) ? "Artista desconhecido" : album.NomesArtistas)
+                            </p>
                         </div>
                     </article>
                 </a>
@@ -106,12 +133,12 @@
         </div>
     </section>
 
-    <partial name="_Rodape"/>
+    <partial name="_Rodape" />
 
 </main>
 
 <partial name="_Player" />
 
 @section Scripts {
-    <script src="~/js/favorito.js"></script>
+    <script src="~/js/favoritos.js"></script>
 }

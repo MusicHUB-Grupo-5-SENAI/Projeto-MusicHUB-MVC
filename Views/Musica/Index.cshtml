@@ -2,105 +2,210 @@
 
 @{
     ViewData["Title"] = Model.NomeMusica;
+
     var artistaPrincipal = Model.Artistas.FirstOrDefault();
+
     var nomesArtistas = Model.Artistas.Any()
         ? string.Join(", ", Model.Artistas.Select(a => a.Nome))
         : "Artista Desconhecido";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/album.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/musica.css" asp-append-version="true" />
 }
 
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
 <main class="conteudo-principal">
-    <section class="cabecalho-album">
-        <img src="@Url.Content(Model.ImagemMusica)" alt="Capa de @Model.NomeMusica" class="capa-album" />
 
-        <div class="info-album">
-            <span class="tipo-colecao">@(Model.IdAlbum.HasValue ? "FAIXA DE ÁLBUM" : "SINGLE")</span>
-            <h1>@Model.NomeMusica</h1>
+    <div class="caixas-conteudo">
 
-            <div class="metadados-album">
-                @if (artistaPrincipal != null)
-                {
-                    <img src="@Url.Content(artistaPrincipal.Foto)" alt="@artistaPrincipal.Nome" class="avatar-artista-mini" />
-                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@artistaPrincipal.IdArtista">
-                        @nomesArtistas
-                    </a>
-                }
-                else
-                {
-                    <span>@nomesArtistas</span>
-                }
+        <div class="musica-principal">
 
-                <span>•</span>
-                <span>@Model.AnoLancamento</span>
-                <span>•</span>
-                <span>@Model.DuracaoFormatada</span>
-
-                @if (Model.IdAlbum.HasValue && !string.IsNullOrEmpty(Model.TituloAlbum))
-                {
-                    <span>•</span>
-                    <a asp-controller="Album" asp-action="Index" asp-route-id="@Model.IdAlbum.Value">
-                        Álbum: @Model.TituloAlbum
-                    </a>
-                }
+            <div class="capa">
+                <img src="@Url.Content(Model.ImagemMusica)"
+                     alt="@Model.NomeMusica">
             </div>
 
-            @if (Model.Generos.Any())
-            {
-                <div class="generos-musica">
-                    <span>Gêneros: @string.Join(", ", Model.Generos)</span>
+            <div class="album">
+
+                <div class="infos-album">
+
+                    <p class="tipo">Música</p>
+
+                    <h3>@Model.NomeMusica</h3>
+
+                    <p class="detalhes">
+
+                        <span>
+                            @if (artistaPrincipal != null)
+                            {
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@artistaPrincipal.IdArtista">
+                                    @nomesArtistas
+                                </a>
+                            }
+                            else
+                            {
+                                @nomesArtistas
+                            }
+                        </span>
+
+                        <span>@Model.AnoLancamento</span>
+                        <span>@Model.DuracaoFormatada</span>
+
+                    </p>
+
                 </div>
-            }
 
-            <div class="acoes-album">
-                <button type="button"
-                        class="btn-play-principal"
-                        data-audio="@Url.Content(Model.ArquivoMusica)"
-                        data-titulo="@Model.NomeMusica"
-                        data-artista="@nomesArtistas"
-                        data-capa="@Url.Content(Model.ImagemMusica)">
-                    <i class="fa-solid fa-play"></i> Reproduzir
-                </button>
+                <div class="infos-icones">
 
-                @if (User.IsInRole("Ouvinte"))
-                {
                     <button type="button"
-                            class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
-                            data-id-musica="@Model.IdMusica"
-                            title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
-                        <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+                            class="btn-play-principal"
+                            data-audio="@Url.Content(Model.ArquivoMusica)"
+                            data-titulo="@Model.NomeMusica"
+                            data-artista="@nomesArtistas"
+                            data-capa="@Url.Content(Model.ImagemMusica)"
+                            title="Reproduzir">
+
+                        <i class="fa-solid fa-play"></i>
+
                     </button>
-                }
 
-                @if (User.IsInRole("Administrador"))
-                {
-                    <a asp-controller="Musica" asp-action="Editar" asp-route-id="@Model.IdMusica" class="btn-admin">
-                        <i class="fa-solid fa-pen"></i> Editar
-                    </a>
-                }
-            </div>
-        </div>
-    </section>
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        @Html.AntiForgeryToken()
 
-    <section class="detalhes-faixa">
-        <h2>Ficha Técnica</h2>
-        <div class="lista-musicas">
-            <div class="item-musica">
-                <span class="numero-faixa">1</span>
-                <div class="info-faixa">
-                    <strong>@Model.NomeMusica</strong>
-                    <span>@nomesArtistas</span>
+                        <button type="button"
+                                class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                                data-id="@Model.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-parametro="idMusica"
+                                title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                        </button>
+                    }
+
+                    <i class="fa-solid fa-shuffle"></i>
+
+                    <i class="fa-regular fa-circle-down"></i>
+
+                    <i class="fa-solid fa-ellipsis"></i>
+
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Musica"
+                           asp-action="Editar"
+                           asp-route-id="@Model.IdMusica"
+                           title="Editar música">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+                    }
+
                 </div>
-                <span class="data-lancamento">@Model.DataLancamentoFormatada</span>
-                <span class="duracao-faixa">@Model.DuracaoFormatada</span>
+
             </div>
+
         </div>
-    </section>
+
+        <div class="recomendacoes">
+
+            <div class="rec-cima">
+
+                <div class="titulo">
+                    <div class="titulo-texto">
+                        <h2>Recomendações</h2>
+                    </div>
+                </div>
+
+                <div class="cima">
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="~/imgs/musica_recomenda-O_nosso_santo.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>O Nosso Santo Bateu</h3>
+                            <p>Matheus e Kauan</p>
+                        </div>
+                    </div>
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Te Esperando</h3>
+                            <p>Luan Santana</p>
+                        </div>
+                    </div>
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Medo Bobo</h3>
+                            <p>Maiara e Maraísa</p>
+                        </div>
+                    </div>
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="~/imgs/musica_recomenda-Anti-amor.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Anti-Amor</h3>
+                            <p>Gustavo Mioto</p>
+                        </div>
+                    </div>
+
+                    <div class="musicas-recomendadas">
+                        <div class="capa-recomendacoes">
+                            <img src="~/imgs/musica_recomenda-Esqueca-me.png" alt="">
+                        </div>
+                        <div class="info-musica">
+                            <h3>Esqueça-me</h3>
+                            <p>Marília Mendonça</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="outras-doartista">
+
+                <div class="titulo">
+                    <div class="titulo-texto">
+                        <h2>Outras do Artista</h2>
+                    </div>
+                </div>
+
+                <div class="baixo">
+                    <p>Nenhuma outra música cadastrada.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
     <partial name="_Rodape" />
+
 </main>
+
+<partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js"></script>
+}

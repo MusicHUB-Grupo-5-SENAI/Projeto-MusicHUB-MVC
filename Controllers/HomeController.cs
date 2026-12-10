@@ -81,9 +81,31 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public IActionResult Explore()
+    public async Task<IActionResult> Explore()
     {
-        return View();
+        var musicasEmAlta = await _context.Musica
+            .AsNoTracking()
+            .Include(m => m.IdArtista)
+            .OrderByDescending(m => m.IdMusica)
+            .Take(4)
+            .Select(m => new MusicaCardViewModel
+            {
+                IdMusica = m.IdMusica,
+                NomeMusica = m.NomeMusica,
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                    ? "imgs/musica-padrao.png"
+                    : m.ImagemMusica,
+                ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+                NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome))
+            })
+            .ToListAsync();
+
+        var viewModel = new HomeExploreViewModel
+        {
+            MusicasEmAlta = musicasEmAlta
+        };
+
+        return View(viewModel);
     }
 
     [Authorize(Roles = "Ouvinte")]
