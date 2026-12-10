@@ -85,20 +85,6 @@
 
     <div class="menu-grupo">
 
-        <a asp-controller="Configuracoes" asp-action="Conta" class="@(configuracoesAtivo ? "ativo" : "")"
-           title="Configurações">
-
-            @if (configuracoesAtivo)
-            {
-                <img src="~/imgs/configuracoes-cheio.svg" alt="Configurações">
-            }
-            else
-            {
-                <img src="~/imgs/configuracoes.svg" alt="Configurações">
-            }
-
-        </a>
-
         <form asp-controller="Login" asp-action="Logout" method="post">
 
             <button type="submit" title="Sair" aria-label="Sair">
