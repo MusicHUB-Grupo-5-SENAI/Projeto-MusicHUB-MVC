@@ -7,7 +7,6 @@ using Projeto_MusicHUB_MVC_1.Data;
 using Projeto_MusicHUB_MVC_1.Helpers;
 using Projeto_MusicHUB_MVC_1.Models;
 using Projeto_MusicHUB_MVC_1.ViewModels;
-using Projeto_MusicHUB_MVC_1.Models;
 
 namespace Projeto_MusicHUB_MVC_1.Controllers;
 
