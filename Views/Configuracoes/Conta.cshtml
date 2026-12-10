@@ -1,14 +1,16 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.AlterarEmailViewModel
+
 @{
     ViewData["Title"] = "Configurações";
+    bool abrirFormularioSenha = ViewData["AbrirFormularioSenha"] as bool? == true;
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/configuracoes.css">
+    <link rel="stylesheet" href="~/css/configuracoes.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
-
 
 <main class="conteudo-principal">
 
@@ -16,7 +18,7 @@
         <h1 class="configuracoes-titulos">Configurações</h1>
 
         <nav class="configuracoes-aba">
-           <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba-ativa">Conta</a>
+            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba-ativa">Conta</a>
             <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">Informações</a>
             <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba">Personalizar perfil</a>
         </nav>
@@ -24,51 +26,296 @@
         <hr class="divisao" />
     </div>
 
+    @if (TempData["SucessoEmail"] != null)
+    {
+        <p class="mensagem-sucesso">@TempData["SucessoEmail"]</p>
+    }
+
+    @if (TempData["SucessoSenha"] != null)
+    {
+        <p class="mensagem-sucesso">@TempData["SucessoSenha"]</p>
+    }
+
+    <!-- E-MAIL -->
+
     <div class="grid-seu-email">
+
         <div class="email-colunas">
             <h2 class="configuracoes-titulo">Seu E-Mail</h2>
             <p class="configuracoes-subtitulo">Adicione mais um ou mude de E-Mail.</p>
         </div>
 
         <div class="email-colunas">
-            <button class="botao-configuracoes">Alterar E-mail</button>
-            <div class="email-informacoes">
-                <span class="email-texto-transparente">E-Mail principal:</span>
-                <span class="email-texto">email@alunosenai.com</span>
+
+            <div class="linha-configuracao">
+
+                <div class="coluna-acao-configuracao">
+
+                    <button type="button" class="botao-configuracoes" id="botao-alterar-email">
+                        Alterar E-mail
+                    </button>
+
+                    <div class="email-informacoes">
+                        <span class="email-texto-transparente">E-Mail principal:</span>
+                        <span class="email-texto">@Model.EmailAtual</span>
+                    </div>
+
+                </div>
+
+                <div id="formulario-email" class="formulario-configuracao" hidden>
+
+                    <form asp-controller="Configuracoes" asp-action="AlterarEmail" method="post">
+
+                        <div class="campo-configuracao">
+                            <label asp-for="NovoEmail">Novo e-mail</label>
+
+                            <input asp-for="NovoEmail" type="email" placeholder="Digite seu novo e-mail" />
+
+                            <span asp-validation-for="NovoEmail" class="mensagem-erro"></span>
+                        </div>
+
+                        <div class="botoes-edicao">
+                            <button type="submit" class="botao-configuracoes">
+                                Salvar
+                            </button>
+
+                            <button type="button" class="botao-cancelar-configuracao" id="cancelar-email">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
             </div>
+
         </div>
+
     </div>
 
-    <h2 class="configuracoes-titulo">Sua senha</h2>
-    <div class="grid-senha">
-        <p class="configuracoes-subtitulo">Altere a sua senha atual (alteração permitida a cada 15 dias).</p>
-        <button class="botao-configuracoes">Alterar senha</button>
+
+    <!-- SENHA -->
+
+    <div class="grid-seu-email">
+
+        <div class="email-colunas">
+            <h2 class="configuracoes-titulo">Sua senha</h2>
+
+            <p class="configuracoes-subtitulo">
+                Altere sua senha atual.
+            </p>
+        </div>
+
+        <div class="email-colunas">
+
+            <div class="linha-configuracao">
+
+                <button type="button" class="botao-configuracoes" id="botao-alterar-senha">
+                    Alterar senha
+                </button>
+
+                <div id="formulario-senha" class="formulario-configuracao" hidden="@(!abrirFormularioSenha)">
+
+                    <form asp-controller="Configuracoes" asp-action="AlterarSenha" method="post">
+
+                        <div class="campo-configuracao">
+                            <label for="SenhaAtual">Senha atual</label>
+
+                            <input type="password" id="SenhaAtual" name="SenhaAtual"
+                                   placeholder="Digite sua senha atual" autocomplete="current-password" />
+
+                            @Html.ValidationMessage("SenhaAtual", "", new { @class = "mensagem-erro" })
+                        </div>
+
+                        <div class="campo-configuracao">
+                            <label for="NovaSenha">Nova senha</label>
+
+                            <input type="password" id="NovaSenha" name="NovaSenha" placeholder="Digite sua nova senha"
+                                   autocomplete="new-password" />
+
+                            @Html.ValidationMessage("NovaSenha", "", new { @class = "mensagem-erro" })
+                        </div>
+
+                        <div class="campo-configuracao">
+                            <label for="ConfirmarNovaSenha">Confirmar nova senha</label>
+
+                            <input type="password" id="ConfirmarNovaSenha" name="ConfirmarNovaSenha"
+                                   placeholder="Confirme sua nova senha" autocomplete="new-password" />
+
+                            @Html.ValidationMessage("ConfirmarNovaSenha", "", new { @class = "mensagem-erro" })
+                        </div>
+
+                        <div class="botoes-edicao">
+                            <button type="submit" class="botao-configuracoes">
+                                Salvar
+                            </button>
+
+                            <button type="button" class="botao-cancelar-configuracao" id="cancelar-senha">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- IDIOMA -->
 
     <h2 class="configuracoes-titulo">Idioma</h2>
+
     <div class="grid-idiomas">
-        <p class="configuracoes-subtitulo">Escolha um idioma. As alterações são feitas instantaneamente.</p>
-        <button class="botao-configuracoes">Português(Brasil)
-            <img src="../imgs/seta-baixo.svg" alt="">
-        </button>
+
+        <p class="configuracoes-subtitulo">
+            Escolha um idioma. As alterações são feitas instantaneamente.
+        </p>
+
+        <div class="area-idioma">
+
+            <button type="button" class="botao-configuracoes" id="botao-idioma" aria-expanded="false"
+                    aria-controls="opcoes-idioma">
+
+                <span id="idioma-selecionado">Português (Brasil)</span>
+
+                <img src="../imgs/seta-baixo.svg" alt="">
+
+            </button>
+
+            <div id="opcoes-idioma" class="opcoes-idioma" hidden>
+
+                <button type="button" class="opcao-idioma" data-idioma="Português (Brasil)">
+                    Português (Brasil)
+                </button>
+
+                <button type="button" class="opcao-idioma" data-idioma="English">
+                    English
+                </button>
+
+                <button type="button" class="opcao-idioma" data-idioma="Español">
+                    Español
+                </button>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <h2 class="configuracoes-titulo">Plano plus</h2>
+
+    <!-- PLANO PLUS -->
+
     <div class="grid-plano-plus">
-        <p class="configuracoes-subtitulo">Promoção de 67% de desconto(5 dias restantes).</p>
-        <button class="botao-configuracoes">Assinar plano</button>
+
+        <div>
+            <h2 class="configuracoes-titulo">Plano Plus</h2>
+
+            <p class="configuracoes-subtitulo">
+                Escolha o plano ideal para sua experiência no MusicHUB.
+            </p>
+        </div>
+
+        <div class="linha-configuracao">
+
+            <button type="button" class="botao-configuracoes" id="botao-planos">
+                Assinar plano
+            </button>
+
+            <div id="opcoes-planos" class="painel-planos" hidden>
+
+                <div class="card-plano">
+                    <h3>Plus Individual</h3>
+                    <p class="preco-plano">R$ 12,90 <span>/ mês</span></p>
+                    <ul>
+                        <li>Sem anúncios</li>
+                        <li>Playlists ilimitadas</li>
+                        <li>Experiência personalizada</li>
+                    </ul>
+                    <button type="button" class="botao-selecionar-plano" data-plano="Plus Individual">
+                        Selecionar plano
+                    </button>
+                </div>
+
+                <div class="card-plano">
+                    <h3>Plus Duo</h3>
+                    <p class="preco-plano">R$ 19,90 <span>/ mês</span></p>
+                    <ul>
+                        <li>Todos os benefícios Individual</li>
+                        <li>Até 2 perfis</li>
+                        <li>Playlists independentes</li>
+                    </ul>
+                    <button type="button" class="botao-selecionar-plano" data-plano="Plus Duo">
+                        Selecionar plano
+                    </button>
+                </div>
+
+                <div class="card-plano">
+                    <h3>Plus Família</h3>
+                    <p class="preco-plano">R$ 29,90 <span>/ mês</span></p>
+                    <ul>
+                        <li>Todos os benefícios Individual</li>
+                        <li>Até 6 perfis</li>
+                        <li>Bibliotecas individuais</li>
+                    </ul>
+                    <button type="button" class="botao-selecionar-plano" data-plano="Plus Família">
+                        Selecionar plano
+                    </button>
+                </div>
+
+                <div id="confirmacao-plano" class="confirmacao-plano" hidden>
+                    <p id="texto-confirmacao-plano"></p>
+
+                    <button type="button" id="confirmar-plano" class="botao-selecionar-plano">
+                        Confirmar
+                    </button>
+
+                    <button type="button" id="cancelar-plano" class="botao-cancelar-configuracao">
+                        Cancelar
+                    </button>
+                </div>
+
+                <p id="mensagem-plano" class="mensagem-sucesso" hidden></p>
+
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- EXCLUSÃO DA CONTA -->
 
     <h2 class="configuracoes-titulo">Sua(s) Conta(s)</h2>
+
     <div class="grid-suas-contas">
-        <p class="configuracoes-subtitulo">Delete a sua conta ou escolha a conta logada nos E-Mails adicionados.
+
+        <p class="configuracoes-subtitulo">
+            Delete a sua conta ou escolha a conta logada nos E-Mails adicionados.
         </p>
-        <button class="botao-configuracoes-preto">DELETAR CONTA</button>
+
+        <form asp-controller="Configuracoes" asp-action="ExcluirConta" method="post"
+              onsubmit="return confirm('Tem certeza de que deseja excluir sua conta? Essa ação encerrará sua sessão e você não poderá mais acessar esse perfil.');">
+
+            <button type="submit" class="botao-configuracoes-preto">
+                DELETAR CONTA
+            </button>
+
+        </form>
+
     </div>
 
     <partial name="_Rodape" />
 
 </main>
 
-
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/configuracoes.js" asp-append-version="true"></script>
+}

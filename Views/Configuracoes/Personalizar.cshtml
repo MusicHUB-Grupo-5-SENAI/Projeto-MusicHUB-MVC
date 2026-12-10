@@ -1,9 +1,11 @@
 @{
-    ViewData["Title"] = "Configurações";
+    ViewData["Title"] = "Personalizar perfil";
+
+    string nomeUsuario = ViewBag.NomeUsuario ?? "";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/configuracoes.css">
+    <link rel="stylesheet" href="~/css/configuracoes.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -15,41 +17,185 @@
         <h1 class="configuracoes-titulos">Configurações</h1>
 
         <nav class="configuracoes-aba">
-            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba">Conta</a>
-            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">Informações</a>
-            <a href="#" class="item-aba-ativa">Personalizar perfil</a>
+            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba">
+                Conta
+            </a>
+
+            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">
+                Informações
+            </a>
+
+            <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba-ativa">
+                Personalizar perfil
+            </a>
         </nav>
 
         <hr class="divisao" />
     </div>
 
+    @if (TempData["SucessoPersonalizar"] != null)
+    {
+        <p class="mensagem-sucesso">
+            @TempData["SucessoPersonalizar"]
+        </p>
+    }
+
+    @if (TempData["ErroPersonalizar"] != null)
+    {
+        <p class="mensagem-erro mensagem-personalizar">
+            @TempData["ErroPersonalizar"]
+        </p>
+    }
+
+    <!-- Alterar foto -->
     <div class="grid-alterar-foto">
-        <h1 class="configuracoes-titulo">Alterar foto de perfil</h1>
-        <span></span>
-        <p class="configuracoes-subtitulo">Altere a sua foto de perfil.</p>
-        <button><img src="../imgs/editar-foto.png" alt=""></button>
+
+        <div>
+            <h2 class="configuracoes-titulo">Alterar foto de perfil</h2>
+            <p class="configuracoes-subtitulo">Altere a sua foto de perfil.</p>
+        </div>
+
+        <div class="area-foto-personalizar">
+
+            <!-- Ícone exibido inicialmente -->
+            <button type="button" class="botao-editar-foto" id="botao-editar-foto" aria-label="Selecionar nova foto">
+                <img src="~/imgs/editar-foto.png" alt="Editar foto">
+            </button>
+
+            <!-- Formulário de alteração da foto -->
+            <form asp-controller="Configuracoes" asp-action="AlterarFoto" method="post" enctype="multipart/form-data"
+                  id="formulario-foto" class="formulario-foto" hidden>
+
+                <!-- Pré-visualização à esquerda -->
+                <div id="campo-foto" hidden>
+                    <div class="mensagem-pre-visualizacao">
+                        Pré-visualização da foto
+                    </div>
+                </div>
+
+                <!-- Seleção de arquivo à direita -->
+                <div class="campo-configuracao">
+                    <label for="foto">Escolha uma imagem</label>
+
+                    <input type="file" id="foto" name="Foto" accept=".jpg,.jpeg,.png,.webp">
+
+                    <small>JPG, PNG ou WEBP. Máximo de 5 MB.</small>
+                </div>
+
+                <!-- Botões abaixo -->
+                <div class="botoes-edicao">
+                    <button type="submit" class="botao-configuracoes">
+                        Salvar foto
+                    </button>
+
+                    <button type="button" class="botao-cancelar-configuracao" id="cancelar-foto">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
     </div>
 
-    <h1 class="configuracoes-titulo">Alterar nome de usuário</h1>
+    <!-- Alterar nome -->
     <div class="grid-alterar-nome">
-        <p class="configuracoes-subtitulo">Altere o seu nome de usuário.</p>
-        <button class="botao-configuracoes">Alterar nome</button>
+
+        <div>
+            <h2 class="configuracoes-titulo">Alterar nome de usuário</h2>
+            <p class="configuracoes-subtitulo">Altere o seu nome de usuário.</p>
+        </div>
+
+        <div class="linha-configuracao">
+
+            <button type="button" class="botao-configuracoes" id="botao-alterar-nome">
+                Alterar nome
+            </button>
+
+            <div id="formulario-nome" class="formulario-configuracao" hidden>
+
+                <form asp-controller="Configuracoes" asp-action="AlterarNome" method="post">
+
+                    <div class="campo-configuracao">
+                        <label for="novoNome">Novo nome</label>
+
+                        <input type="text" id="novoNome" name="novoNome" value="@nomeUsuario" maxlength="100"
+                               placeholder="Digite seu novo nome" required>
+                    </div>
+
+                    <div class="botoes-edicao">
+                        <button type="submit" class="botao-configuracoes">
+                            Salvar
+                        </button>
+
+                        <button type="button" class="botao-cancelar-configuracao" id="cancelar-nome">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
     </div>
 
-    <h1 class="configuracoes-titulo">Privacidade do perfil</h1>
+    <!-- Privacidade -->
     <div class="grid-privacidade">
-        <p class="configuracoes-subtitulo">Altere a privacidade da sua conta.</p>
-        <button class="botao-configuracoes">Pública
-            <img src="../imgs/seta-baixo.svg" alt="">
-        </button>
+
+        <div>
+            <h2 class="configuracoes-titulo">Privacidade do perfil</h2>
+            <p class="configuracoes-subtitulo">Altere a privacidade da sua conta.</p>
+        </div>
+
+        <div class="area-selecao-personalizar">
+
+            <button type="button" class="botao-configuracoes botao-selecao-personalizar" id="botao-privacidade"
+                    aria-expanded="false" aria-controls="opcoes-privacidade">
+
+                <span id="privacidade-selecionada">Pública</span>
+                <img src="~/imgs/seta-baixo.svg" alt="">
+            </button>
+
+            <div class="opcoes-personalizar" id="opcoes-privacidade" hidden>
+
+                <button type="button" class="opcao-personalizar" data-valor="Pública">
+                    Pública
+                </button>
+
+                <button type="button" class="opcao-personalizar" data-valor="Privada">
+                    Privada
+                </button>
+            </div>
+        </div>
     </div>
 
-    <h1 class="configuracoes-titulo">Status</h1>
+    <!-- Status -->
     <div class="grid-status">
-        <p class="configuracoes-subtitulo">alterne o Status do seu perfil.</p>
-        <button class="botao-configuracoes">Online
-            <img src="../imgs/seta-baixo.svg" alt="">
-        </button>
+
+        <div>
+            <h2 class="configuracoes-titulo">Status</h2>
+            <p class="configuracoes-subtitulo">Altere o status do seu perfil.</p>
+        </div>
+
+        <div class="area-selecao-personalizar">
+
+            <button type="button" class="botao-configuracoes botao-selecao-personalizar" id="botao-status"
+                    aria-expanded="false" aria-controls="opcoes-status">
+
+                <span id="status-selecionado">Online</span>
+                <img src="~/imgs/seta-baixo.svg" alt="">
+            </button>
+
+            <div class="opcoes-personalizar" id="opcoes-status" hidden>
+
+                <button type="button" class="opcao-personalizar" data-valor="Online">
+                    Online
+                </button>
+
+                <button type="button" class="opcao-personalizar" data-valor="Offline">
+                    Offline
+                </button>
+            </div>
+        </div>
     </div>
 
     <partial name="_Rodape" />
@@ -57,3 +203,8 @@
 </main>
 
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/configuracoes.js" asp-append-version="true"></script>
+    <script src="~/js/exibicao-foto-personalizar.js" asp-append-version="true"></script>
+}

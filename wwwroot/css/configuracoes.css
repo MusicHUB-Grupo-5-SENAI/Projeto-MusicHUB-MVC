@@ -1,8 +1,12 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
 .conteudo-principal {
   --recuo: clamp(0px, 7vw, 130px);
 }
 
-.conteudo-principal > :not(.rodape) {
+.conteudo-principal> :not(.rodape) {
   width: 100%;
   max-width: 1100px;
   margin-left: auto;
@@ -13,7 +17,11 @@
   padding: 24px;
 }
 
-/* == TITULO ==*/
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
 .configuracoes-titulo {
   font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: bold;
@@ -35,6 +43,11 @@
   margin: 0;
   padding-left: var(--recuo);
 }
+
+
+/* =========================================
+   ABAS
+========================================= */
 
 .configuracoes-aba {
   display: flex;
@@ -73,9 +86,14 @@
   background: #ffffff;
 }
 
+
+/* =========================================
+   ESTRUTURA DO E-MAIL
+========================================= */
+
 .grid-seu-email {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   align-items: start;
   margin-top: 30px;
   color: #ffffff;
@@ -94,9 +112,36 @@
   flex-direction: column;
 }
 
-.email-colunas:last-child .botao-configuracoes {
+.email-colunas:last-child {
+  min-width: 0;
+}
+
+.email-colunas:last-child>.botao-configuracoes {
   align-self: flex-end;
 }
+
+.email-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.email-informacoes .email-texto-transparente {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #a0aec0;
+}
+
+.email-informacoes .email-texto {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #e2e8f0;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
 
 .botao-configuracoes {
   background-color: #e53e3e;
@@ -119,23 +164,24 @@
   background-color: #c53030;
 }
 
-.email-informacoes {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.email-informacoes .email-texto-transparente {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: #a0aec0;
-}
-
-.email-informacoes .email-texto {
+.botao-configuracoes-preto {
+  background-color: #1D3557;
+  color: #e53e3e;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
   font-size: 0.95rem;
-  font-style: italic;
-  color: #e2e8f0;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  margin-bottom: 12px;
+  transition: background-color 0.2s ease;
 }
+
+
+/* =========================================
+   DEMAIS GRIDS DE CONFIGURAÇÕES
+========================================= */
 
 .grid-senha,
 .grid-idiomas,
@@ -151,26 +197,17 @@
 .grid-privacidade,
 .grid-status {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 24px;
   margin-bottom: 30px;
   padding-right: var(--recuo);
 }
 
-.botao-configuracoes-preto {
-  background-color: #1D3557;
-  color: #e53e3e;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 24px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  width: fit-content;
-  margin-bottom: 12px;
-  transition: background-color 0.2s ease;
-}
+
+/* =========================================
+   OUTROS ELEMENTOS
+========================================= */
 
 .letra-vermelha {
   color: var(--vermelho);
@@ -202,40 +239,10 @@ div.valor {
   margin: -25px 0;
 }
 
-@media (max-width: 900px) {
-  .conteudo-principal {
-    --recuo: 0px;
-  }
 
-  .grid-seu-email {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 700px) {
-  .grid-senha,
-  .grid-idiomas,
-  .grid-plano-plus,
-  .grid-suas-contas,
-  .grid-tempo-conosco,
-  .grid-versao-site,
-  .grid-estilo-favorito,
-  .grid-musica-favorita,
-  .grid-artista-favorito,
-  .grid-alterar-foto,
-  .grid-alterar-nome,
-  .grid-privacidade,
-  .grid-status {
-    grid-template-columns: 1fr;
-    row-gap: 12px;
-  }
-
-  .grid-alterar-foto span {
-    display: none;
-  }
-}
-
-/* ===== PÁGINA INFORMAÇÕES ===== */
+/* =========================================
+   PÁGINA INFORMAÇÕES
+========================================= */
 
 .pagina-informacoes .grid-tempo-conosco,
 .pagina-informacoes .grid-estilo-favorito,
@@ -249,4 +256,780 @@ div.valor {
 
 .pagina-informacoes .valor {
   justify-self: center;
+}
+
+
+/* =========================================
+   FORMULÁRIOS DE EDIÇÃO
+========================================= */
+
+.formulario-configuracao,
+.formulario-foto {
+  width: 260px;
+  max-width: 100%;
+  margin: 0;
+  padding: 18px;
+  background-color: #111b27;
+  border-radius: 10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.formulario-configuracao[hidden],
+.formulario-foto[hidden] {
+  display: none !important;
+}
+
+.campo-configuracao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.campo-configuracao label {
+  color: white;
+  font-size: 14px;
+}
+
+.campo-configuracao input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #344456;
+  border-radius: 6px;
+  outline: none;
+  background-color: #1c2938;
+  color: white;
+}
+
+.campo-configuracao input:focus {
+  border-color: #4776a8;
+}
+
+.botoes-edicao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.botao-cancelar-configuracao {
+  padding: 10px 18px;
+  border: 1px solid #536477;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.mensagem-erro {
+  color: #ff6868;
+  font-size: 12px;
+}
+
+.mensagem-sucesso {
+  color: #55d88a;
+  margin: 15px 0;
+}
+
+
+/* =========================================
+   ALINHAMENTO DOS FORMULÁRIOS
+========================================= */
+
+.linha-configuracao {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-content: end;
+  align-items: start;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.linha-configuracao:has(.formulario-configuracao:not([hidden])) {
+  grid-template-columns: max-content 260px;
+}
+
+.linha-configuracao>#botao-alterar-senha {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: start;
+  margin: 0;
+}
+
+.linha-configuracao>#formulario-senha {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.coluna-acao-configuracao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.linha-configuracao:has(#formulario-email:not([hidden])) {
+  grid-template-columns: max-content 260px;
+}
+
+.linha-configuracao #formulario-email {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+
+/* =========================================
+   SELEÇÃO DE IDIOMA
+========================================= */
+
+.area-idioma {
+  position: relative;
+  width: 100%;
+}
+
+.opcoes-idioma {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  padding: 6px;
+  background-color: #111b27;
+  border: 1px solid #344456;
+  border-radius: 8px;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.opcoes-idioma[hidden] {
+  display: none !important;
+}
+
+.opcao-idioma {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.opcao-idioma:hover {
+  background-color: #26394e;
+}
+
+
+/* =========================================
+   PLANOS PLUS - MUSIC HUB
+========================================= */
+
+.grid-plano-plus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 24px;
+  margin-bottom: 30px;
+  padding-right: var(--recuo);
+}
+
+.grid-plano-plus .configuracoes-titulo,
+.grid-plano-plus .configuracoes-subtitulo {
+  padding-left: var(--recuo);
+}
+
+/* Área do botão e do painel */
+
+.grid-plano-plus .linha-configuracao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 650px;
+  max-width: 100%;
+  gap: 0;
+}
+
+/* Botão Assinar plano */
+
+#botao-planos {
+  display: inline-flex;
+  align-self: flex-end;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Painel dos planos */
+
+.painel-planos {
+  position: static;
+  width: 650px;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+  background: #111b27;
+  border: 1px solid #344456;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.painel-planos[hidden] {
+  display: none !important;
+}
+
+/* Cards dos planos */
+
+.card-plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 206px;
+  min-height: 206px;
+  box-sizing: border-box;
+  padding: 14px 14px 58px;
+  background: #1c2938;
+  border: 1px solid #344456;
+  border-radius: 8px;
+}
+
+.card-plano h3 {
+  color: white;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.preco-plano {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.preco-plano span {
+  font-size: 12px;
+  color: #a0aec0;
+  font-weight: normal;
+}
+
+.card-plano ul {
+  padding-left: 17px;
+  margin: 0;
+  color: #cbd5e0;
+  font-size: 12px;
+  line-height: 1.8;
+  flex: 1;
+}
+
+/* Botões de seleção */
+
+.botao-selecionar-plano {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  width: calc(100% - 28px);
+  height: 34px;
+  margin: 0;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.botao-selecionar-plano:hover {
+  background: #c53030;
+}
+
+/* Confirmação */
+
+.confirmacao-plano {
+  grid-column: 1 / -1;
+  padding: 15px;
+  background: #26394e;
+  border-radius: 8px;
+  color: white;
+}
+
+.confirmacao-plano[hidden],
+.mensagem-plano[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================
+   PERSONALIZAR PERFIL
+========================================= */
+
+/* Área de alteração da foto */
+
+.grid-alterar-foto {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: 15px;
+  padding-left: var(--recuo);
+}
+
+.grid-alterar-foto .configuracoes-titulo,
+.grid-alterar-foto .configuracoes-subtitulo {
+  padding-left: 0;
+}
+
+/* Área que contém a foto */
+
+#campo-foto {
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #1c2938;
+  border: 2px solid #344456;
+  box-sizing: border-box;
+}
+
+/* Imagem atual e pré-visualização */
+
+#campo-foto img,
+#campo-foto .foto-atual {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+/* Quando o usuário ainda não possui foto */
+
+.foto-sem-imagem {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0aec0;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Botão de editar foto */
+
+#botao-editar-foto {
+  margin: 12px 0 0;
+}
+
+/* Formulário da foto */
+
+.formulario-foto {
+  width: 320px;
+  max-width: 100%;
+  margin-top: 15px;
+  padding: 18px;
+  background-color: #111b27;
+  border: 1px solid #344456;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.formulario-foto input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  color: #cbd5e0;
+  font-size: 12px;
+}
+
+.formulario-foto input[type="file"]::file-selector-button {
+  padding: 8px 12px;
+  margin-right: 10px;
+  background-color: #26394e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Área de edição do nome */
+
+.grid-alterar-nome,
+.grid-privacidade,
+.grid-status {
+  padding-left: var(--recuo);
+}
+
+.grid-alterar-nome .configuracoes-titulo,
+.grid-alterar-nome .configuracoes-subtitulo,
+.grid-privacidade .configuracoes-titulo,
+.grid-privacidade .configuracoes-subtitulo,
+.grid-status .configuracoes-titulo,
+.grid-status .configuracoes-subtitulo {
+  padding-left: 0;
+}
+
+/* Formulário de alteração do nome */
+
+#formulario-nome {
+  width: 320px;
+  max-width: 100%;
+  margin-top: 15px;
+  padding: 18px;
+  background-color: #111b27;
+  border: 1px solid #344456;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+#formulario-nome[hidden] {
+  display: none !important;
+}
+
+/* Áreas de privacidade e status */
+
+.area-selecao-personalizar {
+  position: relative;
+  width: fit-content;
+  min-width: 150px;
+}
+
+/* Botões de seleção */
+
+#botao-privacidade,
+#botao-status {
+  margin: 0;
+  min-width: 150px;
+  justify-content: space-between;
+}
+
+/* Menus de opções */
+
+.opcoes-personalizar {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  min-width: 150px;
+  padding: 6px;
+  background-color: #111b27;
+  border: 1px solid #344456;
+  border-radius: 8px;
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+.opcoes-personalizar[hidden] {
+  display: none !important;
+}
+
+/* Opções dos menus */
+
+.opcao-personalizar {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.opcao-personalizar:hover {
+  background-color: #26394e;
+}
+
+/* Mensagens da página */
+
+.mensagem-personalizar {
+  margin: 15px var(--recuo);
+  font-size: 14px;
+}
+
+.mensagem-personalizar.sucesso {
+  color: #55d88a;
+}
+
+.mensagem-personalizar.erro {
+  color: #ff6868;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .conteudo-principal {
+    --recuo: 0px;
+  }
+
+  .grid-seu-email {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .grid-seu-email .email-colunas:last-child {
+    width: 100%;
+  }
+
+  .grid-plano-plus {
+    grid-template-columns: 1fr;
+    row-gap: 15px;
+  }
+
+  .grid-plano-plus .linha-configuracao {
+    width: 100%;
+  }
+
+  .grid-plano-plus .configuracoes-titulo,
+  .grid-plano-plus .configuracoes-subtitulo {
+    padding-left: 0;
+  }
+
+  .painel-planos {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .grid-senha,
+  .grid-idiomas,
+  .grid-suas-contas,
+  .grid-tempo-conosco,
+  .grid-versao-site,
+  .grid-estilo-favorito,
+  .grid-musica-favorita,
+  .grid-artista-favorito {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  .grid-alterar-foto,
+  .grid-alterar-nome,
+  .grid-privacidade,
+  .grid-status {
+    grid-template-columns: 1fr;
+    row-gap: 15px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .grid-alterar-foto #campo-foto {
+    grid-column: 1;
+  }
+
+  .grid-alterar-foto .formulario-foto {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .grid-alterar-foto span {
+    display: none;
+  }
+
+  .linha-configuracao:has(.formulario-configuracao:not([hidden])) {
+    grid-template-columns: 1fr;
+  }
+
+  .linha-configuracao>#formulario-senha,
+  .linha-configuracao #formulario-email {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .formulario-configuracao {
+    width: 100%;
+  }
+
+  #formulario-nome {
+    width: 100%;
+  }
+
+  .area-selecao-personalizar {
+    width: 100%;
+  }
+
+  #botao-privacidade,
+  #botao-status {
+    width: 100%;
+  }
+
+  .opcoes-personalizar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .painel-planos {
+    grid-template-columns: 1fr;
+  }
+
+  .card-plano {
+    height: 206px;
+  }
+
+  #campo-foto {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+  }
+}
+
+/* Pré-visualização da foto */
+#campo-foto {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+#campo-foto[hidden],
+#formulario-foto[hidden] {
+  display: none !important;
+}
+
+.mensagem-pre-visualizacao {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  border: 1px dashed #777;
+  border-radius: 50%;
+  color: #aaa;
+  font-size: 12px;
+}
+
+#campo-foto .foto-atual {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+/* Organização da área de alteração de foto */
+.area-foto-personalizar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.formulario-foto {
+  width: 100%;
+}
+
+.formulario-foto:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario-foto .campo-configuracao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Pré-visualização à esquerda do campo */
+#campo-foto {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+#campo-foto[hidden] {
+  display: none !important;
+}
+
+.mensagem-pre-visualizacao {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  border: 1px dashed #777;
+  border-radius: 50%;
+  color: #aaa;
+  font-size: 11px;
+}
+
+#campo-foto .foto-atual {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Pré-visualização e seleção lado a lado */
+.formulario-foto:not([hidden]) {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 20px;
+}
+
+.formulario-foto #campo-foto {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.formulario-foto .campo-configuracao {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.formulario-foto .botoes-edicao {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+@media (max-width: 600px) {
+  .formulario-foto:not([hidden]) {
+    grid-template-columns: 90px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  #campo-foto {
+    width: 90px;
+    height: 90px;
+  }
 }

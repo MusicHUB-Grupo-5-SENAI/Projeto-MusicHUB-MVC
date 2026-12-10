@@ -2,9 +2,27 @@
     ViewData["Title"] = "Acesso negado";
 }
 
-<main>
-    <h1>Acesso negado</h1>
-    <p>Você não possui permissão para acessar esta página.</p>
+@section Styles {
+    <link rel="stylesheet" href="~/css/acesso-negado.css" asp-append-version="true">
+}
 
-    <a asp-controller="Home" asp-action="Index">Voltar para a Home</a>
+<main class="pagina-acesso-negado">
+    <div class="card-acesso-negado">
+
+        <div class="icone-acesso-negado">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h1>Acesso negado</h1>
+
+        <p>
+            Você não possui permissão para acessar esta página.
+        </p>
+
+        <a asp-controller="Home" asp-action="Index" class="botao-voltar-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar para a Home
+        </a>
+
+    </div>
 </main>

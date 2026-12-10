@@ -1,113 +1,118 @@
-<aside class="player-lateral">
+@if (!User.IsInRole("Administrador"))
+{
+    <aside class="player-lateral">
 
-            <section class="player-atual">
-                <img class="player-capa" src="~/imgs/aside_direito-Invisel_PT2.png" alt="Capa de Invisível pt.2">
-                <h3 class="player-titulo">Invisível pt.2</h3>
-                <p class="player-artista">Veigh</p>
+        <section class="player-atual">
+            <img class="player-capa" src="~/imgs/aside_direito-Invisel_PT2.png" alt="Capa de Invisível pt.2">
+            <h3 class="player-titulo">Invisível pt.2</h3>
+            <p class="player-artista">Veigh</p>
 
-                <div class="player-progresso">
-                    <span>3:30</span>
-                    <input type="range" min="0" max="100" value="80" aria-label="Progresso da música">
-                    <span>4:10</span>
-                </div>
+            <div class="player-progresso">
+                <span>3:30</span>
+                <input type="range" min="0" max="100" value="80" aria-label="Progresso da música">
+                <span>4:10</span>
+            </div>
 
-                <div class="player-controles">
-                    <button aria-label="Aleatório"><i class="fa-solid fa-shuffle"></i></button>
-                    <button aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
-                    <button aria-label="Pausar"><i class="fa-solid fa-pause"></i></button>
-                    <button aria-label="Próxima"><i class="fa-solid fa-forward-step"></i></button>
-                    <button aria-label="Repetir"><i class="fa-solid fa-repeat"></i></button>
-                </div>
+            <div class="player-controles">
+                <button aria-label="Aleatório"><i class="fa-solid fa-shuffle"></i></button>
+                <button aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
+                <button aria-label="Pausar"><i class="fa-solid fa-pause"></i></button>
+                <button aria-label="Próxima"><i class="fa-solid fa-forward-step"></i></button>
+                <button aria-label="Repetir"><i class="fa-solid fa-repeat"></i></button>
+            </div>
 
-                <div class="player-volume">
-                    <i class="fa-solid fa-volume-high"></i>
-                    <input type="range" min="0" max="100" value="60" aria-label="Volume">
-                </div>
-            </section>
+            <div class="player-volume">
+                <i class="fa-solid fa-volume-high"></i>
+                <input type="range" min="0" max="100" value="60" aria-label="Volume">
+            </div>
+        </section>
 
-            <section class="player-fila">
-                <ul class="fila-lista">
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-Imagina_esse_cenario.png" alt="">
-                        <div class="fila-info">
-                            <strong>Imagina esse cenario</strong>
-                            <span>Matuê, Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+        <section class="player-fila">
+            <ul class="fila-lista">
 
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-Loucura.png" alt="">
-                        <div class="fila-info">
-                            <strong>Loucura</strong>
-                            <span>Borges, Mc Cabelinho, Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-Imagina_esse_cenario.png" alt="">
+                    <div class="fila-info">
+                        <strong>Imagina esse cenario</strong>
+                        <span>Matuê, Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-ballena.png" alt="">
-                        <div class="fila-info">
-                            <strong>Ballena</strong>
-                            <span>Vulgo FK, MC PH, Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-Loucura.png" alt="">
+                    <div class="fila-info">
+                        <strong>Loucura</strong>
+                        <span>Borges, Mc Cabelinho, Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-Novo_balanco.png" alt="">
-                        <div class="fila-info">
-                            <strong>Novo balanço</strong>
-                            <span>Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-ballena.png" alt="">
+                    <div class="fila-info">
+                        <strong>Ballena</strong>
+                        <span>Vulgo FK, MC PH, Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-Sal_e_pimenta.png" alt="">
-                        <div class="fila-info">
-                            <strong>Sal e pimenta</strong>
-                            <span>Kayblack, Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-Novo_balanco.png" alt="">
+                    <div class="fila-info">
+                        <strong>Novo balanço</strong>
+                        <span>Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/aside_direito-Pros_menor_da_nova.png" alt="">
-                        <div class="fila-info">
-                            <strong>Pros menor da nova</strong>
-                            <span>G.A, Veigh, Mc Morena, Supernova Ent</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                    <div class="fila-info">
+                        <strong>Sal e pimenta</strong>
+                        <span>Kayblack, Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/musica_recomenda-Artista_generico.png" alt="">
-                        <div class="fila-info">
-                            <strong>Artista Genérico</strong>
-                            <span>Veigh</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/aside_direito-Pros_menor_da_nova.png" alt="">
+                    <div class="fila-info">
+                        <strong>Pros menor da nova</strong>
+                        <span>G.A, Veigh, Mc Morena, Supernova Ent</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/musica_recomenda-Anti-amor.png" alt="">
-                        <div class="fila-info">
-                            <strong>Anti-Amor - Ao Vivo</strong>
-                            <span>Gustavo Mioto, Jorge & Matheus</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
+                <li class="fila-item">
+                    <img src="~/imgs/musica_recomenda-Artista_generico.png" alt="">
+                    <div class="fila-info">
+                        <strong>Artista Genérico</strong>
+                        <span>Veigh</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-                    <li class="fila-item">
-                        <img src="~/imgs/musica_recomenda-Vou_pela_madruga.png" alt="">
-                        <div class="fila-info">
-                            <strong>Vou pela madrugada</strong>
-                            <span>Mc Negão Original, MC Jvila, MC Willian, DJ Japa NK, MC Meno K, DJ Guh Mix</span>
-                        </div>
-                        <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                    </li>
-                </ul>
-            </section>
+                <li class="fila-item">
+                    <img src="~/imgs/musica_recomenda-Anti-amor.png" alt="">
+                    <div class="fila-info">
+                        <strong>Anti-Amor - Ao Vivo</strong>
+                        <span>Gustavo Mioto, Jorge & Matheus</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
 
-        </aside>
+                <li class="fila-item">
+                    <img src="~/imgs/musica_recomenda-Vou_pela_madruga.png" alt="">
+                    <div class="fila-info">
+                        <strong>Vou pela madrugada</strong>
+                        <span>Mc Negão Original, MC Jvila, MC Willian, DJ Japa NK, MC Meno K, DJ Guh Mix</span>
+                    </div>
+                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                </li>
+
+            </ul>
+        </section>
+
+    </aside>
+}
