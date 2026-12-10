@@ -7,6 +7,7 @@
     bool cadastrarUsuarioAtivo = controllerAtual == "Usuario" && actionAtual == "Cadastrar";
     bool cadastrarArtistaAtivo = controllerAtual == "Artista" && actionAtual == "Cadastrar";
     bool listarUsuariosAtivo = controllerAtual == "Usuario" && (actionAtual == "Index" || actionAtual == "Editar");
+    bool configuracoesAtivo = controllerAtual == "Configuracoes";
 }
 
 <nav class="menu-lateral-esquerdo">
@@ -51,8 +52,16 @@
 
     <!-- BLOCO 3: CONTA E SAÍDA -->
     <div class="menu-grupo">
-        <a href="#" title="Configurações (em breve)">
-            <img src="~/imgs/configuracoes.svg" alt="Configurações">
+        <a asp-controller="Configuracoes" asp-action="Conta" class="@(configuracoesAtivo ? "ativo" : "")"
+           title="Configurações">
+            @if (configuracoesAtivo)
+            {
+                <img src="~/imgs/configuracoes-cheio.svg" alt="Configurações">
+            }
+            else
+            {
+                <img src="~/imgs/configuracoes.svg" alt="Configurações">
+            }
         </a>
 
         <form asp-controller="Login" asp-action="Logout" method="post">

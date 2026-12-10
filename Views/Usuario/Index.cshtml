@@ -16,9 +16,8 @@
 <main class="conteudo-principal listagem">
     
     <section class="banner">
-        <h2 class="banner-chamada">LISTAR <span>USUÁRIOS</span>
-        <p>VISUALIZE, EDITE OU REMOVA OS USUÁRIOS DO SISTEMA</p>
-        </h2>
+        <h2 class="banner-chamada">LISTAR <span>USUÁRIOS</span></h2>
+        <p>Visualize, edite ou remova usuários do sistema</p>
     </section>
 
     <section class="card-listagem">
@@ -104,12 +103,14 @@
                     <!-- AÇÕES -->
                     <div class="acoes-usuario">
 
-                        <a asp-controller="Usuario" asp-action="Editar" class="botao-acao botao-editar" asp-route-id="@usuario.IdUsuario">
+                        <a asp-controller="Usuario" asp-action="Editar" class="botao-acao botao-editar"
+                           asp-route-id="@usuario.IdUsuario">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
 
                         <form asp-controller="Usuario" asp-action="Excluir" asp-route-id="@usuario.IdUsuario" method="post">
-                            <button type="submit" class="botao-acao botao-excluir" disabled="@(usuario.Excluido == true)" onclick="return confirm('Deseja realmente excluir esse usuário?')">
+                            <button type="submit" class="botao-acao botao-excluir" disabled="@(usuario.Excluido == true)"
+                                    onclick="return confirm('Deseja realmente excluir esse usuário?')">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </form>
@@ -146,9 +147,10 @@
 
         </div>
 
-    </section
+    </section>
+
+    <partial name="_Rodape" />
 
 </main>
 
-<partial name="_Rodape" />
 <script src="~/js/filtro-usuario.js" asp-append-version="true"></script>
