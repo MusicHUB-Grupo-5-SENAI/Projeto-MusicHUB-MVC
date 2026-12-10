@@ -21,23 +21,18 @@ public class ArtistaController : Controller
         _environment = environment;
     }
 
-    // Rota: /Artista/Index/1
     [HttpGet]
-    public async Task<IActionResult> Index(int? id)
+    public async Task<IActionResult> Index(int id)
     {
-        var query = _context.Artista
-            .AsNoTrackingWithIdentityResolution()
+        var artista = await _context.Artista
+            .AsTracking()
             .Include(a => a.FavoritoArtista)
             .Include(a => a.IdGeneroMusical)
             .Include(a => a.IdAlbum)
                 .ThenInclude(al => al.IdArtista)
             .Include(a => a.IdMusica)
                 .ThenInclude(m => m.IdArtista)
-            .AsQueryable();
-            
-        var artista = id.HasValue
-            ? await query.FirstOrDefaultAsync(a => a.IdArtista == id.Value)
-            : await query.FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
 
         // Fallback: enquanto o banco estiver vazio, exibe o perfil padrão do protótipo
         if (artista == null)
@@ -68,9 +63,12 @@ public class ArtistaController : Controller
         }
 
         bool usuarioInscrito = false;
+        var musicasFavoritas = new List<int>();
+
         if (User.IsInRole("Ouvinte"))
         {
             var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             if (int.TryParse(userIdStr, out var idUsuario))
             {
                 var ouvinte = await _context.Ouvinte
@@ -81,6 +79,11 @@ public class ArtistaController : Controller
                 {
                     usuarioInscrito = artista.FavoritoArtista
                         .Any(fa => fa.IdOuvinte == ouvinte.IdOuvinte);
+
+                    musicasFavoritas = await _context.FavoritoMusica
+                        .Where(fm => fm.IdOuvinte == ouvinte.IdOuvinte)
+                        .Select(fm => fm.IdMusica)
+                        .ToListAsync();
                 }
             }
         }
@@ -95,10 +98,18 @@ public class ArtistaController : Controller
             {
                 IdAlbum = al.IdAlbum,
                 TituloAlbum = al.TituloAlbum,
-                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum) ? "imgs/album-padrao.png" : al.ImagemAlbum.TrimStart('/'),
-                NomesArtistas = al.IdArtista.Any()
-                    ? string.Join(", ", al.IdArtista.Select(a => a.Nome))
-                    : artista.Nome
+
+                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum)
+                    ? "imgs/album-padrao.png"
+                    : al.ImagemAlbum,
+
+                NomesArtistas = string.Join(", ", al.IdArtista.Select(a => a.Nome)),
+
+                Artistas = al.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+                }).ToList()
             })
             .ToList();
 
@@ -109,12 +120,22 @@ public class ArtistaController : Controller
                 IdMusica = m.IdMusica,
                 Numero = i + 1,
                 NomeMusica = m.NomeMusica,
-                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica.TrimStart('/'),
-                NomesArtistas = m.IdArtista.Any()
-                    ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
-                    : artista.Nome,
+
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                    ? "imgs/musica-padrao.png"
+                    : m.ImagemMusica,
+
+                NomesArtistas = string.Join(", ", m.IdArtista.Select(a => a.Nome)),
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+                }).ToList(),
+
                 Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
-                ArquivoMusica = m.ArquivoMusica ?? string.Empty
+                ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+                EhFavorita = musicasFavoritas.Contains(m.IdMusica)
             })
             .ToList();
 
@@ -122,7 +143,11 @@ public class ArtistaController : Controller
         {
             IdArtista = artista.IdArtista,
             Nome = artista.Nome,
-            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista) ? "imgs/artista-padrao.png" : artista.ImagemArtista.TrimStart('/'),
+
+            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista)
+                ? "imgs/artista-padrao.png"
+                : artista.ImagemArtista,
+
             GeneroPrincipal = generoPrincipal,
             TotalInscritos = artista.FavoritoArtista.Count,
             UsuarioInscrito = usuarioInscrito,
@@ -133,7 +158,6 @@ public class ArtistaController : Controller
         return View(vm);
     }
 
-    // Rota: /Artista/Cadastrar
     [Authorize(Roles = "Administrador")]
     [HttpGet]
     public async Task<IActionResult> Cadastrar()
@@ -148,7 +172,6 @@ public class ArtistaController : Controller
 
         return View(model);
     }
-
 
     [Authorize(Roles = "Administrador")]
     [HttpPost]
@@ -234,4 +257,61 @@ public class ArtistaController : Controller
         return RedirectToAction(nameof(Index), new { id = artista.IdArtista });
     }
 
+    [Authorize(Roles = "Ouvinte")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleFavorito(int idArtista)
+    {
+        var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userIdStr, out var idUsuario))
+        {
+            return Unauthorized();
+        }
+
+        var ouvinte = await _context.Ouvinte
+            .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+        if (ouvinte == null)
+        {
+            return NotFound();
+        }
+
+        var artistaExiste = await _context.Artista
+            .AnyAsync(a => a.IdArtista == idArtista);
+
+        if (!artistaExiste)
+        {
+            return NotFound();
+        }
+
+        var favorito = await _context.FavoritoArtista
+            .FirstOrDefaultAsync(fa =>
+                fa.IdOuvinte == ouvinte.IdOuvinte &&
+                fa.IdArtista == idArtista);
+
+        if (favorito == null)
+        {
+            _context.FavoritoArtista.Add(new FavoritoArtista
+            {
+                IdOuvinte = ouvinte.IdOuvinte,
+                IdArtista = idArtista
+            });
+        }
+        else
+        {
+            _context.FavoritoArtista.Remove(favorito);
+        }
+
+        await _context.SaveChangesAsync();
+
+        var totalInscritos = await _context.FavoritoArtista
+            .CountAsync(fa => fa.IdArtista == idArtista);
+
+        return Ok(new
+        {
+            favoritada = favorito == null,
+            totalInscritos = totalInscritos
+        });
+    }
 }

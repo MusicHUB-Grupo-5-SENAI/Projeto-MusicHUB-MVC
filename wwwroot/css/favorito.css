@@ -206,3 +206,34 @@
 .albuns-favoritos {
   margin-top: 40px;
 }
+
+.musicas-favoritas button.favorito-icone {
+    border: none;
+    cursor: pointer;
+}
+
+.musicas-favoritas .favoritado i {
+    color: var(--vermelho);
+}
+
+.musicas-favoritas a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button.favorito-icone,
+button.favorito-icone-artista {
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.artista-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.favorito-icone.favoritado i,
+.favorito-icone-artista.favoritado i {
+    color: var(--vermelho);
+}

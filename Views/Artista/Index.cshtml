@@ -13,52 +13,95 @@
 
 <main class="conteudo-principal">
 
+    @Html.AntiForgeryToken()
+
     <section class="artista">
-        <img class="artista-foto" src="~/@Model.ImagemArtista" alt="Foto de @Model.Nome">
+
+        <img class="artista-foto"
+             src="@Url.Content("~/" + Model.ImagemArtista.TrimStart('/'))"
+             alt="@Model.Nome">
+
         <div class="artista-info">
+
             <h1>@Model.Nome</h1>
+
             <p class="artista-genero">@Model.GeneroPrincipal</p>
+
             <div class="artista-acoes">
-                <button class="botao-inscrever" type="button">
-                    @(Model.UsuarioInscrito ? "Inscrito" : "Inscrever-se")
-                </button>
-                <span>@Model.TotalInscritos.ToString("N0") @(Model.TotalInscritos == 1 ? "Inscrito" : "Inscritos")</span>
+
+                @if (User.IsInRole("Ouvinte"))
+                {
+                    <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")"
+                            type="button"
+                            data-id="@Model.IdArtista"
+                            data-url="@Url.Action("ToggleFavorito", "Artista")"
+                            data-parametro="idArtista"
+                            data-tipo="artista">
+
+                        @(Model.UsuarioInscrito ? "Inscrito" : "Inscrever-se")
+
+                    </button>
+                }
+
+                <span id="total-inscritos">
+                    @Model.TotalInscritos Inscritos
+                </span>
+
             </div>
+
         </div>
+
     </section>
 
     <section class="destaques">
+
         <h2 class="titulo-secao">Álbuns <span>Principais</span></h2>
 
         <div class="carrossel">
+
             <ul class="lista-albuns">
-                @if (Model.AlbunsPrincipais.Any())
+
+                @foreach (var album in Model.AlbunsPrincipais)
                 {
-                    @foreach (var album in Model.AlbunsPrincipais)
-                    {
-                        <li class="album-card">
-                            @if (album.IdAlbum > 0)
+                    <li class="album-card">
+
+                        <a asp-controller="Album"
+                           asp-action="Index"
+                           asp-route-id="@album.IdAlbum">
+
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))"
+                                 alt="@album.TituloAlbum">
+
+                            <strong>@album.TituloAlbum</strong>
+
+                        </a>
+
+                        <span>
+                            @for (int i = 0; i < album.Artistas.Count; i++)
                             {
-                                <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum" style="text-decoration:none; color:inherit;">
-                                    <img src="~/@album.ImagemAlbum" alt="@album.TituloAlbum">
-                                    <strong>@album.TituloAlbum</strong>
-                                    <span>@album.NomesArtistas</span>
-                                </a>
+                                var artista = album.Artistas[i];
+
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < album.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
                             }
-                            else
-                            {
-                                <img src="~/@album.ImagemAlbum" alt="@album.TituloAlbum">
-                                <strong>@album.TituloAlbum</strong>
-                                <span>@album.NomesArtistas</span>
-                            }
-                        </li>
-                    }
+                        </span>
+
+                    </li>
                 }
-                else
-                {
-                    <li style="padding: 12px; opacity: 0.7;">Nenhum álbum cadastrado para este artista.</li>
-                }
+
             </ul>
+
+            @if (!Model.AlbunsPrincipais.Any())
+            {
+                <p>Nenhum álbum cadastrado.</p>
+            }
+
         </div>
 
         <hr>
@@ -66,29 +109,71 @@
         <h2 class="titulo-secao">Músicas <span>Principais</span></h2>
 
         <ol class="lista-musicas">
-            @if (Model.MusicasPrincipais.Any())
+
+            @foreach (var musica in Model.MusicasPrincipais)
             {
-                @foreach (var musica in Model.MusicasPrincipais)
-                {
-                    <li class="musica">
-                        <span class="musica-numero">@musica.Numero</span>
-                        <img class="musica-capa" src="~/@musica.ImagemMusica" alt="@musica.NomeMusica">
-                        <div class="musica-info">
+                <li class="musica">
+
+                    <span class="musica-numero">@musica.Numero</span>
+
+                    <img class="musica-capa"
+                         src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                         alt="@musica.NomeMusica">
+
+                    <div class="musica-info">
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
                             <strong>@musica.NomeMusica</strong>
-                            <span>@musica.NomesArtistas</span>
-                        </div>
-                        <button class="musica-favoritar" type="button" aria-label="Favoritar">
-                            <i class="fa-regular fa-heart"></i>
+
+                        </a>
+
+                        <span>
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+                        </span>
+
+                    </div>
+
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <button class="musica-favoritar btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                type="button"
+                                data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-parametro="idMusica"
+                                title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(musica.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
                         </button>
-                        <span class="musica-duracao">@musica.Duracao</span>
-                    </li>
-                }
+                    }
+
+                    <span class="musica-duracao">@musica.Duracao</span>
+
+                </li>
             }
-            else
-            {
-                <li style="padding: 12px; opacity: 0.7;">Nenhuma música cadastrada para este artista.</li>
-            }
+
         </ol>
+
+        @if (!Model.MusicasPrincipais.Any())
+        {
+            <p>Nenhuma música cadastrada.</p>
+        }
+
     </section>
 
     <partial name="_Rodape" />
@@ -96,3 +181,7 @@
 </main>
 
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js"></script>
+}

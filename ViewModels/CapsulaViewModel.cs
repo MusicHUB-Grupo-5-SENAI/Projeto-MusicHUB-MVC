@@ -5,8 +5,12 @@ public class ResumoMensalViewModel
     public string Mes { get; set; } = "";
     public bool EmAnalise { get; set; }
     public int MinutosOuvidos { get; set; }
+
+    public int? IdArtista { get; set; }
     public string ArtistaMaisOuvido { get; set; } = "";
     public string ArtistaImagem { get; set; } = "";
+
+    public int? IdMusica { get; set; }
     public string MusicaMaisOuvidaTitulo { get; set; } = "";
     public string MusicaMaisOuvidaCapa { get; set; } = "";
 }

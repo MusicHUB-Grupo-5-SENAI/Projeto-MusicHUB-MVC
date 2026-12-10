@@ -15,7 +15,7 @@ public class MusicaViewModel
 
     public bool EhFavorita { get; set; }
 
-    public List<ArtistaResumoViewModel> Artistas { get; set; } = new();
+    public List<ArtistaViewModel> Artistas { get; set; } = new();
     public List<string> Generos { get; set; } = new();
 }
 

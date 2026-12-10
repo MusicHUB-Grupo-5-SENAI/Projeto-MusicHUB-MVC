@@ -13,6 +13,8 @@
 
 <main class="conteudo-principal">
 
+    @Html.AntiForgeryToken()
+
     <div class="caixas-conteudo">
 
         <div class="musica-principal">
@@ -22,50 +24,135 @@
             </div>
 
             <div class="album">
+
                 <div class="infos-album">
+
                     <p class="tipo">Estação</p>
+
                     <h3>@Model.Nome</h3>
+
                     <p class="detalhes">
-                        <span>@Model.TotalMusicas @(Model.TotalMusicas == 1 ? "música" : "músicas"), @Model.DuracaoTotal</span>
+                        <span>@Model.TotalMusicas músicas, @Model.DuracaoTotal</span>
                     </p>
+
                 </div>
 
                 <div class="infos-icones">
+
                     <i class="fa-solid fa-play"></i>
-                    <i class="fa-regular fa-heart"></i>
+
+                    @if (User.IsInRole("Ouvinte") && Model.IdEstacao.HasValue)
+                    {
+                        <button type="button"
+                                class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                                data-id="@Model.IdEstacao"
+                                data-url="@Url.Action("ToggleFavorito", "Estacoes")"
+                                data-parametro="idEstacao"
+                                title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                        </button>
+                    }
+
                     <i class="fa-solid fa-shuffle"></i>
                     <i class="fa-regular fa-circle-down"></i>
                     <i class="fa-solid fa-ellipsis"></i>
+
                 </div>
+
             </div>
 
         </div>
 
         <div class="recomendacoes">
+
             <div class="titulo">
+
                 <div class="titulo-texto">
-                    <span># Músicas relacionadas</span>
+                    <span>#</span>
+                    <h2>Músicas relacionadas</h2>
                 </div>
+
                 <div class="icone-relogio">
                     <i class="fa-solid fa-clock"></i>
                 </div>
+
             </div>
 
             <hr>
 
             <div class="musicas-recomendadas">
+
                 @foreach (var musica in Model.Musicas)
                 {
                     <div class="musica-linha">
+
                         <span class="numero">@musica.Numero</span>
+
                         <div class="musica-textos">
-                            <strong>@musica.Nome</strong>
-                            <span>@musica.Artistas</span>
+
+                            <a asp-controller="Musica"
+                               asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
+
+                                <strong>@musica.Nome</strong>
+
+                            </a>
+
+                            <span>
+
+                                @for (int i = 0; i < musica.ListaArtistas.Count; i++)
+                                {
+                                    var artista = musica.ListaArtistas[i];
+
+                                    <a asp-controller="Artista"
+                                       asp-action="Index"
+                                       asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                    @if (i < musica.ListaArtistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
+
+                                @if (!musica.ListaArtistas.Any())
+                                {
+                                    <text>Artista desconhecido</text>
+                                }
+
+                            </span>
+
                         </div>
-                        <i class="fa-regular fa-heart"></i>
+
+                        @if (User.IsInRole("Ouvinte"))
+                        {
+                            <button type="button"
+                                    class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                    data-id="@musica.IdMusica"
+                                    data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                    data-parametro="idMusica"
+                                    title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                                <i class="@(musica.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                            </button>
+                        }
+                        else
+                        {
+                            <span></span>
+                        }
+
                         <span class="duracao">@musica.Duracao</span>
+
                     </div>
                 }
+
+                @if (!Model.Musicas.Any())
+                {
+                    <p>Nenhuma música cadastrada nesta estação.</p>
+                }
+
             </div>
 
         </div>
@@ -77,3 +164,7 @@
 </main>
 
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js"></script>
+}
