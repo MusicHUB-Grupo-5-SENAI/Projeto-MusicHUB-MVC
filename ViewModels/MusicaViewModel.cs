@@ -18,3 +18,10 @@ public class MusicaViewModel
     public List<ArtistaResumoViewModel> Artistas { get; set; } = new();
     public List<string> Generos { get; set; } = new();
 }
+
+public class ArtistaResumoViewModel
+{
+    public int IdArtista { get; set; }
+    public string Nome { get; set; } = string.Empty;
+    public string? Foto { get; set; }
+}

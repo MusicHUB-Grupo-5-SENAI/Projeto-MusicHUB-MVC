@@ -1,64 +1,79 @@
 @model Projeto_MusicHUB_MVC_1.ViewModels.EstacaoViewModel
+
 @{
-    ViewData["Title"] = "Tela de Estações";
+    ViewData["Title"] = Model.Nome;
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-estacoes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/estacoes.css" asp-append-version="true">
 }
 
-<div class="caixas-conteudo">
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
 
-    <div class="musica-principal">
-        <div class="capa">
-            <img src="~/imgs/@Model.Imagem" alt="Capa da estação @Model.Nome">
-        </div>
+<main class="conteudo-principal">
 
-        <div class="album">
-            <div class="infos-album">
-                <p class="tipo">Estação</p>
-                <h3>@Model.Nome</h3>
-                <p class="detalhes">
-                    <span>@Model.TotalMusicas músicas, @Model.DuracaoTotal</span>
-                </p>
+    <div class="caixas-conteudo">
+
+        <div class="musica-principal">
+
+            <div class="capa">
+                <img src="~/imgs/@Model.Imagem" alt="@Model.Nome">
             </div>
 
-            <div class="infos-icones">
-                <i class="fa-solid fa-play"></i>
-                <i class="fa-regular fa-heart"></i>
-                <i class="fa-solid fa-shuffle"></i>
-                <i class="fa-regular fa-circle-down"></i>
-                <i class="fa-solid fa-ellipsis"></i>
-            </div>
-        </div>
-    </div>
-
-    <div class="recomendacoes">
-        <div class="titulo">
-            <div class="titulo-texto">
-                <span># Músicas relacionadas</span>
-            </div>
-            <div class="icone-relogio">
-                <i class="fa-solid fa-clock"></i>
-            </div>
-        </div>
-
-        <hr>
-
-        <div class="musicas-recomendadas">
-            @foreach (var musica in Model.Musicas)
-            {
-                <div class="musica-linha">
-                    <span class="numero">@musica.Numero</span>
-                    <div class="musica-textos">
-                        <strong>@musica.Nome</strong>
-                        <span>@musica.Artistas</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">@musica.Duracao</span>
+            <div class="album">
+                <div class="infos-album">
+                    <p class="tipo">Estação</p>
+                    <h3>@Model.Nome</h3>
+                    <p class="detalhes">
+                        <span>@Model.TotalMusicas @(Model.TotalMusicas == 1 ? "música" : "músicas"), @Model.DuracaoTotal</span>
+                    </p>
                 </div>
-            }
+
+                <div class="infos-icones">
+                    <i class="fa-solid fa-play"></i>
+                    <i class="fa-regular fa-heart"></i>
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-regular fa-circle-down"></i>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+
         </div>
+
+        <div class="recomendacoes">
+            <div class="titulo">
+                <div class="titulo-texto">
+                    <span># Músicas relacionadas</span>
+                </div>
+                <div class="icone-relogio">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="musicas-recomendadas">
+                @foreach (var musica in Model.Musicas)
+                {
+                    <div class="musica-linha">
+                        <span class="numero">@musica.Numero</span>
+                        <div class="musica-textos">
+                            <strong>@musica.Nome</strong>
+                            <span>@musica.Artistas</span>
+                        </div>
+                        <i class="fa-regular fa-heart"></i>
+                        <span class="duracao">@musica.Duracao</span>
+                    </div>
+                }
+            </div>
+
+        </div>
+
     </div>
 
-</div>
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
