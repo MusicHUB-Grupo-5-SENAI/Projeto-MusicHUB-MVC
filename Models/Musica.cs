@@ -30,4 +30,5 @@ public partial class Musica
     public virtual ICollection<GeneroMusical> IdGeneroMusical { get; set; } = new List<GeneroMusical>();
 
     public virtual ICollection<Playlist> IdPlaylist { get; set; } = new List<Playlist>();
+
 }

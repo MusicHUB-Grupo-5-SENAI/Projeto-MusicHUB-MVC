@@ -1,4 +1,6 @@
 @using System.Security.Claims
+@using Projeto_MusicHUB_MVC_1.ViewModels
+@model NotificacaoViewModel
 
 <header class="cabecalho">
     <a asp-controller="Home" asp-action="Index" class="logo">
@@ -11,9 +13,8 @@
     </div>
 
     <div class="acoes">
-        <button type="button" class="icone-btn sino" aria-label="Notificações">
-            <i class="fa-regular fa-bell"></i>
-        </button>
+
+        <partial name="_Notificacao" />
 
         @if (User.IsInRole("Administrador"))
         {

@@ -1,0 +1,53 @@
+@using Microsoft.EntityFrameworkCore
+@using Projeto_MusicHUB_MVC_1.Data
+@using Projeto_MusicHUB_MVC_1.ViewModels
+
+<link rel="stylesheet" href="~/css/notificacao.css">
+
+<div class="area-notificacao">
+
+    <button type="button" class="icone-btn sino" id="abrir-notificacoes" aria-label="Notificações"
+            aria-expanded="false">
+        <i class="fa-regular fa-bell"></i>
+    </button>
+
+    <div class="caixa-notificacoes" id="caixa-notificacoes">
+
+        <div class="cabecalho-notificacoes">
+
+            <div class="titulo-notificacoes">
+                <h3>Novidades</h3>
+                <p>Os últimos lançamentos dos artistas que você segue</p>
+            </div>
+
+            <button type="button" id="fechar-notificacoes" aria-label="Fechar notificações">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <ul class="lista-notificacoes">
+
+            @foreach (var musica in ViewBag.Musicas)
+            {
+                <li class="item-notificacao">
+                    <img src="@musica.Capa" alt="Capa de @musica.Titulo">
+
+                    <div class="info-notificacao">
+                        <h4>@musica.Titulo</h4>
+                        <p>@musica.Artista</p>
+                    </div>
+
+                    <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
+                        <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                </li>
+            }
+
+        </ul>
+
+    </div>
+
+</div>
+
+<script src="~/js/notificacao.js" asp-append-version="true"></script>

@@ -333,4 +333,35 @@ public class MusicaController : Controller
             .OrderBy(a => a.TituloAlbum)
             .ToListAsync();
     }
+
+    // public async Task<IActionResult> ExibirNotificacao()
+    // {       
+    //         ViewBag.Musicas = await _context.Musica
+    //             .Include(m => m.IdArtista)
+
+    //             .OrderBy(m => m.NomeMusica)
+    //             .Take(10)
+    //             .Select(m => new NotificacaoViewModel
+    //             {
+    //                 Titulo = m.NomeMusica,                        // ajuste: nome da música
+    //                 IdArtista = m.IdArtista,              // ajuste: coluna do artista
+    //                 Capa = m.ImagemMusica                   // ajuste: campo da capa
+    //             })
+    //             .ToListAsync();
+    // }
+
+    public async Task CarregarMusicas()
+    {
+        ViewBag.Musicas = await _context.Musica
+            .Include(m => m.IdArtista.Select(a => a.IdArtista))
+                .OrderBy(m => m.NomeMusica)
+                .Take(8)
+                .Select(m => new NotificacaoViewModel
+                {
+                    Titulo = m.NomeMusica,                        // ajuste: nome da música
+                    IdArtista = m.IdArtista,              // ajuste: coluna do artista
+                    Capa = m.ImagemMusica                   // ajuste: campo da capa
+                })
+                .ToListAsync();
+    }
 }
