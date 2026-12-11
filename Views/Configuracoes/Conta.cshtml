@@ -15,34 +15,59 @@
 <main class="conteudo-principal">
 
     <div class="configuracoes">
+
         <h1 class="configuracoes-titulos">Configurações</h1>
 
         <nav class="configuracoes-aba">
-            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba-ativa">Conta</a>
-            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">Informações</a>
-            <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba">Personalizar perfil</a>
+
+            <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba-ativa">
+                Conta
+            </a>
+
+            <a asp-controller="Configuracoes" asp-action="Informacoes" class="item-aba">
+                Informações
+            </a>
+
+            <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba">
+                Personalizar perfil
+            </a>
+
         </nav>
 
         <hr class="divisao" />
+
     </div>
+
+
+    <!-- MENSAGENS DE SUCESSO -->
 
     @if (TempData["SucessoEmail"] != null)
     {
-        <p class="mensagem-sucesso">@TempData["SucessoEmail"]</p>
+        <p class="mensagem-sucesso">
+            @TempData["SucessoEmail"]
+        </p>
     }
 
     @if (TempData["SucessoSenha"] != null)
     {
-        <p class="mensagem-sucesso">@TempData["SucessoSenha"]</p>
+        <p class="mensagem-sucesso">
+            @TempData["SucessoSenha"]
+        </p>
     }
+
 
     <!-- E-MAIL -->
 
     <div class="grid-seu-email">
 
         <div class="email-colunas">
+
             <h2 class="configuracoes-titulo">Seu E-Mail</h2>
-            <p class="configuracoes-subtitulo">Adicione mais um ou mude de E-Mail.</p>
+
+            <p class="configuracoes-subtitulo">
+                Adicione mais um ou mude de E-Mail.
+            </p>
+
         </div>
 
         <div class="email-colunas">
@@ -52,39 +77,59 @@
                 <div class="coluna-acao-configuracao">
 
                     <button type="button" class="botao-configuracoes" id="botao-alterar-email">
+
                         Alterar E-mail
+
                     </button>
 
-                    <div class="email-informacoes">
-                        <span class="email-texto-transparente">E-Mail principal:</span>
-                        <span class="email-texto">@Model.EmailAtual</span>
+                    <div id="formulario-email" class="formulario-configuracao" hidden>
+
+                        <form asp-controller="Configuracoes" asp-action="AlterarEmail" method="post">
+
+                            <div class="campo-configuracao">
+
+                                <label asp-for="NovoEmail">
+                                    Novo e-mail
+                                </label>
+
+                                <input asp-for="NovoEmail" type="email" placeholder="Digite seu novo e-mail" />
+
+                                <span asp-validation-for="NovoEmail" class="mensagem-erro">
+                                </span>
+
+                            </div>
+
+                            <div class="botoes-edicao">
+
+                                <button type="submit" class="botao-configuracoes">
+
+                                    Salvar
+
+                                </button>
+
+                                <button type="button" class="botao-cancelar-configuracao" id="cancelar-email">
+
+                                    Cancelar
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
                     </div>
 
-                </div>
+                    <div class="email-informacoes">
 
-                <div id="formulario-email" class="formulario-configuracao" hidden>
+                        <span class="email-texto-transparente">
+                            E-Mail principal:
+                        </span>
 
-                    <form asp-controller="Configuracoes" asp-action="AlterarEmail" method="post">
+                        <span class="email-texto">
+                            @Model.EmailAtual
+                        </span>
 
-                        <div class="campo-configuracao">
-                            <label asp-for="NovoEmail">Novo e-mail</label>
-
-                            <input asp-for="NovoEmail" type="email" placeholder="Digite seu novo e-mail" />
-
-                            <span asp-validation-for="NovoEmail" class="mensagem-erro"></span>
-                        </div>
-
-                        <div class="botoes-edicao">
-                            <button type="submit" class="botao-configuracoes">
-                                Salvar
-                            </button>
-
-                            <button type="button" class="botao-cancelar-configuracao" id="cancelar-email">
-                                Cancelar
-                            </button>
-                        </div>
-
-                    </form>
+                    </div>
 
                 </div>
 
@@ -100,60 +145,103 @@
     <div class="grid-seu-email">
 
         <div class="email-colunas">
+
             <h2 class="configuracoes-titulo">Sua senha</h2>
 
             <p class="configuracoes-subtitulo">
                 Altere sua senha atual.
             </p>
+
         </div>
 
         <div class="email-colunas">
 
             <div class="linha-configuracao">
 
-                <button type="button" class="botao-configuracoes" id="botao-alterar-senha">
+                <button type="button" class="botao-configuracoes" id="botao-alterar-senha"
+                        hidden="@abrirFormularioSenha">
+
                     Alterar senha
+
                 </button>
 
                 <div id="formulario-senha" class="formulario-configuracao" hidden="@(!abrirFormularioSenha)">
 
                     <form asp-controller="Configuracoes" asp-action="AlterarSenha" method="post">
 
+                        <!-- SENHA ATUAL -->
+
                         <div class="campo-configuracao">
-                            <label for="SenhaAtual">Senha atual</label>
+
+                            <label for="SenhaAtual">
+                                Senha atual
+                            </label>
 
                             <input type="password" id="SenhaAtual" name="SenhaAtual"
                                    placeholder="Digite sua senha atual" autocomplete="current-password" />
 
-                            @Html.ValidationMessage("SenhaAtual", "", new { @class = "mensagem-erro" })
+                            @Html.ValidationMessage(
+                                "SenhaAtual",
+                                "",
+                                new { @class = "mensagem-erro" }
+                            )
+
                         </div>
 
+                        <!-- NOVA SENHA -->
+
                         <div class="campo-configuracao">
-                            <label for="NovaSenha">Nova senha</label>
+
+                            <label for="NovaSenha">
+                                Nova senha
+                            </label>
 
                             <input type="password" id="NovaSenha" name="NovaSenha" placeholder="Digite sua nova senha"
                                    autocomplete="new-password" />
 
-                            @Html.ValidationMessage("NovaSenha", "", new { @class = "mensagem-erro" })
+                            @Html.ValidationMessage(
+                                "NovaSenha",
+                                "",
+                                new { @class = "mensagem-erro" }
+                            )
+
                         </div>
 
+                        <!-- CONFIRMAÇÃO DA NOVA SENHA -->
+
                         <div class="campo-configuracao">
-                            <label for="ConfirmarNovaSenha">Confirmar nova senha</label>
+
+                            <label for="ConfirmarNovaSenha">
+                                Confirmar nova senha
+                            </label>
 
                             <input type="password" id="ConfirmarNovaSenha" name="ConfirmarNovaSenha"
                                    placeholder="Confirme sua nova senha" autocomplete="new-password" />
 
-                            @Html.ValidationMessage("ConfirmarNovaSenha", "", new { @class = "mensagem-erro" })
+                            @Html.ValidationMessage(
+                                "ConfirmarNovaSenha",
+                                "",
+                                new { @class = "mensagem-erro" }
+                            )
+
                         </div>
 
+                        <!-- BOTÕES -->
+
                         <div class="botoes-edicao">
+
                             <button type="submit" class="botao-configuracoes">
+
                                 Salvar
+
                             </button>
 
                             <button type="button" class="botao-cancelar-configuracao" id="cancelar-senha">
+
                                 Cancelar
+
                             </button>
+
                         </div>
 
                     </form>
@@ -182,24 +270,32 @@
             <button type="button" class="botao-configuracoes" id="botao-idioma" aria-expanded="false"
                     aria-controls="opcoes-idioma">
 
-                <span id="idioma-selecionado">Português (Brasil)</span>
+                <span id="idioma-selecionado">
+                    Português (Brasil)
+                </span>
 
-                <img src="../imgs/seta-baixo.svg" alt="">
+                <img src="~/imgs/seta-baixo.svg" alt="">
 
             </button>
 
             <div id="opcoes-idioma" class="opcoes-idioma" hidden>
 
                 <button type="button" class="opcao-idioma" data-idioma="Português (Brasil)">
+
                     Português (Brasil)
+
                 </button>
 
                 <button type="button" class="opcao-idioma" data-idioma="English">
+
                     English
+
                 </button>
 
                 <button type="button" class="opcao-idioma" data-idioma="Español">
+
                     Español
+
                 </button>
 
             </div>
@@ -214,73 +310,141 @@
     <div class="grid-plano-plus">
 
         <div>
+
             <h2 class="configuracoes-titulo">Plano Plus</h2>
 
             <p class="configuracoes-subtitulo">
                 Escolha o plano ideal para sua experiência no MusicHUB.
             </p>
+
         </div>
 
         <div class="linha-configuracao">
 
             <button type="button" class="botao-configuracoes" id="botao-planos">
+
                 Assinar plano
+
             </button>
 
             <div id="opcoes-planos" class="painel-planos" hidden>
 
+                <!-- PLANO INDIVIDUAL -->
+
                 <div class="card-plano">
+
                     <h3>Plus Individual</h3>
-                    <p class="preco-plano">R$ 12,90 <span>/ mês</span></p>
+
+                    <p class="preco-plano">
+                        R$ 12,90 <span>/ mês</span>
+                    </p>
+
                     <ul>
+
                         <li>Sem anúncios</li>
+
                         <li>Playlists ilimitadas</li>
+
                         <li>Experiência personalizada</li>
+
                     </ul>
+
                     <button type="button" class="botao-selecionar-plano" data-plano="Plus Individual">
+
                         Selecionar plano
+
                     </button>
+
                 </div>
 
+
+                <!-- PLANO DUO -->
+
                 <div class="card-plano">
+
                     <h3>Plus Duo</h3>
-                    <p class="preco-plano">R$ 19,90 <span>/ mês</span></p>
+
+                    <p class="preco-plano">
+                        R$ 19,90 <span>/ mês</span>
+                    </p>
+
                     <ul>
+
                         <li>Todos os benefícios Individual</li>
+
                         <li>Até 2 perfis</li>
+
                         <li>Playlists independentes</li>
+
                     </ul>
+
                     <button type="button" class="botao-selecionar-plano" data-plano="Plus Duo">
+
                         Selecionar plano
+
                     </button>
+
                 </div>
 
+
+                <!-- PLANO FAMÍLIA -->
+
                 <div class="card-plano">
+
                     <h3>Plus Família</h3>
-                    <p class="preco-plano">R$ 29,90 <span>/ mês</span></p>
+
+                    <p class="preco-plano">
+                        R$ 29,90 <span>/ mês</span>
+                    </p>
+
                     <ul>
+
                         <li>Todos os benefícios Individual</li>
+
                         <li>Até 6 perfis</li>
+
                         <li>Bibliotecas individuais</li>
+
                     </ul>
+
                     <button type="button" class="botao-selecionar-plano" data-plano="Plus Família">
+
                         Selecionar plano
+
                     </button>
+
                 </div>
+
+
+                <!-- CONFIRMAÇÃO DO PLANO -->
 
                 <div id="confirmacao-plano" class="confirmacao-plano" hidden>
+
                     <p id="texto-confirmacao-plano"></p>
 
-                    <button type="button" id="confirmar-plano" class="botao-selecionar-plano">
-                        Confirmar
-                    </button>
+                    <div class="botoes-edicao">
 
-                    <button type="button" id="cancelar-plano" class="botao-cancelar-configuracao">
-                        Cancelar
-                    </button>
+                        <button type="button" id="confirmar-plano" class="botao-configuracoes">
+
+                            Confirmar
+
+                        </button>
+
+                        <button type="button" id="cancelar-plano" class="botao-cancelar-configuracao">
+
+                            Cancelar
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <p id="mensagem-plano" class="mensagem-sucesso" hidden></p>
+
+                <!-- MENSAGEM DE CONFIRMAÇÃO -->
+
+                <p id="mensagem-plano" class="mensagem-sucesso" hidden>
+                </p>
 
             </div>
 
@@ -303,19 +467,32 @@
               onsubmit="return confirm('Tem certeza de que deseja excluir sua conta? Essa ação encerrará sua sessão e você não poderá mais acessar esse perfil.');">
 
             <button type="submit" class="botao-configuracoes-preto">
+
                 DELETAR CONTA
+
             </button>
 
         </form>
 
     </div>
 
+
+    <!-- RODAPÉ -->
+
     <partial name="_Rodape" />
 
 </main>
 
+
+<!-- PLAYER -->
+
 <partial name="_Player" />
 
+
+<!-- JAVASCRIPT -->
+
 @section Scripts {
+
     <script src="~/js/configuracoes.js" asp-append-version="true"></script>
+
 }

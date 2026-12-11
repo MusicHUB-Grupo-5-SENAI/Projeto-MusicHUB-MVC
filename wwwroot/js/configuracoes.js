@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================
@@ -13,20 +12,45 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!botao || !formulario || !cancelar) return;
 
-        const campos = formulario.querySelectorAll("input");
+        const campos = formulario.querySelectorAll(
+            'input:not([type="hidden"])'
+        );
 
-        const valoresOriginais = Array.from(campos).map(campo => campo.value);
+        const valoresOriginais = Array.from(campos).map(function (campo) {
+
+            return campo.type === "password" ? "" : campo.value;
+
+        });
+
+
+        // Estado inicial do formulário
+
+        botao.hidden = !formulario.hidden;
+
+        botao.setAttribute(
+            "aria-expanded",
+            String(!formulario.hidden)
+        );
+
+        botao.setAttribute("aria-controls", formularioId);
+
+
+        // Abrir formulário
 
         botao.addEventListener("click", function () {
 
-            formulario.hidden = !formulario.hidden;
+            botao.hidden = true;
+            formulario.hidden = false;
 
-            if (!formulario.hidden) {
+            botao.setAttribute("aria-expanded", "true");
 
-                const primeiroCampo = formulario.querySelector("input");
+            const primeiroCampo = campos[0];
 
-                if (primeiroCampo) {
-                    primeiroCampo.focus();
+            if (primeiroCampo) {
+
+                primeiroCampo.focus();
+
+                if (primeiroCampo.type !== "password") {
                     primeiroCampo.select();
                 }
 
@@ -34,59 +58,74 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
+        // Cancelar edição
+
         cancelar.addEventListener("click", function () {
 
             formulario.hidden = true;
+            botao.hidden = false;
 
-            formulario.querySelectorAll("input").forEach(function (campo, indice) {
+            botao.setAttribute("aria-expanded", "false");
+
+
+            // Restaurar os valores originais
+
+            campos.forEach(function (campo, indice) {
+
                 campo.value = valoresOriginais[indice] ?? "";
+
+                campo.classList.remove("input-validation-error");
+
+                campo.removeAttribute("aria-invalid");
+
             });
 
-            formulario.querySelectorAll(".mensagem-erro").forEach(function (mensagem) {
-                mensagem.textContent = "";
-            });
+
+            // Limpar mensagens de erro
+
+            formulario.querySelectorAll(".mensagem-erro")
+                .forEach(function (mensagem) {
+
+                    mensagem.textContent = "";
+
+                });
+
+
+            // Retornar o foco ao botão original
+
+            botao.focus();
 
         });
 
     }
 
-    configurarFormulario("botao-alterar-email", "formulario-email", "cancelar-email");
 
-    configurarFormulario("botao-alterar-senha", "formulario-senha", "cancelar-senha");
+    // Formulário de e-mail
 
-    configurarFormulario("botao-alterar-nome", "formulario-nome", "cancelar-nome");
+    configurarFormulario(
+        "botao-alterar-email",
+        "formulario-email",
+        "cancelar-email"
+    );
 
 
-    // =====================================
-    // FOTO DE PERFIL
-    // =====================================
+    // Formulário de senha
 
-    const botaoEditarFoto = document.getElementById("botao-editar-foto");
-    const formularioFoto = document.getElementById("formulario-foto");
-    const inputFoto = document.getElementById("foto");
-    const cancelarFoto = document.getElementById("cancelar-foto");
+    configurarFormulario(
+        "botao-alterar-senha",
+        "formulario-senha",
+        "cancelar-senha"
+    );
 
-    if (botaoEditarFoto && formularioFoto && inputFoto && cancelarFoto) {
 
-        botaoEditarFoto.addEventListener("click", function () {
+    // Formulário de nome
 
-            formularioFoto.hidden = false;
-
-            inputFoto.click();
-
-        });
-
-        cancelarFoto.addEventListener("click", function () {
-
-            inputFoto.value = "";
-
-            inputFoto.dispatchEvent(new Event("change"));
-
-            formularioFoto.hidden = true;
-
-        });
-
-    }
+    configurarFormulario(
+        "botao-alterar-nome",
+        "formulario-nome",
+        "cancelar-nome"
+    );
 
 
     // =====================================
@@ -97,9 +136,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const opcoesIdioma = document.getElementById("opcoes-idioma");
     const idiomaSelecionado = document.getElementById("idioma-selecionado");
 
-    const opcoes = document.querySelectorAll(".opcao-idioma");
-
     if (botaoIdioma && opcoesIdioma && idiomaSelecionado) {
+
+        const opcoes = opcoesIdioma.querySelectorAll(".opcao-idioma");
+
+
+        // Abrir ou fechar as opções
 
         botaoIdioma.addEventListener("click", function () {
 
@@ -112,6 +154,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
+        // Selecionar idioma
+
         opcoes.forEach(function (opcao) {
 
             opcao.addEventListener("click", function () {
@@ -122,9 +167,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 botaoIdioma.setAttribute("aria-expanded", "false");
 
+                botaoIdioma.focus();
+
             });
 
         });
+
+
+        // Fechar ao clicar fora
 
         document.addEventListener("click", function (evento) {
 
@@ -163,17 +213,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (botaoPlanos && opcoesPlanos) {
 
+        botaoPlanos.setAttribute("aria-controls", "opcoes-planos");
+
+        botaoPlanos.setAttribute(
+            "aria-expanded",
+            String(!opcoesPlanos.hidden)
+        );
+
+
+        // Abrir ou fechar painel de planos
+
         botaoPlanos.addEventListener("click", function () {
 
             opcoesPlanos.hidden = !opcoesPlanos.hidden;
 
-            if (opcoesPlanos.hidden && confirmacaoPlano) {
-                confirmacaoPlano.hidden = true;
+            botaoPlanos.setAttribute(
+                "aria-expanded",
+                String(!opcoesPlanos.hidden)
+            );
+
+            if (opcoesPlanos.hidden) {
+
+                if (confirmacaoPlano) {
+                    confirmacaoPlano.hidden = true;
+                }
+
+                if (mensagemPlano) {
+                    mensagemPlano.hidden = true;
+                }
+
+                planoSelecionado = "";
+
             }
 
         });
 
-        document.querySelectorAll(".botao-selecionar-plano[data-plano]")
+
+        // Selecionar um plano
+
+        opcoesPlanos
+            .querySelectorAll(".botao-selecionar-plano[data-plano]")
             .forEach(function (botao) {
 
                 botao.addEventListener("click", function () {
@@ -183,10 +262,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (textoConfirmacaoPlano && confirmacaoPlano) {
 
                         textoConfirmacaoPlano.textContent =
-                            "Você selecionou o plano " + planoSelecionado +
+                            "Você selecionou o plano " +
+                            planoSelecionado +
                             ". Deseja confirmar essa escolha?";
 
                         confirmacaoPlano.hidden = false;
+
                     }
 
                     if (mensagemPlano) {
@@ -197,6 +278,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
+
+        // Confirmar plano
+
         if (confirmarPlano) {
 
             confirmarPlano.addEventListener("click", function () {
@@ -206,10 +290,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (mensagemPlano) {
 
                     mensagemPlano.textContent =
-                        "Escolha fictícia do " + planoSelecionado +
+                        "Escolha fictícia do " +
+                        planoSelecionado +
                         " confirmada com sucesso!";
 
                     mensagemPlano.hidden = false;
+
                 }
 
                 if (confirmacaoPlano) {
@@ -222,12 +308,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+
+        // Cancelar seleção do plano
+
         if (cancelarPlano) {
 
             cancelarPlano.addEventListener("click", function () {
 
                 if (confirmacaoPlano) {
                     confirmacaoPlano.hidden = true;
+                }
+
+                if (mensagemPlano) {
+                    mensagemPlano.hidden = true;
                 }
 
                 planoSelecionado = "";
@@ -251,6 +344,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!botao || !menu || !texto) return;
 
+
+        // Abrir ou fechar menu
+
         botao.addEventListener("click", function () {
 
             menu.hidden = !menu.hidden;
@@ -262,19 +358,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        menu.querySelectorAll(".opcao-personalizar").forEach(function (opcao) {
 
-            opcao.addEventListener("click", function () {
+        // Selecionar opção
 
-                texto.textContent = opcao.dataset.valor;
+        menu.querySelectorAll(".opcao-personalizar")
+            .forEach(function (opcao) {
 
-                menu.hidden = true;
+                opcao.addEventListener("click", function () {
 
-                botao.setAttribute("aria-expanded", "false");
+                    texto.textContent = opcao.dataset.valor;
+
+                    menu.hidden = true;
+
+                    botao.setAttribute("aria-expanded", "false");
+
+                    botao.focus();
+
+                });
 
             });
 
-        });
+
+        // Fechar ao clicar fora
 
         document.addEventListener("click", function (evento) {
 
@@ -293,11 +398,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // Seleção de privacidade
+
     configurarSelecao(
         "botao-privacidade",
         "opcoes-privacidade",
         "privacidade-selecionada"
     );
+
+
+    // Seleção de status
 
     configurarSelecao(
         "botao-status",
