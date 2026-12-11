@@ -237,3 +237,14 @@ button.favorito-icone-artista {
 .favorito-icone-artista.favoritado i {
     color: var(--vermelho);
 }
+
+.secao-vazia {
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-style: italic;
+    padding: 20px 0;
+}
+
+.secao-vazia[hidden] {
+    display: none;
+}

@@ -297,3 +297,45 @@
 .estacoes {
   margin-top: 40px;
 }
+
+/* ===== AJUSTES DO BANNER ===== */
+
+.banner-lateral {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.4s ease;
+}
+
+.banner-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-lateral.externo-esq,
+.banner-lateral.externo-dir {
+    filter: brightness(0.45);
+}
+
+.banner-lateral.interno-esq,
+.banner-lateral.interno-dir {
+    filter: brightness(0.7);
+}
+
+.banner-lateral.interno-esq {
+    left: 4.5%;
+}
+
+.banner-lateral.interno-dir {
+    right: 4.5%;
+}
+
+.banner-seta:hover {
+    background: var(--fundo-card-hover);
+}
+
+.banner-slide {
+    cursor: default;
+}

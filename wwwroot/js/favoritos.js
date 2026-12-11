@@ -61,10 +61,26 @@ botoes.forEach(botao => {
 
             if (!dados.favoritada && botao.dataset.removerCard === "true") {
 
-                botao.closest(
-                    ".musica-item, .artista-item, .albun-item, .estacao-item"
-                )?.remove();
+                const secao = botao.closest("section");
 
+                const card = botao.closest(
+                    ".musica-item, .artista-item, .albun-item, .estacao-item"
+                );
+
+                card?.remove();
+
+                if (secao) {
+
+                    const mensagem = secao.querySelector(".secao-vazia");
+
+                    const itens = secao.querySelectorAll(
+                        ".musica-item, .artista-item, .albun-item, .estacao-item"
+                    );
+
+                    if (mensagem) {
+                        mensagem.hidden = itens.length > 0;
+                    }
+                }
             }
 
         } catch (erro) {

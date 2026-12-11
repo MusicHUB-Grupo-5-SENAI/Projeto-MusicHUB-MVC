@@ -242,11 +242,15 @@ div.valor {
   box-shadow: 0 1px 5px var(--vermelho);
 }
 
-.imagem-artista {
-  width: 100px;
-  height: 100px;
-  object-fit: cover;
-  margin: -25px 0;
+.pagina-informacoes .imagem-artista {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    margin: 0;
+    box-shadow: 0 0 15px var(--vermelho);
 }
 
 

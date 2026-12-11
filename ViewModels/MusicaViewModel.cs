@@ -17,6 +17,9 @@ public class MusicaViewModel
 
     public List<ArtistaViewModel> Artistas { get; set; } = new();
     public List<string> Generos { get; set; } = new();
+
+    public List<MusicaCardViewModel> Recomendacoes { get; set; } = new();
+    public List<MusicaCardViewModel> OutrasDoArtista { get; set; } = new();
 }
 
 public class ArtistaResumoViewModel

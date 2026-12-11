@@ -6,6 +6,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/tela-artista.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -55,11 +56,47 @@
 
     <section class="destaques">
 
-        <h2 class="titulo-secao">Álbuns <span>Principais</span></h2>
+        <!--! ÁLBUNS -->
 
         <div class="carrossel">
 
-            <ul class="lista-albuns">
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    Álbuns <span>Principais</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button"
+                            class="carrossel-seta anterior"
+                            aria-label="Anterior"
+                            disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="carrossel-seta proximo"
+                            aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            @if (!Model.AlbunsPrincipais.Any())
+            {
+                <p class="secao-vazia">
+                    Nenhum álbum cadastrado.
+                </p>
+            }
+
+            <ul class="lista-albuns carrossel-lista">
 
                 @foreach (var album in Model.AlbunsPrincipais)
                 {
@@ -77,6 +114,7 @@
                         </a>
 
                         <span>
+
                             @for (int i = 0; i < album.Artistas.Count; i++)
                             {
                                 var artista = album.Artistas[i];
@@ -90,6 +128,7 @@
                                     <text>, </text>
                                 }
                             }
+
                         </span>
 
                     </li>
@@ -97,16 +136,15 @@
 
             </ul>
 
-            @if (!Model.AlbunsPrincipais.Any())
-            {
-                <p>Nenhum álbum cadastrado.</p>
-            }
-
         </div>
 
         <hr>
 
-        <h2 class="titulo-secao">Músicas <span>Principais</span></h2>
+        <!--! MÚSICAS -->
+
+        <h2 class="titulo-secao">
+            Músicas <span>Principais</span>
+        </h2>
 
         <ol class="lista-musicas">
 
@@ -131,6 +169,7 @@
                         </a>
 
                         <span>
+
                             @for (int i = 0; i < musica.Artistas.Count; i++)
                             {
                                 var artista = musica.Artistas[i];
@@ -144,6 +183,7 @@
                                     <text>, </text>
                                 }
                             }
+
                         </span>
 
                     </div>
@@ -171,7 +211,9 @@
 
         @if (!Model.MusicasPrincipais.Any())
         {
-            <p>Nenhuma música cadastrada.</p>
+            <p class="secao-vazia">
+                Nenhuma música cadastrada.
+            </p>
         }
 
     </section>
@@ -183,5 +225,6 @@
 <partial name="_Player" />
 
 @section Scripts {
-    <script src="~/js/favoritos.js"></script>
+    <script src="~/js/favoritos.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
 }

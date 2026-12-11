@@ -1,6 +1,6 @@
 @using System.Security.Claims
 
-<header class="cabecalho">
+<header class="cabecalho @(User.IsInRole("Administrador") ? "cabecalho-adm" : "")">
     <a asp-controller="Home" asp-action="Index" class="logo">
         <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg" alt="MusicHUB Logo">
     </a>

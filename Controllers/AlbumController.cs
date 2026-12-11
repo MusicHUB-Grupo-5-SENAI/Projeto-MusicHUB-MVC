@@ -78,6 +78,8 @@ public class AlbumController : Controller
         var totalSegundos = faixasOrdenadas
             .Sum(m => m.DuracaoSegundos);
 
+        // Buscar músicas relacionadas aos artistas do álbum
+
         var idsArtistasDoAlbum = album.IdArtista
             .Select(a => a.IdArtista)
             .ToList();
@@ -85,9 +87,11 @@ public class AlbumController : Controller
         var relacionados = await _context.Musica
             .AsNoTracking()
             .Include(m => m.IdArtista)
-            .Where(m => m.IdAlbum != album.IdAlbum &&
-                        m.IdArtista.Any(a =>
-                            idsArtistasDoAlbum.Contains(a.IdArtista)))
+            .Where(m =>
+                m.IdAlbum != album.IdAlbum &&
+                m.IdArtista.Any(a =>
+                    idsArtistasDoAlbum.Contains(a.IdArtista)))
+            .OrderByDescending(m => m.IdMusica)
             .Take(4)
             .Select(m => new MusicaCardViewModel
             {
@@ -101,10 +105,8 @@ public class AlbumController : Controller
 
                 ArquivoMusica = m.ArquivoMusica ?? string.Empty,
 
-                NomesArtistas = string.Join(
-                    ", ",
-                    m.IdArtista.Select(a => a.Nome)
-                ),
+                NomesArtistas = string.Join(", ",
+                    m.IdArtista.Select(a => a.Nome)),
 
                 Artistas = m.IdArtista.Select(a => new ArtistaViewModel
                 {
@@ -113,44 +115,7 @@ public class AlbumController : Controller
 
                 }).ToList()
 
-            })
-            .ToListAsync();
-
-        if (!relacionados.Any())
-        {
-            relacionados = await _context.Musica
-                .AsNoTracking()
-                .Include(m => m.IdArtista)
-                .Where(m => m.IdAlbum != album.IdAlbum)
-                .OrderByDescending(m => m.IdMusica)
-                .Take(4)
-                .Select(m => new MusicaCardViewModel
-                {
-                    IdMusica = m.IdMusica,
-
-                    NomeMusica = m.NomeMusica,
-
-                    ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
-                        ? "imgs/musica-padrao.png"
-                        : m.ImagemMusica,
-
-                    ArquivoMusica = m.ArquivoMusica ?? string.Empty,
-
-                    NomesArtistas = string.Join(
-                        ", ",
-                        m.IdArtista.Select(a => a.Nome)
-                    ),
-
-                    Artistas = m.IdArtista.Select(a => new ArtistaViewModel
-                    {
-                        IdArtista = a.IdArtista,
-                        Nome = a.Nome
-
-                    }).ToList()
-
-                })
-                .ToListAsync();
-        }
+            }).ToListAsync();
 
         var vm = new AlbumViewModel
         {

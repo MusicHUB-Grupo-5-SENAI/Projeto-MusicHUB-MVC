@@ -20,8 +20,7 @@
         <div class="musica-principal">
 
             <div class="capa">
-                <img src="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))"
-                     alt="@Model.TituloAlbum">
+                <img src="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))" alt="@Model.TituloAlbum">
             </div>
 
             <div class="album">
@@ -39,8 +38,7 @@
                             {
                                 var artista = Model.Artistas[i];
 
-                                <a asp-controller="Artista"
-                                   asp-action="Index"
+                                <a asp-controller="Artista" asp-action="Index"
                                    asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                 @if (i < Model.Artistas.Count - 1)
@@ -69,10 +67,8 @@
 
                     @if (User.IsInRole("Ouvinte"))
                     {
-                        <button type="button"
-                                class="btn-favorito @(Model.EhFavorito ? "favoritado" : "")"
-                                data-id="@Model.IdAlbum"
-                                data-url="@Url.Action("ToggleFavorito", "Album")"
+                        <button type="button" class="btn-favorito @(Model.EhFavorito ? "favoritado" : "")"
+                                data-id="@Model.IdAlbum" data-url="@Url.Action("ToggleFavorito", "Album")"
                                 data-parametro="idAlbum"
                                 title="@(Model.EhFavorito ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -118,9 +114,7 @@
 
                         <div class="musica-textos">
 
-                            <a asp-controller="Musica"
-                               asp-action="Index"
-                               asp-route-id="@musica.IdMusica">
+                            <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
 
                                 <strong>@musica.NomeMusica</strong>
 
@@ -131,8 +125,7 @@
                                 {
                                     var artista = musica.Artistas[i];
 
-                                    <a asp-controller="Artista"
-                                       asp-action="Index"
+                                    <a asp-controller="Artista" asp-action="Index"
                                        asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                     @if (i < musica.Artistas.Count - 1)
@@ -151,10 +144,8 @@
 
                         @if (User.IsInRole("Ouvinte"))
                         {
-                            <button type="button"
-                                    class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
-                                    data-id="@musica.IdMusica"
-                                    data-url="@Url.Action("ToggleFavorito", "Musica")"
+                            <button type="button" class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                    data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
                                     data-parametro="idMusica"
                                     title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -181,7 +172,16 @@
 
     <section class="relacionados">
 
-        <h2 class="secao-titulo">RELACIONADOS AO <span>ARTISTA</span></h2>
+        <h2 class="secao-titulo">
+            RELACIONADOS AO <span>ARTISTA</span>
+        </h2>
+
+        @if (!Model.RelacionadosArtista.Any())
+        {
+            <p class="secao-vazia">
+                Nenhuma outra música dos artistas disponível no momento.
+            </p>
+        }
 
         <div class="cards-carrossel">
 
@@ -189,12 +189,9 @@
             {
                 <div class="card-capa">
 
-                    <a asp-controller="Musica"
-                       asp-action="Index"
-                       asp-route-id="@musica.IdMusica">
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
 
-                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
-                             alt="@musica.NomeMusica">
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
 
                         <p class="card-nome">@musica.NomeMusica</p>
 
@@ -206,9 +203,7 @@
                         {
                             var artista = musica.Artistas[i];
 
-                            <a asp-controller="Artista"
-                               asp-action="Index"
-                               asp-route-id="@artista.IdArtista">@artista.Nome</a>
+                            <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                             @if (i < musica.Artistas.Count - 1)
                             {

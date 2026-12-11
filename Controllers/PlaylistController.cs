@@ -131,16 +131,59 @@ public class PlaylistController : Controller
             .Distinct()
             .ToList();
 
-        var recomendacoes = await _context.Musica
+        var idsArtistas = playlist.IdMusica
+            .SelectMany(m => m.IdArtista)
+            .Select(a => a.IdArtista)
+            .Distinct()
+            .ToList();
+
+        var consultaRecomendacoes = _context.Musica
             .AsNoTracking()
             .Include(m => m.IdArtista)
-            .Where(m => !idsMusicas.Contains(m.IdMusica))
-            .Where(m => idsGeneros.Count == 0 ||
-                m.IdGeneroMusical.Any(g =>
-                    idsGeneros.Contains(g.IdGeneroMusical)))
-            .OrderByDescending(m => m.IdMusica)
-            .Take(6)
-            .ToListAsync();
+            .Where(m => !idsMusicas.Contains(m.IdMusica));
+
+        List<Musica> recomendacoes;
+
+        if (idsMusicas.Count == 0)
+        {
+            // Playlist vazia: priorizar músicas favoritas
+
+            recomendacoes = await consultaRecomendacoes
+                .Where(m => musicasFavoritas.Contains(m.IdMusica))
+                .Take(6)
+                .ToListAsync();
+        }
+        else
+        {
+            // Recomendar músicas de artistas e gêneros semelhantes
+
+            recomendacoes = await consultaRecomendacoes
+                .Where(m =>
+                    m.IdArtista.Any(a => idsArtistas.Contains(a.IdArtista)) ||
+                    m.IdGeneroMusical.Any(g => idsGeneros.Contains(g.IdGeneroMusical)))
+                .OrderByDescending(m =>
+                    m.IdArtista.Any(a => idsArtistas.Contains(a.IdArtista)))
+                .ThenByDescending(m => musicasFavoritas.Contains(m.IdMusica))
+                .Take(6)
+                .ToListAsync();
+        }
+
+        // Completar recomendações com músicas variadas
+
+        if (recomendacoes.Count < 6)
+        {
+            var idsRecomendados = recomendacoes
+                .Select(m => m.IdMusica)
+                .ToList();
+
+            var musicasExtras = await consultaRecomendacoes
+                .Where(m => !idsRecomendados.Contains(m.IdMusica))
+                .OrderBy(m => Guid.NewGuid())
+                .Take(6 - recomendacoes.Count)
+                .ToListAsync();
+
+            recomendacoes.AddRange(musicasExtras);
+        }
 
         var viewModel = new PlaylistViewModel
         {

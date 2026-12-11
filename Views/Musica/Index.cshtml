@@ -3,15 +3,14 @@
 @{
     ViewData["Title"] = Model.NomeMusica;
 
-    var artistaPrincipal = Model.Artistas.FirstOrDefault();
-
     var nomesArtistas = Model.Artistas.Any()
         ? string.Join(", ", Model.Artistas.Select(a => a.Nome))
         : "Artista Desconhecido";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/musica.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/musica.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -21,10 +20,15 @@
 
     <div class="caixas-conteudo">
 
+        <!--! MÚSICA PRINCIPAL -->
+
         <div class="musica-principal">
 
             <div class="capa">
-                <img src="@Url.Content(Model.ImagemMusica)" alt="@Model.NomeMusica">
+
+                <img src="@Url.Content("~/" + Model.ImagemMusica.TrimStart('/'))"
+                     alt="@Model.NomeMusica">
+
             </div>
 
             <div class="album">
@@ -38,13 +42,15 @@
                     <p class="detalhes">
 
                         <span>
+
                             @if (Model.Artistas.Any())
                             {
                                 for (int i = 0; i < Model.Artistas.Count; i++)
                                 {
                                     var artista = Model.Artistas[i];
 
-                                    <a asp-controller="Artista" asp-action="Index"
+                                    <a asp-controller="Artista"
+                                       asp-action="Index"
                                        asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                     @if (i < Model.Artistas.Count - 1)
@@ -57,6 +63,7 @@
                             {
                                 <text>Artista Desconhecido</text>
                             }
+
                         </span>
 
                         <span>@Model.AnoLancamento</span>
@@ -68,9 +75,13 @@
 
                 <div class="infos-icones">
 
-                    <button type="button" class="btn-play-principal" data-audio="@Url.Content(Model.ArquivoMusica)"
-                            data-titulo="@Model.NomeMusica" data-artista="@nomesArtistas"
-                            data-capa="@Url.Content(Model.ImagemMusica)" title="Reproduzir">
+                    <button type="button"
+                            class="btn-play-principal"
+                            data-audio="@Url.Content("~/" + Model.ArquivoMusica.TrimStart('/'))"
+                            data-titulo="@Model.NomeMusica"
+                            data-artista="@nomesArtistas"
+                            data-capa="@Url.Content("~/" + Model.ImagemMusica.TrimStart('/'))"
+                            title="Reproduzir">
 
                         <i class="fa-solid fa-play"></i>
 
@@ -80,8 +91,10 @@
                     {
                         @Html.AntiForgeryToken()
 
-                        <button type="button" class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
-                                data-id="@Model.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
+                        <button type="button"
+                                class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                                data-id="@Model.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
                                 data-parametro="idMusica"
                                 title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -98,7 +111,10 @@
 
                     @if (User.IsInRole("Administrador"))
                     {
-                        <a asp-controller="Musica" asp-action="Editar" asp-route-id="@Model.IdMusica" title="Editar música">
+                        <a asp-controller="Musica"
+                           asp-action="Editar"
+                           asp-route-id="@Model.IdMusica"
+                           title="Editar música">
 
                             <i class="fa-solid fa-pen"></i>
 
@@ -113,65 +129,106 @@
 
         <div class="recomendacoes">
 
-            <div class="rec-cima">
+            <!--! RECOMENDAÇÕES -->
 
-                <div class="titulo">
+            <div class="rec-cima carrossel">
+
+                <div class="titulo carrossel-cabecalho">
+
                     <div class="titulo-texto">
+
                         <h2>Recomendações</h2>
+
                     </div>
+
+                    <div class="carrossel-controles" hidden>
+
+                        <button type="button"
+                                class="carrossel-seta anterior"
+                                aria-label="Anterior"
+                                disabled>
+
+                            <i class="fa-solid fa-chevron-left"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="carrossel-seta proximo"
+                                aria-label="Próximo">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div class="cima">
+                @if (!Model.Recomendacoes.Any())
+                {
+                    <p class="secao-vazia">
+                        Nenhuma recomendação disponível no momento.
+                    </p>
+                }
 
-                    <div class="musicas-recomendadas">
-                        <div class="capa-recomendacoes">
-                            <img src="~/imgs/musica_recomenda-O_nosso_santo.png" alt="">
-                        </div>
-                        <div class="info-musica">
-                            <h3>O Nosso Santo Bateu</h3>
-                            <p>Matheus e Kauan</p>
-                        </div>
-                    </div>
+                <div class="cima carrossel-lista">
 
-                    <div class="musicas-recomendadas">
-                        <div class="capa-recomendacoes">
-                            <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
-                        </div>
-                        <div class="info-musica">
-                            <h3>Te Esperando</h3>
-                            <p>Luan Santana</p>
-                        </div>
-                    </div>
+                    @foreach (var recomendacao in Model.Recomendacoes)
+                    {
+                        <div class="musicas-recomendadas">
 
-                    <div class="musicas-recomendadas">
-                        <div class="capa-recomendacoes">
-                            <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
-                        </div>
-                        <div class="info-musica">
-                            <h3>Medo Bobo</h3>
-                            <p>Maiara e Maraísa</p>
-                        </div>
-                    </div>
+                            <div class="capa-recomendacoes">
 
-                    <div class="musicas-recomendadas">
-                        <div class="capa-recomendacoes">
-                            <img src="~/imgs/musica_recomenda-Anti-amor.png" alt="">
-                        </div>
-                        <div class="info-musica">
-                            <h3>Anti-Amor</h3>
-                            <p>Gustavo Mioto</p>
-                        </div>
-                    </div>
+                                <a asp-controller="Musica"
+                                   asp-action="Index"
+                                   asp-route-id="@recomendacao.IdMusica">
 
-                    <div class="musicas-recomendadas">
-                        <div class="capa-recomendacoes">
-                            <img src="~/imgs/musica_recomenda-Esqueca-me.png" alt="">
+                                    <img src="@Url.Content("~/" + recomendacao.ImagemMusica.TrimStart('/'))"
+                                         alt="@recomendacao.NomeMusica">
+
+                                </a>
+
+                            </div>
+
+                            <div class="info-musica">
+
+                                <a asp-controller="Musica"
+                                   asp-action="Index"
+                                   asp-route-id="@recomendacao.IdMusica">
+
+                                    <h3>@recomendacao.NomeMusica</h3>
+
+                                </a>
+
+                                <p>
+
+                                    @if (recomendacao.Artistas.Any())
+                                    {
+                                        for (int i = 0; i < recomendacao.Artistas.Count; i++)
+                                        {
+                                            var artista = recomendacao.Artistas[i];
+
+                                            <a asp-controller="Artista"
+                                               asp-action="Index"
+                                               asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                            @if (i < recomendacao.Artistas.Count - 1)
+                                            {
+                                                <text>, </text>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <text>Artista Desconhecido</text>
+                                    }
+
+                                </p>
+
+                            </div>
+
                         </div>
-                        <div class="info-musica">
-                            <h3>Esqueça-me</h3>
-                            <p>Marília Mendonça</p>
-                        </div>
-                    </div>
+                    }
 
                 </div>
 
@@ -179,16 +236,107 @@
 
             <hr>
 
-            <div class="outras-doartista">
+            <!--! OUTRAS DO ARTISTA -->
 
-                <div class="titulo">
+            <div class="outras-doartista carrossel">
+
+                <div class="titulo carrossel-cabecalho">
+
                     <div class="titulo-texto">
+
                         <h2>Outras do Artista</h2>
+
                     </div>
+
+                    <div class="carrossel-controles" hidden>
+
+                        <button type="button"
+                                class="carrossel-seta anterior"
+                                aria-label="Anterior"
+                                disabled>
+
+                            <i class="fa-solid fa-chevron-left"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="carrossel-seta proximo"
+                                aria-label="Próximo">
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <div class="baixo">
-                    <p>Nenhuma outra música cadastrada.</p>
+                @if (!Model.OutrasDoArtista.Any())
+                {
+                    <p class="secao-vazia">
+                        Nenhuma outra música do artista disponível no momento.
+                    </p>
+                }
+
+                <div class="baixo carrossel-lista">
+
+                    @foreach (var outraMusica in Model.OutrasDoArtista)
+                    {
+                        <div class="musicas-recomendadas">
+
+                            <div class="capa-recomendacoes">
+
+                                <a asp-controller="Musica"
+                                   asp-action="Index"
+                                   asp-route-id="@outraMusica.IdMusica">
+
+                                    <img src="@Url.Content("~/" + outraMusica.ImagemMusica.TrimStart('/'))"
+                                         alt="@outraMusica.NomeMusica">
+
+                                </a>
+
+                            </div>
+
+                            <div class="info-musica">
+
+                                <a asp-controller="Musica"
+                                   asp-action="Index"
+                                   asp-route-id="@outraMusica.IdMusica">
+
+                                    <h3>@outraMusica.NomeMusica</h3>
+
+                                </a>
+
+                                <p>
+
+                                    @if (outraMusica.Artistas.Any())
+                                    {
+                                        for (int i = 0; i < outraMusica.Artistas.Count; i++)
+                                        {
+                                            var artista = outraMusica.Artistas[i];
+
+                                            <a asp-controller="Artista"
+                                               asp-action="Index"
+                                               asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                            @if (i < outraMusica.Artistas.Count - 1)
+                                            {
+                                                <text>, </text>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <text>Artista Desconhecido</text>
+                                    }
+
+                                </p>
+
+                            </div>
+
+                        </div>
+                    }
+
                 </div>
 
             </div>
@@ -204,5 +352,6 @@
 <partial name="_Player" />
 
 @section Scripts {
-    <script src="~/js/favoritos.js"></script>
+    <script src="~/js/favoritos.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
 }

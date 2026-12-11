@@ -1,4 +1,4 @@
-/* ===== BOTÃO CRIAR PLAYLIST ===== */
+/* ===== CABEÇALHO PLAYLIST ===== */
 
 .playlist-cabecalho {
     display: flex;
@@ -12,73 +12,72 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 10px 24px;
     background: var(--vermelho);
-    color: #fff;
+    color: white;
     border: none;
-    border-radius: 8px;
-    font-family: inherit;
+    border-radius: 25px;
+    font-family: var(--fonte-principal);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.2s ease;
 }
 
 .btn-playlist:hover {
-    filter: brightness(1.15);
+    background: #C92F3C;
+    transform: translateY(-1px);
 }
 
 .playlist-vazia {
     padding: 20px 0;
-    color: var(--texto-suave);
-    font-size: 15px;
+    color: #AAB7C4;
+    font-size: 14px;
 }
 
-/* ===== MODAL ===== */
+/* ===== MODAL PLAYLIST ===== */
 
 .modal-playlist {
     position: fixed;
     inset: 0;
     margin: auto;
-    width: 460px;
+    width: 440px;
     max-width: 90vw;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 28px;
+    padding: 24px;
     box-sizing: border-box;
-    background: #171717;
-    color: #fff;
-    border: 1px solid var(--borda-card);
-    border-radius: 16px;
+    background: #111b27;
+    color: var(--texto-principal);
+    border: 2px solid var(--borda-card);
+    border-radius: 14px;
+    box-shadow: var(--sombra-painel);
+    font-family: var(--fonte-principal);
 }
 
 .modal-playlist::backdrop {
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.65);
 }
 
 .modal-cabecalho {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
 
 .modal-cabecalho h2 {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
+    margin: 0;
 }
 
 .btn-fechar {
     background: transparent;
     border: none;
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.btn-fechar:hover {
     color: var(--vermelho);
+    font-size: 20px;
+    cursor: pointer;
 }
 
 /* ===== FORMULÁRIO ===== */
@@ -86,57 +85,107 @@
 .modal-playlist form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .modal-playlist label {
+    color: var(--texto-principal);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.modal-playlist input,
+.modal-playlist input:not([type="file"]),
 .modal-playlist textarea {
     width: 100%;
-    padding: 12px;
+    min-height: 48px;
+    padding: 12px 15px;
     box-sizing: border-box;
-    background: #252525;
-    color: #fff;
-    border: 1px solid #444;
+    border: 2px solid var(--borda-card);
     border-radius: 8px;
+    outline: none;
+    background: #101F30;
+    color: var(--texto-principal);
     font-family: inherit;
     font-size: 14px;
-    outline: none;
+    transition: 0.25s ease;
+    user-select: text;
+}
+
+.modal-playlist input::placeholder,
+.modal-playlist textarea::placeholder {
+    color: #8291A0;
 }
 
 .modal-playlist input:focus,
 .modal-playlist textarea:focus {
     border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
 }
 
 .modal-playlist textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.modal-playlist input[type="file"] {
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.modal-playlist input[type="file"]::file-selector-button {
-    padding: 8px 12px;
-    margin-right: 10px;
-    background: #444;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    height: 80px;
+    resize: none;
 }
 
 .modal-playlist small {
-    color: #aaa;
+    color: #AAB7C4;
+    font-size: 11px;
+}
+
+/* ===== CAPA DA PLAYLIST ===== */
+
+.area-foto-playlist {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.campo-foto-playlist {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    border: 2px solid var(--borda-card);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.campo-foto-playlist:hover {
+    border-color: var(--vermelho);
+}
+
+.campo-foto-playlist img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.editar-capa-playlist {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--vermelho);
+    color: white;
+    border-radius: 50%;
     font-size: 12px;
 }
+
+.input-foto-playlist {
+    display: none;
+}
+
+/* ===== BOTÕES DO MODAL ===== */
 
 .modal-acoes {
     display: flex;
@@ -146,28 +195,50 @@
 }
 
 .btn-cancelar {
-    padding: 10px 20px;
-    background: transparent;
-    color: #fff;
-    border: 1px solid #555;
-    border-radius: 8px;
+    padding: 10px 24px;
+    background: #1D3557;
+    color: var(--texto-principal);
+    border: 1px solid var(--borda-card);
+    border-radius: 25px;
     font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .btn-cancelar:hover {
-    background: #333;
-}
-
-.capa-modal {
-    width: 110px;
-    height: 110px;
-    object-fit: cover;
-    border-radius: 8px;
+    background: #263F65;
 }
 
 .aviso-exclusao {
-    color: #aaa;
+    color: #AAB7C4;
     font-size: 13px;
     margin-top: 10px;
+}
+
+.modal-playlist .letra-vermelha {
+    color: var(--vermelho);
+}
+
+.campo-foto-playlist .foto-atual {
+    border-radius: 0;
+}
+
+.campo-foto-playlist:has(.foto-atual)::after {
+    content: "\f304";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vermelho);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
 }
