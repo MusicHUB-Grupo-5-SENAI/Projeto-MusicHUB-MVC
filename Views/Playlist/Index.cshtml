@@ -1,0 +1,432 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.PlaylistViewModel
+
+@{
+    ViewData["Title"] = Model.NomePlaylist;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tela-playlist.css">
+    <link rel="stylesheet" href="~/css/playlist-modal.css">
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">
+
+    @Html.AntiForgeryToken()
+
+    <div class="caixas-conteudo">
+
+        <!--! INFORMAÇÕES DA PLAYLIST -->
+
+        <div class="musica-principal">
+
+            <div class="capa">
+
+                <img src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))"
+                     alt="@Model.NomePlaylist">
+
+            </div>
+
+            <div class="album">
+
+                <div class="infos-album">
+
+                    <p class="tipo">Playlist</p>
+
+                    <h3>@Model.NomePlaylist</h3>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.DescricaoPlaylist))
+                    {
+                        <p class="descricao-playlist">
+                            @Model.DescricaoPlaylist
+                        </p>
+                    }
+
+                    <p class="detalhes">
+                        <span>@Model.NomeOuvinte</span>
+                        <span>@Model.TotalMusicas músicas, @Model.DuracaoTotal</span>
+                    </p>
+
+                </div>
+
+                <div class="infos-icones">
+
+                    <button type="button"
+                            class="btn-icone-playlist"
+                            title="Editar playlist"
+                            onclick="document.getElementById('modalEditar').showModal()">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-icone-playlist"
+                            title="Excluir playlist"
+                            onclick="document.getElementById('modalExcluir').showModal()">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--! MÚSICAS DA PLAYLIST -->
+
+        <div class="recomendacoes">
+
+            <div class="titulo">
+
+                <div class="titulo-texto">
+                    <span>#</span>
+                    <h2>Título</h2>
+                </div>
+
+                <span class="titulo-data">Ações</span>
+
+                <div class="icone-relogio">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="musicas-recomendadas">
+
+                @if (!Model.Musicas.Any())
+                {
+                    <p class="playlist-vazia">
+                        Sua playlist está vazia.
+                        Adicione músicas pelas recomendações abaixo.
+                    </p>
+                }
+
+                @foreach (var musica in Model.Musicas)
+                {
+                    <div class="musica-linha"
+                         data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
+
+                        <span class="numero">@musica.Numero</span>
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
+                            <img class="musica-capa"
+                                 src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                                 alt="@musica.NomeMusica">
+
+                        </a>
+
+                        <div class="musica-textos">
+
+                            <a asp-controller="Musica"
+                               asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
+
+                                <strong>@musica.NomeMusica</strong>
+
+                            </a>
+
+                            <span>
+
+                                @for (int i = 0; i < musica.Artistas.Count; i++)
+                                {
+                                    <a asp-controller="Artista"
+                                       asp-action="Index"
+                                       asp-route-id="@musica.Artistas[i].IdArtista">
+
+                                        @musica.Artistas[i].Nome
+
+                                    </a>
+
+                                    @if (i < musica.Artistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
+
+                            </span>
+
+                        </div>
+
+                        <!-- REMOVER DA PLAYLIST -->
+
+                        <form asp-controller="Playlist"
+                              asp-action="RemoverMusica"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="idPlaylist"
+                                   value="@Model.IdPlaylist">
+
+                            <input type="hidden"
+                                   name="idMusica"
+                                   value="@musica.IdMusica">
+
+                            <button type="submit"
+                                    class="btn-remover"
+                                    title="Remover da playlist">
+
+                                <i class="fa-solid fa-minus"></i>
+                                Remover
+
+                            </button>
+
+                        </form>
+
+                        <!-- FAVORITAR MÚSICA -->
+
+                        <button type="button"
+                                class="btn-favorito btn-icone-playlist @(musica.EhFavorita ? "favoritado" : "")"
+                                data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-parametro="idMusica"
+                                title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(musica.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                        </button>
+
+                        <span class="duracao">@musica.Duracao</span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--! RECOMENDAÇÕES -->
+
+    <section class="sugestoes">
+
+        <h2 class="sugestoes-titulo">RECOMENDAÇÕES</h2>
+
+        <p class="sugestoes-sub">
+            Com base no que está nesta playlist
+        </p>
+
+        @if (!Model.Recomendacoes.Any())
+        {
+            <p class="playlist-vazia">
+                Nenhuma recomendação disponível.
+            </p>
+        }
+
+        <div class="sugestoes-grid">
+
+            @foreach (var musica in Model.Recomendacoes)
+            {
+                <div class="sugestao-item">
+
+                    <a asp-controller="Musica"
+                       asp-action="Index"
+                       asp-route-id="@musica.IdMusica">
+
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                             alt="@musica.NomeMusica">
+
+                    </a>
+
+                    <div class="sugestao-info">
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
+                            <strong>@musica.NomeMusica</strong>
+
+                        </a>
+
+                        <span>
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@musica.Artistas[i].IdArtista">
+
+                                    @musica.Artistas[i].Nome
+
+                                </a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+
+                    <form asp-controller="Playlist"
+                          asp-action="AdicionarMusica"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="idPlaylist"
+                               value="@Model.IdPlaylist">
+
+                        <input type="hidden"
+                               name="idMusica"
+                               value="@musica.IdMusica">
+
+                        <button type="submit" class="btn-adicionar">
+                            Adicionar
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+    <!--! MODAL EDITAR PLAYLIST -->
+
+    <dialog id="modalEditar" class="modal-playlist">
+
+        <div class="modal-cabecalho">
+
+            <h2>Editar playlist</h2>
+
+            <button type="button" class="btn-fechar"
+                    onclick="document.getElementById('modalEditar').close()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form asp-controller="Playlist"
+              asp-action="Editar"
+              asp-route-id="@Model.IdPlaylist"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <label for="nomePlaylist">Nome da playlist</label>
+
+            <input type="text"
+                   id="nomePlaylist"
+                   name="NomePlaylist"
+                   value="@Model.NomePlaylist"
+                   maxlength="100"
+                   required>
+
+            <label for="descricaoPlaylist">Descrição</label>
+
+            <textarea id="descricaoPlaylist"
+                      name="DescricaoPlaylist"
+                      maxlength="200">@Model.DescricaoPlaylist</textarea>
+
+            <label>Imagem atual</label>
+
+            <img class="capa-modal"
+                 src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))"
+                 alt="Capa atual">
+
+            <label for="imagemPlaylist">Alterar imagem</label>
+
+            <input type="file"
+                   id="imagemPlaylist"
+                   name="Imagem"
+                   accept=".jpg,.jpeg,.png,.webp">
+
+            <small>Deixe vazio para manter a imagem atual.</small>
+
+            <div class="modal-acoes">
+
+                <button type="button" class="btn-cancelar"
+                        onclick="document.getElementById('modalEditar').close()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-playlist">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!--! MODAL EXCLUIR PLAYLIST -->
+
+    <dialog id="modalExcluir" class="modal-playlist">
+
+        <div class="modal-cabecalho">
+
+            <h2>Excluir playlist</h2>
+
+            <button type="button" class="btn-fechar"
+                    onclick="document.getElementById('modalExcluir').close()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <p>
+            Tem certeza de que deseja excluir a playlist
+            <strong>@Model.NomePlaylist</strong>?
+        </p>
+
+        <p class="aviso-exclusao">
+            Essa ação não poderá ser desfeita.
+        </p>
+
+        <form asp-controller="Playlist"
+              asp-action="Excluir"
+              asp-route-id="@Model.IdPlaylist"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="modal-acoes">
+
+                <button type="button" class="btn-cancelar"
+                        onclick="document.getElementById('modalExcluir').close()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-playlist">
+                    Excluir playlist
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js"></script>
+}

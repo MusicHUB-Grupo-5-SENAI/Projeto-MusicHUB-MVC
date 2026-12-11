@@ -6,6 +6,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/favorito.css">
+    <link rel="stylesheet" href="~/css/playlist-modal.css">
 }
 
 <partial name="_Cabecalho" />
@@ -19,7 +20,14 @@
     <!--! PLAYLISTS -->
     <section class="playlists">
 
-        <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
+        <div class="playlist-cabecalho">
+            <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
+
+            <button type="button" class="btn-playlist" onclick="document.getElementById('modalCriar').showModal()">
+                <i class="fa-solid fa-plus"></i>
+                Criar playlist
+            </button>
+        </div>
 
         <div class="playlist-grid">
 
@@ -42,7 +50,60 @@
 
         </div>
 
+        @if (!Model.Playlists.Any())
+        {
+            <p class="playlist-vazia">
+                Você ainda não possui playlists.
+            </p>
+        }
+
     </section>
+
+    <dialog id="modalCriar" class="modal-playlist">
+
+        <div class="modal-cabecalho">
+            <h2>Criar playlist</h2>
+
+            <button type="button" class="btn-fechar" onclick="document.getElementById('modalCriar').close()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form asp-controller="Playlist" asp-action="Criar" method="post" enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <label for="nomePlaylist">Nome da playlist</label>
+
+            <input type="text" id="nomePlaylist" name="NomePlaylist" maxlength="100" placeholder="Minha playlist"
+                   required>
+
+            <label for="descricaoPlaylist">Descrição</label>
+
+            <textarea id="descricaoPlaylist" name="DescricaoPlaylist" maxlength="200"
+                      placeholder="Descreva sua playlist"></textarea>
+
+            <label for="imagemPlaylist">Imagem da capa</label>
+
+            <input type="file" id="imagemPlaylist" name="Imagem" accept=".jpg,.jpeg,.png,.webp">
+
+            <small>A imagem é opcional. Limite de 5 MB.</small>
+
+            <div class="modal-acoes">
+
+                <button type="button" class="btn-cancelar" onclick="document.getElementById('modalCriar').close()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-playlist">
+                    Criar playlist
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 
     <!--! ARTISTAS -->
     <section class="artistas-favoritos">
@@ -57,13 +118,9 @@
 
                     <div class="favorito-imagem">
 
-                        <button type="button"
-                                class="favorito-icone-artista btn-favorito favoritado"
-                                data-id="@artista.IdArtista"
-                                data-url="@Url.Action("ToggleFavorito", "Artista")"
-                                data-parametro="idArtista"
-                                data-remover-card="true"
-                                title="Remover dos favoritos">
+                        <button type="button" class="favorito-icone-artista btn-favorito favoritado"
+                                data-id="@artista.IdArtista" data-url="@Url.Action("ToggleFavorito", "Artista")"
+                                data-parametro="idArtista" data-remover-card="true" title="Remover dos favoritos">
 
                             <i class="fa-solid fa-heart"></i>
 
@@ -103,13 +160,9 @@
 
                     <div class="favorito-imagem">
 
-                        <button type="button"
-                                class="favorito-icone btn-favorito favoritado"
-                                data-id="@musica.IdMusica"
-                                data-url="@Url.Action("ToggleFavorito", "Musica")"
-                                data-parametro="idMusica"
-                                data-remover-card="true"
-                                title="Remover dos favoritos">
+                        <button type="button" class="favorito-icone btn-favorito favoritado" data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")" data-parametro="idMusica"
+                                data-remover-card="true" title="Remover dos favoritos">
 
                             <i class="fa-solid fa-heart"></i>
 
@@ -175,13 +228,9 @@
 
                     <div class="favorito-imagem">
 
-                        <button type="button"
-                                class="favorito-icone btn-favorito favoritado"
-                                data-id="@album.IdAlbum"
-                                data-url="@Url.Action("ToggleFavorito", "Album")"
-                                data-parametro="idAlbum"
-                                data-remover-card="true"
-                                title="Remover dos favoritos">
+                        <button type="button" class="favorito-icone btn-favorito favoritado" data-id="@album.IdAlbum"
+                                data-url="@Url.Action("ToggleFavorito", "Album")" data-parametro="idAlbum"
+                                data-remover-card="true" title="Remover dos favoritos">
 
                             <i class="fa-solid fa-heart"></i>
 
@@ -247,13 +296,9 @@
 
                     <div class="favorito-imagem">
 
-                        <button type="button"
-                                class="favorito-icone btn-favorito favoritado"
-                                data-id="@estacao.IdEstacao"
-                                data-url="@Url.Action("ToggleFavorito", "Estacoes")"
-                                data-parametro="idEstacao"
-                                data-remover-card="true"
-                                title="Remover dos favoritos">
+                        <button type="button" class="favorito-icone btn-favorito favoritado" data-id="@estacao.IdEstacao"
+                                data-url="@Url.Action("ToggleFavorito", "Estacoes")" data-parametro="idEstacao"
+                                data-remover-card="true" title="Remover dos favoritos">
 
                             <i class="fa-solid fa-heart"></i>
 
