@@ -15,6 +15,7 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels
         public string ImagemMusica { get; set; } = string.Empty;
         public string ArquivoMusica { get; set; } = string.Empty;
         public string NomesArtistas { get; set; } = string.Empty;
+        public List<ArtistaViewModel> Artistas { get; set; } = new();
     }
 
     public class ArtistaCardViewModel

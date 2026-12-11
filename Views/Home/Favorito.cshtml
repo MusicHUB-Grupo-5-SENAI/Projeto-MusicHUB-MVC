@@ -5,113 +5,540 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/favorito.css">
+    <link rel="stylesheet" href="~/css/favorito.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/playlist-modal.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
-<!--! CONTEUDO PRINCIPAL (FAVORITOS) -->
 <main class="conteudo-principal">
 
+    @Html.AntiForgeryToken()
+
     <!--! PLAYLISTS -->
+
     <section class="playlists">
-        <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
 
-        <div class="playlist-grid">
-            @foreach (var playlist in Model.Playlists)
-            {
-                <a asp-controller="Playlist" asp-action="Index" asp-route-id="@playlist.IdPlaylist">
-                    <article class="playlist-item">
-                        <img src="@Url.Content("~/" + playlist.ImagemPlaylist.TrimStart('/'))" alt="@playlist.NomePlaylist">
-                        <div class="playlist-info">
-                            <p>@playlist.NomePlaylist</p>
-                        </div>
-                    </article>
-                </a>
-            }
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <div class="playlist-cabecalho">
+
+                    <h2 class="banner-chamada">PLAY<span>LISTS</span></h2>
+
+                    <button type="button" class="btn-playlist"
+                            onclick="document.getElementById('modalCriar').showModal()">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Criar playlist
+
+                    </button>
+
+                </div>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="secao-vazia" hidden="@Model.Playlists.Any()">
+                Você ainda não possui playlists.
+            </p>
+
+            <div class="playlist-grid carrossel-lista">
+
+                @foreach (var playlist in Model.Playlists)
+                {
+                    <a asp-controller="Playlist" asp-action="Index"
+                       asp-route-id="@playlist.IdPlaylist">
+
+                        <article class="playlist-item">
+
+                            <img src="@Url.Content("~/" + playlist.ImagemPlaylist.TrimStart('/'))"
+                                 alt="@playlist.NomePlaylist">
+
+                            <div class="playlist-info">
+                                <p>@playlist.NomePlaylist</p>
+                            </div>
+
+                        </article>
+
+                    </a>
+                }
+
+            </div>
+
         </div>
+
     </section>
 
-    <!--! ARTISTAS -->
+    <!--! MODAL CRIAR PLAYLIST -->
+
+    <dialog id="modalCriar" class="modal-playlist">
+
+        <div class="modal-cabecalho">
+
+            <h2>Criar <span class="letra-vermelha">playlist</span></h2>
+
+            <button type="button" class="btn-fechar"
+                    onclick="document.getElementById('modalCriar').close()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form asp-controller="Playlist" asp-action="Criar"
+              method="post" enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div class="area-foto-playlist">
+
+                <label for="foto" id="campo-foto" class="campo-foto-playlist">
+
+                    <img src="~/imgs/Playlist.png" alt="Capa da playlist">
+
+                    <span class="editar-capa-playlist">
+                        <i class="fa-solid fa-pen"></i>
+                    </span>
+
+                </label>
+
+                <input type="file" id="foto" name="Imagem"
+                       class="input-foto-playlist"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <small>Alterar capa</small>
+
+            </div>
+
+            <label for="nomePlaylist">Nome da playlist</label>
+
+            <input type="text" id="nomePlaylist" name="NomePlaylist"
+                   maxlength="100" placeholder="Nome da playlist" required>
+
+            <label for="descricaoPlaylist">Descrição</label>
+
+            <textarea id="descricaoPlaylist" name="DescricaoPlaylist"
+                      maxlength="200"
+                      placeholder="Descrição da playlist"></textarea>
+
+            <div class="modal-acoes">
+
+                <button type="button" class="btn-cancelar"
+                        onclick="document.getElementById('modalCriar').close()">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit" class="btn-playlist">
+                    Criar
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!--! ARTISTAS FAVORITOS -->
+
     <section class="artistas-favoritos">
-        <h2 class="titulo-secao">ARTISTAS <span>FAVORITOS</span></h2>
 
-        <div class="artistas-grid">
-            @foreach (var artista in Model.ArtistasFavoritos)
-            {
-                <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    ARTISTAS <span>FAVORITOS</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="secao-vazia" hidden="@Model.ArtistasFavoritos.Any()">
+                Você não possui artistas favoritos no momento.
+            </p>
+
+            <div class="artistas-grid carrossel-lista">
+
+                @foreach (var artista in Model.ArtistasFavoritos)
+                {
                     <article class="artista-item">
+
                         <div class="favorito-imagem">
-                            <div class="favorito-icone-artista">
-                                <i class="fa-regular fa-heart"></i>
-                            </div>
-                            <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
+
+                            <button type="button"
+                                    class="favorito-icone-artista btn-favorito favoritado"
+                                    data-id="@artista.IdArtista"
+                                    data-url="@Url.Action("ToggleFavorito", "Artista")"
+                                    data-parametro="idArtista"
+                                    data-remover-card="true"
+                                    title="Remover dos favoritos">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                            <a asp-controller="Artista" asp-action="Index"
+                               asp-route-id="@artista.IdArtista">
+
+                                <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))"
+                                     alt="@artista.Nome">
+
+                            </a>
+
                         </div>
 
-                        <p>@artista.Nome</p>
+                        <a asp-controller="Artista" asp-action="Index"
+                           asp-route-id="@artista.IdArtista">
+
+                            <p>@artista.Nome</p>
+
+                        </a>
+
                     </article>
-                </a>
-            }
+                }
+
+            </div>
+
         </div>
+
     </section>
 
-    <!--! MUSICAS -->
+    <!--! MÚSICAS FAVORITAS -->
+
     <section class="musicas-favoritas">
-        <h2 class="titulo-secao">MÚSICAS <span>FAVORITAS</span></h2>
 
-        <div class="musicas-grid">
-            @foreach (var musica in Model.MusicasFavoritas)
-            {
-                <article class="musica-item" data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
-                    <div class="favorito-imagem">
-                        <div class="favorito-icone">
-                            <i class="fa-regular fa-heart"></i>
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    MÚSICAS <span>FAVORITAS</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="secao-vazia" hidden="@Model.MusicasFavoritas.Any()">
+                Você não possui músicas favoritas no momento.
+            </p>
+
+            <div class="musicas-grid carrossel-lista">
+
+                @foreach (var musica in Model.MusicasFavoritas)
+                {
+                    <article class="musica-item"
+                             data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
+
+                        <div class="favorito-imagem">
+
+                            <button type="button"
+                                    class="favorito-icone btn-favorito favoritado"
+                                    data-id="@musica.IdMusica"
+                                    data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                    data-parametro="idMusica"
+                                    data-remover-card="true"
+                                    title="Remover dos favoritos">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                            <a asp-controller="Musica" asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
+
+                                <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                                     alt="@musica.NomeMusica">
+
+                            </a>
+
                         </div>
-                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
-                    </div>
 
-                    <div class="musica-info">
-                        <strong>@musica.NomeMusica</strong>
-                        <p>@(string.IsNullOrEmpty(musica.NomesArtistas) ? "Artista desconhecido" : musica.NomesArtistas)</p>
-                    </div>
-                </article>
-            }
+                        <div class="musica-info">
+
+                            <a asp-controller="Musica" asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
+
+                                <strong>@musica.NomeMusica</strong>
+
+                            </a>
+
+                            <p>
+
+                                @if (musica.Artistas.Any())
+                                {
+                                    for (int i = 0; i < musica.Artistas.Count; i++)
+                                    {
+                                        var artista = musica.Artistas[i];
+
+                                        <a asp-controller="Artista" asp-action="Index"
+                                           asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                        @if (i < musica.Artistas.Count - 1)
+                                        {
+                                            <text>, </text>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    <text>Artista desconhecido</text>
+                                }
+
+                            </p>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
         </div>
+
     </section>
 
-    <!--! ALBUNS -->
-    <section class="albuns-favoritos">
-        <h2 class="titulo-secao">ÁLBUNS <span>FAVORITOS</span></h2>
+    <!--! ÁLBUNS FAVORITOS -->
 
-        <div class="albuns-grid">
-            @foreach (var album in Model.AlbunsFavoritos)
-            {
-                <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
+    <section class="albuns-favoritos">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    ÁLBUNS <span>FAVORITOS</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="secao-vazia" hidden="@Model.AlbunsFavoritos.Any()">
+                Você não possui álbuns favoritos no momento.
+            </p>
+
+            <div class="albuns-grid carrossel-lista">
+
+                @foreach (var album in Model.AlbunsFavoritos)
+                {
                     <article class="albun-item">
+
                         <div class="favorito-imagem">
-                            <div class="favorito-icone">
-                                <i class="fa-regular fa-heart"></i>
-                            </div>
-                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))" alt="@album.TituloAlbum">
+
+                            <button type="button"
+                                    class="favorito-icone btn-favorito favoritado"
+                                    data-id="@album.IdAlbum"
+                                    data-url="@Url.Action("ToggleFavorito", "Album")"
+                                    data-parametro="idAlbum"
+                                    data-remover-card="true"
+                                    title="Remover dos favoritos">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                            <a asp-controller="Album" asp-action="Index"
+                               asp-route-id="@album.IdAlbum">
+
+                                <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))"
+                                     alt="@album.TituloAlbum">
+
+                            </a>
+
                         </div>
 
                         <div class="albun-info">
-                            <strong>@album.TituloAlbum</strong>
-                            <p>@(string.IsNullOrEmpty(album.NomesArtistas) ? "Artista desconhecido" : album.NomesArtistas)</p>
+
+                            <a asp-controller="Album" asp-action="Index"
+                               asp-route-id="@album.IdAlbum">
+
+                                <strong>@album.TituloAlbum</strong>
+
+                            </a>
+
+                            <p>
+
+                                @if (album.Artistas.Any())
+                                {
+                                    for (int i = 0; i < album.Artistas.Count; i++)
+                                    {
+                                        var artista = album.Artistas[i];
+
+                                        <a asp-controller="Artista" asp-action="Index"
+                                           asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                        @if (i < album.Artistas.Count - 1)
+                                        {
+                                            <text>, </text>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    <text>Artista desconhecido</text>
+                                }
+
+                            </p>
+
                         </div>
+
                     </article>
-                </a>
-            }
+                }
+
+            </div>
+
         </div>
+
     </section>
 
-    <partial name="_Rodape"/>
+    <!--! ESTAÇÕES FAVORITAS -->
+
+    <section class="albuns-favoritos">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    ESTAÇÕES <span>FAVORITAS</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="secao-vazia" hidden="@Model.EstacoesFavoritas.Any()">
+                Você não possui estações favoritas no momento.
+            </p>
+
+            <div class="albuns-grid carrossel-lista">
+
+                @foreach (var estacao in Model.EstacoesFavoritas)
+                {
+                    <article class="albun-item estacao-item">
+
+                        <div class="favorito-imagem">
+
+                            <button type="button"
+                                    class="favorito-icone btn-favorito favoritado"
+                                    data-id="@estacao.IdEstacao"
+                                    data-url="@Url.Action("ToggleFavorito", "Estacoes")"
+                                    data-parametro="idEstacao"
+                                    data-remover-card="true"
+                                    title="Remover dos favoritos">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                            <a asp-controller="Estacoes" asp-action="Index"
+                               asp-route-id="@estacao.IdEstacao">
+
+                                <img src="@Url.Content("~/" + estacao.ImagemEstacao.TrimStart('/'))"
+                                     alt="@estacao.NomeEstacao">
+
+                            </a>
+
+                        </div>
+
+                        <div class="albun-info">
+
+                            <a asp-controller="Estacoes" asp-action="Index"
+                               asp-route-id="@estacao.IdEstacao">
+
+                                <strong>@estacao.NomeEstacao</strong>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <partial name="_Rodape" />
 
 </main>
 
 <partial name="_Player" />
 
 @section Scripts {
-    <script src="~/js/favorito.js"></script>
+    <script src="~/js/favoritos.js" asp-append-version="true"></script>
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
 }

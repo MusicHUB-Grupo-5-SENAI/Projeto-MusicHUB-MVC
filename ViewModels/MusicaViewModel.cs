@@ -15,6 +15,16 @@ public class MusicaViewModel
 
     public bool EhFavorita { get; set; }
 
-    public List<ArtistaResumoViewModel> Artistas { get; set; } = new();
+    public List<ArtistaViewModel> Artistas { get; set; } = new();
     public List<string> Generos { get; set; } = new();
+
+    public List<MusicaCardViewModel> Recomendacoes { get; set; } = new();
+    public List<MusicaCardViewModel> OutrasDoArtista { get; set; } = new();
+}
+
+public class ArtistaResumoViewModel
+{
+    public int IdArtista { get; set; }
+    public string Nome { get; set; } = string.Empty;
+    public string? Foto { get; set; }
 }

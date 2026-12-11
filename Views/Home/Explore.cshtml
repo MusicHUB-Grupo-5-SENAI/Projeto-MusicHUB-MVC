@@ -1,10 +1,12 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.HomeExploreViewModel
 
 @{
     ViewData["Title"] = "Explore";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-explore.css">
+    <link rel="stylesheet" href="~/css/tela-explore.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -12,40 +14,169 @@
 
 <main class="conteudo-principal">
 
+    <!--! MÚSICAS EM ALTA -->
+
     <section class="novidades">
-        <h2 class="banner-chamada">MÚSICAS EM <span>ALTA</span><i class="fa-solid fa-fire-flame-curved"></i></h2>
 
-        <div class="cards-carrossel">
-            <div class="card-capa">
-                <img src="~/imgs/musica_recomenda-Largado_as_tracas.png" alt="">
-                <p class="card-nome">Largado as traças</p>
-                <span class="card-sub">Nicolas e Guilherme</span>
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="banner-chamada">
+                    MÚSICAS EM <span>ALTA</span>
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
-                <p class="card-nome">Sorriso no rosto</p>
-                <span class="card-sub">Mc IG</span>
+            @if (!Model.MusicasEmAlta.Any())
+            {
+                <p class="secao-vazia">Nenhuma música disponível no momento.</p>
+            }
+
+            <div class="cards-carrossel carrossel-lista">
+
+                @foreach (var musica in Model.MusicasEmAlta)
+                {
+                    <div class="card-capa">
+
+                        <a asp-controller="Musica" asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
+                            <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                                 alt="@musica.NomeMusica">
+
+                            <p class="card-nome">@musica.NomeMusica</p>
+
+                        </a>
+
+                        <span class="card-sub">
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+                }
+
             </div>
 
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
-                <p class="card-nome">Medo bobo</p>
-                <span class="card-sub">Maiara e Maraisa</span>
-            </div>
-
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
-                <p class="card-nome">Te esperando</p>
-                <span class="card-sub">Luan Santana</span>
-            </div>
         </div>
+
     </section>
 
+    <!--! ÁLBUNS DISPONÍVEIS -->
+
+    <section class="novidades top-rankings">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="banner-chamada">
+                    ÁLBUNS <span>DISPONÍVEIS</span>
+                    <i class="fa-solid fa-compact-disc"></i>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior"
+                            aria-label="Anterior" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo"
+                            aria-label="Próximo">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            @if (!Model.Albuns.Any())
+            {
+                <p class="secao-vazia">Nenhum álbum cadastrado.</p>
+            }
+
+            <div class="cards-carrossel carrossel-lista">
+
+                @foreach (var album in Model.Albuns)
+                {
+                    <div class="card-capa">
+
+                        <a asp-controller="Album" asp-action="Index"
+                           asp-route-id="@album.IdAlbum">
+
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))"
+                                 alt="@album.TituloAlbum">
+
+                            <p class="card-nome">@album.TituloAlbum</p>
+
+                        </a>
+
+                        <span class="card-sub">
+
+                            @for (int i = 0; i < album.Artistas.Count; i++)
+                            {
+                                var artista = album.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < album.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--! TOP RANKINGS -->
+
     <section class="top-rankings">
-        <h2 class="banner-chamada">TOP <span>RANKINGS</span><i class="fa-solid fa-trophy"></i></h2>
+
+        <h2 class="banner-chamada">
+            TOP <span>RANKINGS</span>
+            <i class="fa-solid fa-trophy"></i>
+        </h2>
 
         <div class="cards-carrossel">
+
             <div class="card-capa">
                 <img src="~/imgs/Widget global.png" alt="Top Global">
             </div>
@@ -61,13 +192,22 @@
             <div class="card-capa">
                 <img src="~/imgs/Widget compartilhadas.png" alt="Mais Compartilhados">
             </div>
+
         </div>
+
     </section>
 
+    <!--! ESTILOS EM ALTA -->
+
     <section class="estilos">
-        <h2 class="banner-chamada">ESTILOS EM <span>ALTA</span><i class="fa-solid fa-fire-flame-curved"></i></h2>
+
+        <h2 class="banner-chamada">
+            ESTILOS EM <span>ALTA</span>
+            <i class="fa-solid fa-fire-flame-curved"></i>
+        </h2>
 
         <div class="cards-carrossel">
+
             <div class="card-capa">
                 <img src="~/imgs/Trap.png" alt="Trap">
             </div>
@@ -83,19 +223,30 @@
             <div class="card-capa">
                 <img src="~/imgs/Afrobeats.png" alt="Afrobeats">
             </div>
+
         </div>
+
     </section>
 
+    <!--! DESCOBERTAS -->
+
     <section class="descobertas">
-        <h2 class="banner-chamada"><span>DESCOBERTAS</span><i class="fa-solid fa-lightbulb"></i></h2>
+
+        <h2 class="banner-chamada">
+            <span>DESCOBERTAS</span>
+            <i class="fa-solid fa-lightbulb"></i>
+        </h2>
 
         <div class="cards-carrossel">
+
             <div class="card-capa">
-                <img src="~/imgs/Músicas para a madrugada.png" alt="Músicas para a madrugada">
+                <img src="~/imgs/Músicas para a madrugada.png"
+                     alt="Músicas para a madrugada">
             </div>
 
             <div class="card-capa">
-                <img src="~/imgs/Músicas clássicas.png" alt="Músicas clássicas">
+                <img src="~/imgs/Músicas clássicas.png"
+                     alt="Músicas clássicas">
             </div>
 
             <div class="card-capa">
@@ -105,7 +256,9 @@
             <div class="card-capa">
                 <img src="~/imgs/Novos artistas.png" alt="Novos artistas">
             </div>
+
         </div>
+
     </section>
 
     <partial name="_Rodape" />
@@ -113,3 +266,7 @@
 </main>
 
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
+}

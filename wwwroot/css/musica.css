@@ -1,8 +1,10 @@
 /* ===== CONTAINER DE MUSICA ===== */
+
 .caixas-conteudo {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
 }
 
 .musica-principal {
@@ -57,7 +59,6 @@
     font-weight: 400;
 }
 
-/* bolinha antes de cada item, menos o primeiro */
 .detalhes span + span::before {
     content: "";
     display: inline-block;
@@ -68,6 +69,17 @@
     background: var(--texto-principal);
     vertical-align: middle;
 }
+
+.detalhes a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.detalhes a:hover {
+    text-decoration: underline;
+}
+
+/* ===== ICONES E BOTOES ===== */
 
 .infos-icones {
     display: flex;
@@ -87,17 +99,50 @@
 .infos-icones i:hover {
     opacity: 1;
     transform: scale(1.1);
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
+    filter: drop-shadow(
+        0 0 6px color-mix(
+            in srgb,
+            var(--vermelho) 80%,
+            transparent
+        )
+    );
 }
 
-/* ===== RECOMENDAÇÕES ===== */
-
-.cima,
-.baixo {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 9px;
+.infos-icones button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
+
+.infos-icones a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* ===== FAVORITOS ===== */
+
+.infos-icones .btn-favorito.favoritado i {
+    opacity: 1;
+    color: var(--vermelho);
+    filter: drop-shadow(0 0 6px var(--vermelho));
+}
+
+.infos-icones button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.infos-icones button:disabled i {
+    cursor: wait;
+    transform: none;
+}
+
+/* ===== RECOMENDACOES ===== */
 
 .recomendacoes {
     display: flex;
@@ -106,18 +151,18 @@
     border-radius: 20px;
     border: 2px solid var(--borda-card);
     gap: 10px;
+    min-width: 0;
 }
 
-.recomendacoes .titulo {
-    padding: 0 8px 12px;
+.recomendacoes .titulo.carrossel-cabecalho {
+    padding: 0 8px;
+    margin: 0;
 }
 
 .recomendacoes hr {
     border: none;
     border-top: 1px solid var(--vermelho);
-    margin: 0 0 16px;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
 
 .titulo-texto {
@@ -138,6 +183,8 @@
     font-weight: inherit;
 }
 
+/* ===== CAPAS ===== */
+
 .capa-recomendacoes {
     width: 100%;
 }
@@ -151,48 +198,55 @@
     object-fit: cover;
     margin: 0 auto;
     border-radius: 10px;
-}
-
-.info-musica {
-    text-align: center;
-}
-
-.info-musica h3 {
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--texto-principal);
-}
-
-.info-musica p {
-    font-size: 12px;
-    color: var(--texto-suave);
-}
-
-.info-musica p:hover {
-    text-decoration: underline;
-}
-
-.rec-cima {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.outras-doartista {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    box-shadow: 3px 3px 8px var(--vermelho);
 }
 
 .capa-recomendacoes:hover {
     cursor: pointer;
 }
 
-.capa-recomendacoes img {
-    box-shadow: 3px 3px 8px var(--vermelho);
+/* ===== INFORMACOES DAS MUSICAS ===== */
+
+.info-musica {
+    text-align: center;
+    width: 100%;
+    min-width: 0;
 }
 
-.musicas-recomendadas {
+.info-musica h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--texto-principal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-musica p {
+    font-size: 12px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-musica p:hover {
+    text-decoration: underline;
+}
+
+/* ===== SECOES ===== */
+
+.rec-cima,
+.outras-doartista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* ===== CARDS ===== */
+
+.carrossel-lista .musicas-recomendadas {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -202,22 +256,35 @@
     background-color: transparent;
     cursor: pointer;
     min-width: 0;
+    width: 90%;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .musicas-recomendadas:hover {
     background-color: var(--fundo-card-hover);
 }
 
-@media (max-width: 1200px) {
-    .cima,
-    .baixo {
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* ===== LINKS DAS RECOMENDACOES ===== */
+
+.musicas-recomendadas a {
+    color: inherit;
+    text-decoration: none;
 }
 
-@media (max-width: 800px) {
-    .cima,
-    .baixo {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.musicas-recomendadas .info-musica a:hover {
+    text-decoration: underline;
+}
+
+.capa-recomendacoes a {
+    display: block;
+}
+
+/* ===== SECOES VAZIAS ===== */
+
+.secao-vazia {
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-style: italic;
+    padding: 20px 8px;
 }

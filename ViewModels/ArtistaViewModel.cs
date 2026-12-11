@@ -8,6 +8,7 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels
         public string GeneroPrincipal { get; set; } = string.Empty;
         public int TotalInscritos { get; set; }
         public bool UsuarioInscrito { get; set; }
+
         public List<AlbumCardViewModel> AlbunsPrincipais { get; set; } = new();
         public List<ArtistaMusicaItemViewModel> MusicasPrincipais { get; set; } = new();
     }
@@ -21,5 +22,7 @@ namespace Projeto_MusicHUB_MVC_1.ViewModels
         public string NomesArtistas { get; set; } = string.Empty;
         public string Duracao { get; set; } = string.Empty;
         public string ArquivoMusica { get; set; } = string.Empty;
+        public bool EhFavorita { get; set; }
+        public List<ArtistaViewModel> Artistas { get; set; } = new();
     }
 }

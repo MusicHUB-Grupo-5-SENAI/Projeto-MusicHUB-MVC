@@ -15,29 +15,31 @@ public class ArtistaController : Controller
     private readonly AppDbContext _context;
     private readonly IWebHostEnvironment _environment;
 
-    public ArtistaController(AppDbContext context, IWebHostEnvironment environment)
+    public ArtistaController(
+        AppDbContext context,
+        IWebHostEnvironment environment)
     {
         _context = context;
         _environment = environment;
     }
 
-    // Rota: /Artista/Index/1
+
+    // =====================================
+    // EXIBIÇÃO DO ARTISTA
+    // =====================================
+
     [HttpGet]
-    public async Task<IActionResult> Index(int? id)
+    public async Task<IActionResult> Index(int id)
     {
-        var query = _context.Artista
-            .AsNoTracking()
+        var artista = await _context.Artista
+            .AsTracking()
             .Include(a => a.FavoritoArtista)
             .Include(a => a.IdGeneroMusical)
             .Include(a => a.IdAlbum)
                 .ThenInclude(al => al.IdArtista)
             .Include(a => a.IdMusica)
                 .ThenInclude(m => m.IdArtista)
-            .AsQueryable();
-
-        var artista = id.HasValue
-            ? await query.FirstOrDefaultAsync(a => a.IdArtista == id.Value)
-            : await query.FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
 
         if (artista == null)
         {
@@ -45,9 +47,17 @@ public class ArtistaController : Controller
         }
 
         bool usuarioInscrito = false;
+
+        var musicasFavoritas = new List<int>();
+
+        // Buscar informações do ouvinte
+
         if (User.IsInRole("Ouvinte"))
         {
-            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userIdStr = User.FindFirstValue(
+                ClaimTypes.NameIdentifier
+            );
+
             if (int.TryParse(userIdStr, out var idUsuario))
             {
                 var ouvinte = await _context.Ouvinte
@@ -58,59 +68,118 @@ public class ArtistaController : Controller
                 {
                     usuarioInscrito = artista.FavoritoArtista
                         .Any(fa => fa.IdOuvinte == ouvinte.IdOuvinte);
+
+                    musicasFavoritas = await _context.FavoritoMusica
+                        .Where(fm => fm.IdOuvinte == ouvinte.IdOuvinte)
+                        .Select(fm => fm.IdMusica)
+                        .ToListAsync();
                 }
             }
         }
 
+        // Buscar gêneros do artista
+
         var generoPrincipal = artista.IdGeneroMusical.Any()
-            ? string.Join(", ", artista.IdGeneroMusical.Select(g => g.Nome))
+            ? string.Join(", ",
+                artista.IdGeneroMusical.Select(g => g.Nome))
             : "Artista";
+
+
+        // Buscar todos os álbuns do artista
 
         var albuns = artista.IdAlbum
             .OrderByDescending(al => al.DataLancamento)
+            .ThenByDescending(al => al.IdAlbum)
             .Select(al => new AlbumCardViewModel
             {
                 IdAlbum = al.IdAlbum,
+
                 TituloAlbum = al.TituloAlbum,
-                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum) ? "imgs/album-padrao.png" : al.ImagemAlbum,
-                NomesArtistas = al.IdArtista.Any()
-                    ? string.Join(", ", al.IdArtista.Select(a => a.Nome))
-                    : artista.Nome
-            })
-            .ToList();
+
+                ImagemAlbum = string.IsNullOrEmpty(al.ImagemAlbum)
+                    ? "imgs/album-padrao.png"
+                    : al.ImagemAlbum,
+
+                NomesArtistas = string.Join(", ",
+                    al.IdArtista.Select(a => a.Nome)),
+
+                Artistas = al.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+
+                }).ToList()
+
+            }).ToList();
+
+
+        // Buscar as sete últimas músicas cadastradas do artista
 
         var musicas = artista.IdMusica
-            .OrderBy(m => m.IdMusica)
+            .OrderByDescending(m => m.IdMusica)
+            .Take(7)
             .Select((m, i) => new ArtistaMusicaItemViewModel
             {
                 IdMusica = m.IdMusica,
+
                 Numero = i + 1,
+
                 NomeMusica = m.NomeMusica,
-                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica) ? "imgs/musica-padrao.png" : m.ImagemMusica,
-                NomesArtistas = m.IdArtista.Any()
-                    ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
-                    : artista.Nome,
+
+                ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                    ? "imgs/musica-padrao.png"
+                    : m.ImagemMusica,
+
+                NomesArtistas = string.Join(", ",
+                    m.IdArtista.Select(a => a.Nome)),
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+
+                }).ToList(),
+
                 Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
-                ArquivoMusica = m.ArquivoMusica ?? string.Empty
-            })
-            .ToList();
+
+                ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+
+                EhFavorita = musicasFavoritas.Contains(m.IdMusica)
+
+            }).ToList();
+
+
+        // Montar ViewModel
 
         var vm = new ArtistaViewModel
         {
             IdArtista = artista.IdArtista,
+
             Nome = artista.Nome,
-            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista) ? "imgs/artista-padrao.png" : artista.ImagemArtista,
+
+            ImagemArtista = string.IsNullOrEmpty(artista.ImagemArtista)
+                ? "imgs/artista-padrao.png"
+                : artista.ImagemArtista,
+
             GeneroPrincipal = generoPrincipal,
+
             TotalInscritos = artista.FavoritoArtista.Count,
+
             UsuarioInscrito = usuarioInscrito,
+
             AlbunsPrincipais = albuns,
+
             MusicasPrincipais = musicas
         };
 
         return View(vm);
     }
 
-    // Rota: /Artista/Cadastrar
+
+    // =====================================
+    // CADASTRAR ARTISTA - GET
+    // =====================================
+
     [Authorize(Roles = "Administrador")]
     [HttpGet]
     public async Task<IActionResult> Cadastrar()
@@ -127,32 +196,55 @@ public class ArtistaController : Controller
     }
 
 
+    // =====================================
+    // CADASTRAR ARTISTA - POST
+    // =====================================
+
     [Authorize(Roles = "Administrador")]
     [HttpPost]
-    public async Task<IActionResult> Cadastrar(CadastrarArtistaViewModel model)
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cadastrar(
+        CadastrarArtistaViewModel model)
     {
         // Validação da foto
+
         if (model.Foto == null || model.Foto.Length == 0)
         {
-            ModelState.AddModelError("Foto", "Selecione uma foto para o artista.");
+            ModelState.AddModelError(
+                "Foto",
+                "Selecione uma foto para o artista."
+            );
         }
         else
         {
-            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+            var extensao = Path.GetExtension(model.Foto.FileName)
+                .ToLower();
 
-            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+            string[] extensoesPermitidas =
+            {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp"
+            };
 
             if (!extensoesPermitidas.Contains(extensao))
             {
-                ModelState.AddModelError("Foto", "Formato de imagem inválido. Use JPG, PNG ou WEBP.");
+                ModelState.AddModelError(
+                    "Foto",
+                    "Formato de imagem inválido. Use JPG, PNG ou WEBP."
+                );
             }
         }
 
+
         // Validar gênero selecionado
+
         if (model.GeneroSelecionado.HasValue)
         {
             bool generoExiste = await _context.GeneroMusical
-                .AnyAsync(g => g.IdGeneroMusical == model.GeneroSelecionado.Value);
+                .AnyAsync(g =>
+                    g.IdGeneroMusical == model.GeneroSelecionado.Value);
 
             if (!generoExiste)
             {
@@ -162,6 +254,9 @@ public class ArtistaController : Controller
                 );
             }
         }
+
+
+        // Retornar formulário caso existam erros
 
         if (!ModelState.IsValid)
         {
@@ -173,42 +268,160 @@ public class ArtistaController : Controller
             return View(model);
         }
 
-        // Salvar foto
-        var pasta = Path.Combine(_environment.WebRootPath, "imgs", "artistas");
+
+        // Criar pasta para armazenar as imagens
+
+        var pasta = Path.Combine(
+            _environment.WebRootPath,
+            "imgs",
+            "artistas"
+        );
+
         Directory.CreateDirectory(pasta);
 
-        var extensaoArquivo = Path.GetExtension(model.Foto!.FileName).ToLower();
+
+        // Gerar nome único para a imagem
+
+        var extensaoArquivo = Path.GetExtension(model.Foto!.FileName)
+            .ToLower();
+
         var nomeArquivo = Guid.NewGuid().ToString() + extensaoArquivo;
+
         var caminho = Path.Combine(pasta, nomeArquivo);
+
+
+        // Salvar foto
 
         using (var stream = new FileStream(caminho, FileMode.Create))
         {
             await model.Foto.CopyToAsync(stream);
         }
 
+
         // Criar artista
+
         var artista = new Artista
         {
             Nome = model.Nome,
+
             Nacionalidade = model.Nacionalidade,
+
             ImagemArtista = "/imgs/artistas/" + nomeArquivo
         };
 
+
         // Associar gênero ao artista
+
         var genero = await _context.GeneroMusical
-            .FirstOrDefaultAsync(g => g.IdGeneroMusical == model.GeneroSelecionado);
+            .FirstOrDefaultAsync(g =>
+                g.IdGeneroMusical == model.GeneroSelecionado);
 
         if (genero != null)
         {
             artista.IdGeneroMusical.Add(genero);
         }
 
+
+        // Salvar no banco de dados
+
         _context.Artista.Add(artista);
+
         await _context.SaveChangesAsync();
+
+
+        // Mensagem de sucesso
 
         TempData["Sucesso"] = "Artista cadastrado com sucesso!";
 
-        return RedirectToAction(nameof(Index), new { id = artista.IdArtista });
+
+        // Redirecionar para o artista cadastrado
+
+        return RedirectToAction(
+            nameof(Index),
+            new { id = artista.IdArtista }
+        );
     }
 
+
+    // =====================================
+    // INSCREVER E DESINSCREVER DO ARTISTA
+    // =====================================
+
+    [Authorize(Roles = "Ouvinte")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleFavorito(int idArtista)
+    {
+        var userIdStr = User.FindFirstValue(
+            ClaimTypes.NameIdentifier
+        );
+
+        if (!int.TryParse(userIdStr, out var idUsuario))
+        {
+            return Unauthorized();
+        }
+
+
+        // Buscar ouvinte
+
+        var ouvinte = await _context.Ouvinte
+            .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+        if (ouvinte == null)
+        {
+            return NotFound();
+        }
+
+
+        // Verificar se o artista existe
+
+        var artistaExiste = await _context.Artista
+            .AnyAsync(a => a.IdArtista == idArtista);
+
+        if (!artistaExiste)
+        {
+            return NotFound();
+        }
+
+
+        // Verificar se o artista já está nos favoritos
+
+        var favorito = await _context.FavoritoArtista
+            .FirstOrDefaultAsync(fa =>
+                fa.IdOuvinte == ouvinte.IdOuvinte &&
+                fa.IdArtista == idArtista);
+
+
+        // Inscrever ou desinscrever
+
+        if (favorito == null)
+        {
+            _context.FavoritoArtista.Add(new FavoritoArtista
+            {
+                IdOuvinte = ouvinte.IdOuvinte,
+
+                IdArtista = idArtista
+            });
+        }
+        else
+        {
+            _context.FavoritoArtista.Remove(favorito);
+        }
+
+        await _context.SaveChangesAsync();
+
+
+        // Atualizar quantidade de inscritos
+
+        var totalInscritos = await _context.FavoritoArtista
+            .CountAsync(fa => fa.IdArtista == idArtista);
+
+
+        return Ok(new
+        {
+            favoritada = favorito == null,
+
+            totalInscritos = totalInscritos
+        });
+    }
 }

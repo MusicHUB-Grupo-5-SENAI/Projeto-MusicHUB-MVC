@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +24,7 @@ public class MusicaController : Controller
     }
 
     // Rota: /Musica/Index/1
+
     [HttpGet]
     public async Task<IActionResult> Index(int id)
     {
@@ -40,10 +40,14 @@ public class MusicaController : Controller
             return NotFound();
         }
 
-        bool ehFavorita = false;
+        // Buscar músicas favoritas do ouvinte
+
+        var musicasFavoritas = new List<int>();
+
         var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        if (User.IsInRole("Ouvinte") && int.TryParse(userIdClaim, out int idUsuario))
+        if (User.IsInRole("Ouvinte") &&
+            int.TryParse(userIdClaim, out int idUsuario))
         {
             var ouvinte = await _context.Ouvinte
                 .AsNoTracking()
@@ -51,11 +55,68 @@ public class MusicaController : Controller
 
             if (ouvinte != null)
             {
-                ehFavorita = await _context.FavoritoMusica
+                musicasFavoritas = await _context.FavoritoMusica
                     .AsNoTracking()
-                    .AnyAsync(fm => fm.IdOuvinte == ouvinte.IdOuvinte && fm.IdMusica == id);
+                    .Where(fm => fm.IdOuvinte == ouvinte.IdOuvinte)
+                    .Select(fm => fm.IdMusica)
+                    .ToListAsync();
             }
         }
+
+        bool ehFavorita = musicasFavoritas.Contains(id);
+
+        // Buscar artistas e gêneros da música atual
+
+        var idsArtistas = musica.IdArtista
+            .Select(a => a.IdArtista)
+            .ToList();
+
+        var idsGeneros = musica.IdGeneroMusical
+            .Select(g => g.IdGeneroMusical)
+            .ToList();
+
+        // Consulta de músicas disponíveis
+
+        var consultaMusicas = _context.Musica
+            .AsNoTracking()
+            .Include(m => m.IdArtista)
+            .Where(m => m.IdMusica != id);
+
+        // Buscar outras músicas dos mesmos artistas
+
+        var outrasDoArtista = await consultaMusicas
+            .Where(m => m.IdArtista.Any(a =>
+                idsArtistas.Contains(a.IdArtista)))
+            .OrderByDescending(m =>
+                musica.IdAlbum.HasValue && m.IdAlbum == musica.IdAlbum)
+            .ThenByDescending(m =>
+                musicasFavoritas.Contains(m.IdMusica))
+            .ThenByDescending(m => m.DataLancamento)
+            .Take(8)
+            .ToListAsync();
+
+        var idsOutrasDoArtista = outrasDoArtista
+            .Select(m => m.IdMusica)
+            .ToList();
+
+        // Buscar recomendações de gêneros semelhantes
+
+        var recomendacoes = await consultaMusicas
+            .Where(m => !idsOutrasDoArtista.Contains(m.IdMusica))
+            .Where(m =>
+                m.IdGeneroMusical.Any(g =>
+                    idsGeneros.Contains(g.IdGeneroMusical)) ||
+                (musica.IdAlbum.HasValue && m.IdAlbum == musica.IdAlbum))
+            .OrderByDescending(m =>
+                m.IdGeneroMusical.Count(g =>
+                    idsGeneros.Contains(g.IdGeneroMusical)))
+            .ThenByDescending(m =>
+                musicasFavoritas.Contains(m.IdMusica))
+            .ThenBy(m => Guid.NewGuid())
+            .Take(8)
+            .ToListAsync();
+
+        // Montar ViewModel
 
         var viewModel = new MusicaViewModel
         {
@@ -64,24 +125,131 @@ public class MusicaController : Controller
             ImagemMusica = musica.ImagemMusica,
             ArquivoMusica = musica.ArquivoMusica,
             AnoLancamento = musica.DataLancamento.Year,
-            DataLancamentoFormatada = musica.DataLancamento.ToString("dd/MM/yyyy"),
-            DuracaoFormatada = DuracaoHelper.Musica(musica.DuracaoSegundos),
+            DataLancamentoFormatada =
+                musica.DataLancamento.ToString("dd/MM/yyyy"),
+            DuracaoFormatada =
+                DuracaoHelper.Musica(musica.DuracaoSegundos),
+
             IdAlbum = musica.IdAlbum,
             TituloAlbum = musica.IdAlbumNavigation?.TituloAlbum,
             EhFavorita = ehFavorita,
-            Artistas = musica.IdArtista.Select(a => new ArtistaResumoViewModel
+
+            Artistas = musica.IdArtista.Select(a => new ArtistaViewModel
             {
                 IdArtista = a.IdArtista,
                 Nome = a.Nome,
-                Foto = string.IsNullOrEmpty(a.ImagemArtista) ? "imgs/artista-padrao.png" : a.ImagemArtista
+                ImagemArtista = string.IsNullOrEmpty(a.ImagemArtista)
+                    ? "imgs/artista-padrao.png"
+                    : a.ImagemArtista
+
             }).ToList(),
-            Generos = musica.IdGeneroMusical.Select(g => g.Nome).ToList()
+
+            Generos = musica.IdGeneroMusical
+                .Select(g => g.Nome)
+                .ToList(),
+
+            Recomendacoes = recomendacoes.Select(m => new MusicaCardViewModel
+            {
+                IdMusica = m.IdMusica,
+                NomeMusica = m.NomeMusica,
+                ImagemMusica = m.ImagemMusica,
+                ArquivoMusica = m.ArquivoMusica,
+
+                NomesArtistas = string.Join(", ",
+                    m.IdArtista.Select(a => a.Nome)),
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+
+                }).ToList()
+
+            }).ToList(),
+
+            OutrasDoArtista = outrasDoArtista.Select(m => new MusicaCardViewModel
+            {
+                IdMusica = m.IdMusica,
+                NomeMusica = m.NomeMusica,
+                ImagemMusica = m.ImagemMusica,
+                ArquivoMusica = m.ArquivoMusica,
+
+                NomesArtistas = string.Join(", ",
+                    m.IdArtista.Select(a => a.Nome)),
+
+                Artistas = m.IdArtista.Select(a => new ArtistaViewModel
+                {
+                    IdArtista = a.IdArtista,
+                    Nome = a.Nome
+
+                }).ToList()
+
+            }).ToList()
         };
 
         return View(viewModel);
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleFavorito(int idMusica)
+    {
+        var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!User.IsInRole("Ouvinte") || !int.TryParse(userIdClaim, out int idUsuario))
+        {
+            return Forbid();
+        }
+
+        var ouvinte = await _context.Ouvinte
+            .AsNoTracking()
+            .FirstOrDefaultAsync(o => o.IdUsuario == idUsuario);
+
+        if (ouvinte == null)
+        {
+            return NotFound();
+        }
+
+        bool musicaExiste = await _context.Musica
+            .AnyAsync(m => m.IdMusica == idMusica);
+
+        if (!musicaExiste)
+        {
+            return NotFound();
+        }
+
+        var favorito = await _context.FavoritoMusica
+            .FirstOrDefaultAsync(fm =>
+                fm.IdOuvinte == ouvinte.IdOuvinte &&
+                fm.IdMusica == idMusica);
+
+        if (favorito == null)
+        {
+            var novoFavorito = new FavoritoMusica
+            {
+                IdOuvinte = ouvinte.IdOuvinte,
+                IdMusica = idMusica
+            };
+
+            _context.FavoritoMusica.Add(novoFavorito);
+        }
+        else
+        {
+            _context.FavoritoMusica.Remove(favorito);
+        }
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new { favoritada = favorito == null });
+    }
+
+
+    // =====================================
+    // CADASTRAR MÚSICA - GET
+    // =====================================
+
     // GET: /Musica/Cadastrar
+
     [Authorize(Roles = "Administrador")]
     [HttpGet]
     public async Task<IActionResult> Cadastrar()
@@ -93,7 +261,13 @@ public class MusicaController : Controller
         return View(model);
     }
 
+
+    // =====================================
+    // CADASTRAR MÚSICA - POST
+    // =====================================
+
     // POST: /Musica/Cadastrar
+
     [Authorize(Roles = "Administrador")]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -315,7 +489,11 @@ public class MusicaController : Controller
         return RedirectToAction(nameof(Index), new { id = musica.IdMusica });
     }
 
-    // Carregar artistas, gêneros e álbuns disponíveis.
+
+    // =====================================
+    // CARREGAR DADOS DO CADASTRO
+    // =====================================
+
     private async Task CarregarDadosCadastro(CadastrarMusicaViewModel model)
     {
         model.ArtistasDisponiveis = await _context.Artista
@@ -333,5 +511,4 @@ public class MusicaController : Controller
             .OrderBy(a => a.TituloAlbum)
             .ToListAsync();
     }
-
 }

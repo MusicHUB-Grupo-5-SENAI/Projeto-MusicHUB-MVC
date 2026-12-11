@@ -1,9 +1,11 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.AlbumViewModel
+
 @{
-    ViewData["Title"] = "Album";
+    ViewData["Title"] = Model.TituloAlbum;
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-album.css">
+    <link rel="stylesheet" href="~/css/tela-album.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -11,120 +13,157 @@
 
 <main class="conteudo-principal">
 
+    @Html.AntiForgeryToken()
 
     <div class="caixas-conteudo">
 
         <div class="musica-principal">
 
             <div class="capa">
-                <img src="~/imgs/aside_direito-Sal_e_pimenta.png" alt="">
+                <img src="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))" alt="@Model.TituloAlbum">
             </div>
 
             <div class="album">
+
                 <div class="infos-album">
+
                     <p class="tipo">Album</p>
-                    <h3>Contradições</h3>
+
+                    <h3>@Model.TituloAlbum</h3>
+
                     <p class="detalhes">
-                        <span>Kayblack</span>
-                        <span>2023</span>
-                        <span>7 músicas, 17 min 50 s</span>
+
+                        <span>
+                            @for (int i = 0; i < Model.Artistas.Count; i++)
+                            {
+                                var artista = Model.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < Model.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                            @if (!Model.Artistas.Any())
+                            {
+                                <text>Artista desconhecido</text>
+                            }
+                        </span>
+
+                        <span>@Model.AnoLancamento</span>
+
+                        <span>@Model.TotalMusicas músicas, @Model.DuracaoTotal</span>
+
                     </p>
+
                 </div>
 
                 <div class="infos-icones">
+
                     <i class="fa-solid fa-play"></i>
-                    <i class="fa-solid fa-heart"></i>
+
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <button type="button" class="btn-favorito @(Model.EhFavorito ? "favoritado" : "")"
+                                data-id="@Model.IdAlbum" data-url="@Url.Action("ToggleFavorito", "Album")"
+                                data-parametro="idAlbum"
+                                title="@(Model.EhFavorito ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(Model.EhFavorito ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                        </button>
+                    }
+
                     <i class="fa-solid fa-shuffle"></i>
                     <i class="fa-regular fa-circle-down"></i>
                     <i class="fa-solid fa-ellipsis"></i>
+
                 </div>
+
             </div>
 
         </div>
 
         <div class="recomendacoes">
+
             <div class="titulo">
+
                 <div class="titulo-texto">
                     <span>#</span>
                     <h2>Título</h2>
                 </div>
+
                 <div class="icone-relogio">
                     <i class="fa-solid fa-clock"></i>
                 </div>
+
             </div>
 
-            <hr> <!-- Linha de divisao -->
+            <hr>
 
             <div class="musicas-recomendadas">
-                <div class="musica-linha">
-                    <span class="numero">1</span>
-                    <div class="musica-textos">
-                        <strong>Desejos</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:08</span>
-                </div>
 
-                <div class="musica-linha">
-                    <span class="numero">2</span>
-                    <div class="musica-textos">
-                        <strong>Segredo</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">1:44</span>
-                </div>
+                @foreach (var musica in Model.Faixas)
+                {
+                    <div class="musica-linha">
 
-                <div class="musica-linha">
-                    <span class="numero">3</span>
-                    <div class="musica-textos">
-                        <strong>Preferida</strong>
-                        <span>Kayblack, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:10</span>
-                </div>
+                        <span class="numero">@musica.Numero</span>
 
-                <div class="musica-linha">
-                    <span class="numero">4</span>
-                    <div class="musica-textos">
-                        <strong>Sal e Pimenta</strong>
-                        <span>Kayblack, Veigh, Vulgo FK, WEY, Nagalli</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">3:26</span>
-                </div>
+                        <div class="musica-textos">
 
-                <div class="musica-linha">
-                    <span class="numero">5</span>
-                    <div class="musica-textos">
-                        <strong>Superficial</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:16</span>
-                </div>
+                            <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
 
-                <div class="musica-linha">
-                    <span class="numero">6</span>
-                    <div class="musica-textos">
-                        <strong>Melhor Só</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
-                    </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">3:49</span>
-                </div>
+                                <strong>@musica.NomeMusica</strong>
 
-                <div class="musica-linha">
-                    <span class="numero">7</span>
-                    <div class="musica-textos">
-                        <strong>C'est la vie (Bônus)</strong>
-                        <span>Kayblack, Marquinhos no Beat, Wall Hein</span>
+                            </a>
+
+                            <span>
+                                @for (int i = 0; i < musica.Artistas.Count; i++)
+                                {
+                                    var artista = musica.Artistas[i];
+
+                                    <a asp-controller="Artista" asp-action="Index"
+                                       asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                    @if (i < musica.Artistas.Count - 1)
+                                    {
+                                        <text>, </text>
+                                    }
+                                }
+
+                                @if (!musica.Artistas.Any())
+                                {
+                                    <text>Artista desconhecido</text>
+                                }
+                            </span>
+
+                        </div>
+
+                        @if (User.IsInRole("Ouvinte"))
+                        {
+                            <button type="button" class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                    data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                    data-parametro="idMusica"
+                                    title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                                <i class="@(musica.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                            </button>
+                        }
+
+                        <span class="duracao">@musica.Duracao</span>
+
                     </div>
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="duracao">2:04</span>
-                </div>
+                }
+
+                @if (!Model.Faixas.Any())
+                {
+                    <p>Nenhuma música cadastrada neste álbum.</p>
+                }
+
             </div>
 
         </div>
@@ -132,30 +171,53 @@
     </div>
 
     <section class="relacionados">
-        <h2 class="secao-titulo">RELACIONADOS AO <span>ARTISTA</span></h2>
+
+        <h2 class="secao-titulo">
+            RELACIONADOS AO <span>ARTISTA</span>
+        </h2>
+
+        @if (!Model.RelacionadosArtista.Any())
+        {
+            <p class="secao-vazia">
+                Nenhuma outra música dos artistas disponível no momento.
+            </p>
+        }
 
         <div class="cards-carrossel">
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Carnivoro.png" alt="">
-                <p class="card-nome">Carnivoro</p>
-                <span class="card-sub">Mc Jacaré, Mc Lele JP, Mc Negão Original & DJ Japa NK</span>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
-                <p class="card-nome">Sorriso no rosto</p>
-                <span class="card-sub">Mc IG</span>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
-                <p class="card-nome">Medo bobo</p>
-                <span class="card-sub">Maiara e Maraisa</span>
-            </div>
-            <div class="card-capa">
-                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
-                <p class="card-nome">Te esperando</p>
-                <span class="card-sub">Luan santana</span>
-            </div>
+
+            @foreach (var musica in Model.RelacionadosArtista)
+            {
+                <div class="card-capa">
+
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                        <p class="card-nome">@musica.NomeMusica</p>
+
+                    </a>
+
+                    <span class="card-sub">
+
+                        @for (int i = 0; i < musica.Artistas.Count; i++)
+                        {
+                            var artista = musica.Artistas[i];
+
+                            <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                            @if (i < musica.Artistas.Count - 1)
+                            {
+                                <text>, </text>
+                            }
+                        }
+
+                    </span>
+
+                </div>
+            }
+
         </div>
+
     </section>
 
     <partial name="_Rodape" />
@@ -163,3 +225,7 @@
 </main>
 
 <partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js"></script>
+}

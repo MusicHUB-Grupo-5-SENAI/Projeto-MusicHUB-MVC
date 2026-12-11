@@ -1,98 +1,230 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.ArtistaViewModel
+
 @{
-    ViewData["Title"] = "Artista";
+    ViewData["Title"] = Model.Nome;
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-artista.css">
+    <link rel="stylesheet" href="~/css/tela-artista.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
-    <partial name="_Cabecalho" />
-    <partial name="_MenuLateral" />
-    
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
 
-    <main class="conteudo-principal">
+<main class="conteudo-principal">
 
-        <section class="artista">
-            <img class="artista-foto" src="~/imgs/artistas-matuezao.png" alt="Foto do artista">
-            <div class="artista-info">
-                <h1>Matuê</h1>
-                <p class="artista-genero">Trap</p>
-                <div class="artista-acoes">
-                    <button class="botao-inscrever" type="button">Inscrever-se</button>
-                    <span>9.999 Inscritos</span>
+    @Html.AntiForgeryToken()
+
+    <section class="artista">
+
+        <img class="artista-foto"
+             src="@Url.Content("~/" + Model.ImagemArtista.TrimStart('/'))"
+             alt="@Model.Nome">
+
+        <div class="artista-info">
+
+            <h1>@Model.Nome</h1>
+
+            <p class="artista-genero">@Model.GeneroPrincipal</p>
+
+            <div class="artista-acoes">
+
+                @if (User.IsInRole("Ouvinte"))
+                {
+                    <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")"
+                            type="button"
+                            data-id="@Model.IdArtista"
+                            data-url="@Url.Action("ToggleFavorito", "Artista")"
+                            data-parametro="idArtista"
+                            data-tipo="artista">
+
+                        @(Model.UsuarioInscrito ? "Inscrito" : "Inscrever-se")
+
+                    </button>
+                }
+
+                <span id="total-inscritos">
+                    @Model.TotalInscritos Inscritos
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="destaques">
+
+        <!--! ÁLBUNS -->
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="titulo-secao">
+                    Álbuns <span>Principais</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button"
+                            class="carrossel-seta anterior"
+                            aria-label="Anterior"
+                            disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="carrossel-seta proximo"
+                            aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
                 </div>
-            </div>
-        </section>
 
-        <section class="destaques">
-            <h2 class="titulo-secao">Álbuns <span>Principais</span></h2>
-
-            <div class="carrossel">
-                <ul class="lista-albuns">
-                    <li class="album-card">
-                        <img src="~/imgs/musica_recomenda-Backstage.png" alt="Foto da música">
-                        <strong>Xtranho</strong>
-                        <span>Matuê</span>
-                    </li>
-                    <li class="album-card">
-                        <img src="~/imgs/Capa_do_álbum_333.png" alt="Foto da música">
-                        <strong>333</strong>
-                        <span>Matuê</span>
-                    </li>
-                    <li class="album-card">
-                        <img src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="Foto da música">
-                        <strong>Maquina do tempo</strong>
-                        <span>Matuê</span>
-                    </li>
-                </ul>
             </div>
 
-            <hr>
+            @if (!Model.AlbunsPrincipais.Any())
+            {
+                <p class="secao-vazia">
+                    Nenhum álbum cadastrado.
+                </p>
+            }
 
-            <h2 class="titulo-secao">Músicas <span>Principais</span></h2>
+            <ul class="lista-albuns carrossel-lista">
 
-            <ol class="lista-musicas">
+                @foreach (var album in Model.AlbunsPrincipais)
+                {
+                    <li class="album-card">
+
+                        <a asp-controller="Album"
+                           asp-action="Index"
+                           asp-route-id="@album.IdAlbum">
+
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))"
+                                 alt="@album.TituloAlbum">
+
+                            <strong>@album.TituloAlbum</strong>
+
+                        </a>
+
+                        <span>
+
+                            @for (int i = 0; i < album.Artistas.Count; i++)
+                            {
+                                var artista = album.Artistas[i];
+
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < album.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </li>
+                }
+
+            </ul>
+
+        </div>
+
+        <hr>
+
+        <!--! MÚSICAS -->
+
+        <h2 class="titulo-secao">
+            Músicas <span>Principais</span>
+        </h2>
+
+        <ol class="lista-musicas">
+
+            @foreach (var musica in Model.MusicasPrincipais)
+            {
                 <li class="musica">
-                    <span class="musica-numero">1</span>
-                    <img class="musica-capa" src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="">
-                    <div class="musica-info">
-                        <strong>Gorilla Roxo</strong>
-                        <span>Matuê</span>
-                    </div>
-                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
-                    <span class="musica-duracao">2:45</span>
-                </li>
-                <li class="musica">
-                    <span class="musica-numero">2</span>
-                    <img class="musica-capa" src="~/imgs/Capa_do_álbum_Máquina_do_Tempo 1.png" alt="">
-                    <div class="musica-info">
-                        <strong>Máquina do Tempo</strong>
-                        <span>Matuê</span>
-                    </div>
-                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
-                    <span class="musica-duracao">3:50</span>
-                </li>
-                <li class="musica">
-                    <span class="musica-numero">3</span>
-                    <img class="musica-capa" src="~/imgs/musica_recomenda-Backstage.png" alt="">
-                    <div class="musica-info">
-                        <strong>Backstage</strong>
-                        <span>Matuê</span>
-                    </div>
-                    <button class="musica-favoritar" type="button" aria-label="Favoritar">
-                        <i class="fa-regular fa-heart"></i>
-                    </button>
-                    <span class="musica-duracao">4:14</span>
-                </li>
-            </ol>
-        </section>
 
-        <partial name="_Rodape" />
+                    <span class="musica-numero">@musica.Numero</span>
 
-    </main>
+                    <img class="musica-capa"
+                         src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                         alt="@musica.NomeMusica">
 
-    <partial name="_Player" />
+                    <div class="musica-info">
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
+                            <strong>@musica.NomeMusica</strong>
+
+                        </a>
+
+                        <span>
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <button class="musica-favoritar btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                type="button"
+                                data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-parametro="idMusica"
+                                title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+
+                            <i class="@(musica.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+
+                        </button>
+                    }
+
+                    <span class="musica-duracao">@musica.Duracao</span>
+
+                </li>
+            }
+
+        </ol>
+
+        @if (!Model.MusicasPrincipais.Any())
+        {
+            <p class="secao-vazia">
+                Nenhuma música cadastrada.
+            </p>
+        }
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/favoritos.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
+}

@@ -1,215 +1,333 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.HomeIndexViewModel
+
 @{
     ViewData["Title"] = "Home";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/home.css">
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
 }
 
-    <partial name="_Cabecalho" />
-    <partial name="_MenuLateral" />
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
 
-    <main class="conteudo-principal">
-        
-        <section class="banner">
-            <h2 class="banner-chamada">NAVEGUE NOS <span>MELHORES</span> SONS</h2>
+<main class="conteudo-principal">
 
-            <div class="banner-carrossel">
-                <div class="banner-lateral externo-esq"></div>
-                <div class="banner-lateral externo-dir"></div>
-                <div class="banner-lateral interno-esq"></div>
-                <div class="banner-lateral interno-dir"></div>
+    <!--! BANNER -->
 
-                <button class="banner-seta esquerda" aria-label="Anterior">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
+    <section class="banner">
 
-                <div class="banner-slides">
-                    <div class="banner-slide ativo" data-titulo="SERTANEJO">
-                        <a href="~/tela_Estacoes/estacoes.html">
-                            <img src="~/imgs/sertanejp-rodape.png" alt="Sertanejo">
-                        </a>
-                    </div>
-                    <div class="banner-slide" data-titulo="TRAP">
-                        <img src="~/imgs/trap.jpg" alt="Trap">
-                    </div>
-                    <div class="banner-slide" data-titulo="POP">
-                        <img src="~/imgs/pop.jpg" alt="Pop">
-                    </div>
+        <h2 class="banner-chamada">
+            NAVEGUE NOS <span>MELHORES</span> SONS
+        </h2>
+
+        <div class="banner-carrossel">
+
+            <div class="banner-lateral externo-esq"></div>
+            <div class="banner-lateral externo-dir"></div>
+            <div class="banner-lateral interno-esq"></div>
+            <div class="banner-lateral interno-dir"></div>
+
+            <button type="button" class="banner-seta esquerda" aria-label="Anterior">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+            <div class="banner-slides">
+
+                <div class="banner-slide ativo" data-titulo="SERTANEJO">
+
+                    <img src="~/imgs/sertanejp-rodape.png" alt="Sertanejo">
+
+                </div>
+                
+                <div class="banner-slide" data-titulo="SAMBA">
+
+                    <img src="~/imgs/samba-carrossel.png" alt="Samba">
+
                 </div>
 
-                <button class="banner-seta direita" aria-label="Próximo">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
+                <div class="banner-slide" data-titulo="FUNK">
+
+                    <img src="~/imgs/funk-carrossel.png" alt="Funk">
+
+                </div>
+
+                <div class="banner-slide" data-titulo="HIP HOP">
+
+                    <img src="~/imgs/hiphop-carrossel.png" alt="Hip Hop">
+
+                </div>
+
+                <div class="banner-slide" data-titulo="ROCK">
+
+                    <img src="~/imgs/rock-carrossel.png" alt="Rock">
+
+                </div>
+
             </div>
 
-            <p class="banner-titulo">SERTANEJO</p>
-        </section>
+            <button type="button" class="banner-seta direita" aria-label="Próximo">
 
-        <section class="musicas">
-            <h2 class="secao-titulo">MÚSICAS <span>RECOMENDADAS</span></h2>
+                <i class="fa-solid fa-chevron-right"></i>
 
-            <div class="musicas-grid">
+            </button>
+
+        </div>
+
+        <p class="banner-titulo">SERTANEJO</p>
+
+    </section>
+
+    <!--! MÚSICAS RECOMENDADAS -->
+
+    <section class="musicas">
+
+        <h2 class="secao-titulo">
+            MÚSICAS <span>RECOMENDADAS</span>
+        </h2>
+
+        <div class="musicas-grid">
+
+            @foreach (var musica in Model.MusicasRecomendadas)
+            {
                 <div class="musica-item">
-                    <img src="~/imgs/musica-recomenda-Terapia.png" alt="">
-                    <div class="musica-info">
-                        <strong>Terapia</strong>
-                        <span>Mc Kevin</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica-recomenda-TMOIG.png" alt="">
-                    <div class="musica-info">
-                        <strong>TMOIG</strong>
-                        <span>Mc IG</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica-recomenda-Famoso-Ima.png" alt="">
-                    <div class="musica-info">
-                        <strong>Famoso Imã</strong>
-                        <span>Mc Lele JP, Mc Pozo do Rodo, Mc Leozinho ZS</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica_recomenda-Artista_generico.png" alt="">
-                    <div class="musica-info">
-                        <strong>Artista Genérico</strong>
-                        <span>Veigh, Supernova Ent</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica_recomenda-Icones_globais.png" alt="">
-                    <div class="musica-info">
-                        <strong>ÍCONES GLOBAIS</strong>
-                        <span>Ghard, Vulgo FK, Supernova Ent</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica_recomenda-Backstage.png" alt="">
-                    <div class="musica-info">
-                        <strong>BACKSTAGE</strong>
-                        <span>Matuê</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
-                <div class="musica-item">
-                    <a href="~/tela-musica/tela-musica.html">
-                        <img src="~/imgs/musica_recomenda-Largado_as_tracas.png" alt="">
+
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
                     </a>
+
                     <div class="musica-info">
-                        <strong>Largado Às Traças</strong>
-                        <span>Zé Neto & Cristiano</span>
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <strong>@musica.NomeMusica</strong>
+
+                        </a>
+
+                        <span>
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
                     </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+
+                    <button type="button" aria-label="Mais opções">
+
+                        <i class="fa-solid fa-ellipsis"></i>
+
+                    </button>
+
                 </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica_recomenda-infiel.png" alt="">
-                    <div class="musica-info">
-                        <strong>Infiel</strong>
-                        <span>Marília Mendonça</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+            }
+
+        </div>
+
+    </section>
+
+    <!--! NOVIDADES DA SEMANA -->
+
+    <section class="novidades">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    NOVIDADES <span>DA SEMANA</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
                 </div>
-                <div class="musica-item">
-                    <img src="~/imgs/musica_recomenda-Vidinha_de_balada.png" alt="">
-                    <div class="musica-info">
-                        <strong>Vidinha De Balada</strong>
-                        <span>Henrique & Juliano</span>
-                    </div>
-                    <button aria-label="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
-                </div>
+
             </div>
-        </section>
 
-        <section class="novidades">
-            <h2 class="secao-titulo">NOVIDADES <span>DA SEMANA</span></h2>
+            <div class="cards-carrossel carrossel-lista">
 
-            <div class="cards-carrossel">
-                <div class="card-capa">
-                    <img src="~/imgs/novidades_semana-Carnivoro.png" alt="">
-                    <p class="card-nome">Carnivoro</p>
-                    <span class="card-sub">Mc Jacaré, Mc Lele JP, Mc Negão Original & DJ Japa NK</span>
-                </div>
-                <div class="card-capa">
-                    <img src="~/imgs/novidades_semana-Sorriso_no_rosto.png" alt="">
-                    <p class="card-nome">Sorriso no rosto</p>
-                    <span class="card-sub">Mc IG</span>
-                </div>
-                <div class="card-capa">
-                    <img src="~/imgs/novidades_semana-Medo_bobo.png" alt="">
-                    <p class="card-nome">Medo bobo</p>
-                    <span class="card-sub">Maiara e Maraisa</span>
-                </div>
-                <div class="card-capa">
-                    <img src="~/imgs/novidades_semana-Te_esperando.png" alt="">
-                    <p class="card-nome">Te esperando</p>
-                    <span class="card-sub">Luan santana</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="artistas">
-            <h2 class="secao-titulo">ARTISTAS</h2>
-
-            <div class="artistas-carrossel">
-                <a href="~/tela-artista/tela-artista.html">
-                    <div class="artista-item">
-                        <img src="~/imgs/artistas-matuezao.png" alt="">
-                        <p>Matue</p>
-                    </div>
-                </a>
-                <div class="artista-item">
-                    <img src="~/imgs/artistas-periclao_novo.png" alt="">
-                    <p>Pericles</p>
-                </div>
-                <div class="artista-item">
-                    <img src="~/imgs/artistas-Marilia_Mendonca.png" alt="">
-                    <p>Marilia Mendonça</p>
-                </div>
-                <div class="artista-item">
-                    <img src="~/imgs/artistas-Michael_Jackson.png" alt="">
-                    <p>Michael Jackson</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="estacoes">
-            <h2 class="secao-titulo">ESTAÇÕES</h2>
-
-            <div class="cards-carrossel">
-                <div class="card-capa">
-                    <img src="~/imgs/trap_e_funk-grupo_estacoes.png" alt="">
-                    <p class="card-nome">Trap e Funk</p>
-                </div>
-                <a href="~/tela_Estacoes/estacoes.html">
+                @foreach (var musica in Model.NovidadesSemana)
+                {
                     <div class="card-capa">
-                        <img src="~/imgs/sertanejo_e_pagode-grupo_estacoes.png" alt="">
-                        <p class="card-nome">Sertanejo e Pagode</p>
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                            <p class="card-nome">
+                                @musica.NomeMusica
+                            </p>
+
+                        </a>
+
+                        <span class="card-sub">
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
                     </div>
-                </a>
-                <div class="card-capa">
-                    <img src="~/imgs/trap_e_pop-grupo_estacoes.png" alt="">
-                    <p class="card-nome">Trap e Pop</p>
-                </div>
-                <div class="card-capa">
-                    <img src="~/imgs/pop_e_hip_hop-grupo_estacoes.png" alt="">
-                    <p class="card-nome">Pop e Hip Hop</p>
-                </div>
+                }
+
             </div>
-        </section>
 
-        <partial name="_Rodape"/>
+        </div>
 
-    </main>
+    </section>
 
-    <partial name="_Player" />
+    <!--! ARTISTAS -->
+
+    <section class="artistas">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    ARTISTAS
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="artistas-carrossel carrossel-lista">
+
+                @foreach (var artista in Model.Artistas)
+                {
+                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
+
+                        <div class="artista-item">
+
+                            <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
+
+                            <p>@artista.Nome</p>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--! ESTAÇÕES -->
+
+    <section class="estacoes">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    ESTAÇÕES
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="cards-carrossel carrossel-lista">
+
+                @foreach (var estacao in Model.Estacoes)
+                {
+                    <a asp-controller="Estacoes" asp-action="Index" asp-route-id="@estacao.IdEstacao">
+
+                        <div class="card-capa">
+
+                            <img src="@Url.Content("~/" + estacao.ImagemEstacao.TrimStart('/'))" alt="@estacao.NomeEstacao">
+
+                            <p class="card-nome">
+                                @estacao.NomeEstacao
+                            </p>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
 
 @section Scripts {
-    <script src="~/js/home.js"></script>
+    <script src="~/js/home.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
 }
