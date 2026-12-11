@@ -1,4 +1,4 @@
-@model Projeto_MusicHUB_MVC_1.ViewModels.HomeIndexViewModel
+@* @model Projeto_MusicHUB_MVC_1.ViewModels.HomeIndexViewModel
 
 @{
     ViewData["Title"] = "Home";
@@ -7,6 +7,7 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/home.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/opcoes-musica.css" asp-append-version="true" />
 }
 
 <partial name="_Cabecalho" />
@@ -330,4 +331,378 @@
 @section Scripts {
     <script src="~/js/home.js" asp-append-version="true"></script>
     <script src="~/js/carrossel.js" asp-append-version="true"></script>
+} 
+
+
+=============================== A DE CIMA É A PRINCIPAL, A DE BAIXO É A QUE AINDA ESTA INCOMPLETA MAS EM TENTATIVA DE USAR AS MAIS OPçOES DE MUSICA.
+*@
+
+@using Projeto_MusicHUB_MVC_1.Data
+@model Projeto_MusicHUB_MVC_1.ViewModels.HomeIndexViewModel
+@inject AppDbContext _context
+
+@{
+    ViewData["Title"] = "Home";
+    var playlists = _context.Playlist.ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/carrossel.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/opcoes-musica.css" asp-append-version="true" />
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-principal">   
+
+    <!--! BANNER -->
+
+    <section class="banner">
+
+        <h2 class="banner-chamada">
+            NAVEGUE NOS <span>MELHORES</span> SONS
+        </h2>
+
+        <div class="banner-carrossel">
+
+            <div class="banner-lateral externo-esq"></div>
+            <div class="banner-lateral externo-dir"></div>
+            <div class="banner-lateral interno-esq"></div>
+            <div class="banner-lateral interno-dir"></div>
+
+            <button type="button" class="banner-seta esquerda" aria-label="Anterior">
+
+                <i class="fa-solid fa-chevron-left"></i>
+
+            </button>
+
+            <div class="banner-slides">
+
+                <div class="banner-slide ativo" data-titulo="SERTANEJO">
+
+                    <img src="~/imgs/sertanejp-rodape.png" alt="Sertanejo">
+
+                </div>
+                
+                <div class="banner-slide" data-titulo="SAMBA">
+
+                    <img src="~/imgs/samba-carrossel.png" alt="Samba">
+
+                </div>
+
+                <div class="banner-slide" data-titulo="FUNK">
+
+                    <img src="~/imgs/funk-carrossel.png" alt="Funk">
+
+                </div>
+
+                <div class="banner-slide" data-titulo="HIP HOP">
+
+                    <img src="~/imgs/hiphop-carrossel.png" alt="Hip Hop">
+
+                </div>
+
+                <div class="banner-slide" data-titulo="ROCK">
+
+                    <img src="~/imgs/rock-carrossel.png" alt="Rock">
+
+                </div>
+
+            </div>
+
+            <button type="button" class="banner-seta direita" aria-label="Próximo">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </button>
+
+        </div>
+
+        <p class="banner-titulo">SERTANEJO</p>
+
+    </section>
+
+    <!--! MÚSICAS RECOMENDADAS -->
+
+    <section class="musicas">
+
+        <h2 class="secao-titulo">
+            MÚSICAS <span>RECOMENDADAS</span>
+        </h2>
+
+        <div class="musicas-grid">
+
+            @foreach (var musica in Model.MusicasRecomendadas)
+            {
+                <div class="musica-item" data-id-musica="@musica.IdMusica">
+
+                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                    </a>
+
+                    <div class="musica-info">
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <strong>@musica.NomeMusica</strong>
+
+                        </a>
+
+                        <span>
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+
+                    <button type="button" aria-label="Mais opções">
+
+                        <i class="fa-solid fa-ellipsis"></i>
+
+                    </button>
+
+                    <div class="menu-opcoes">
+
+                        <button type="button" class="item-opcao btn-encaminhar">
+                            <i class="fa-solid fa-share"></i>
+                            <span>Encaminhar</span>
+                        </button>
+
+                        <button type="button" class="item-opcao btn-ver-playlists">
+                            <i class="fa-solid fa-list-ul"></i>
+                            <span>Adicionar a Playlist</span>
+                        </button>
+
+                        <div class="lista-playlists-box">
+                            @foreach (var p in playlists)
+                            {
+                                var capa = string.IsNullOrEmpty(p.ImagemPlaylist)
+                                    ? Url.Content("~/imgs/playlist-padrao.png")
+                                    : Url.Content("~/" + p.ImagemPlaylist.TrimStart('~', '/'));
+
+                                <div class="playlist-linha" data-id-playlist="@p.IdPlaylist">
+                                    <img src="@capa" alt="@p.NomePlaylist" class="capa-playlist-opcao">
+                                    <span>@p.NomePlaylist</span>
+                                    <button type="button" class="btn-add-playlist" title="Adicionar">
+                                        <i class="fa-solid fa-circle-plus"></i>
+                                    </button>
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+    <!--! NOVIDADES DA SEMANA -->
+
+    <section class="novidades">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    NOVIDADES <span>DA SEMANA</span>
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="cards-carrossel carrossel-lista">
+
+                @foreach (var musica in Model.NovidadesSemana)
+                {
+                    <div class="card-capa">
+
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+
+                            <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+
+                            <p class="card-nome">
+                                @musica.NomeMusica
+                            </p>
+
+                        </a>
+
+                        <span class="card-sub">
+
+                            @for (int i = 0; i < musica.Artistas.Count; i++)
+                            {
+                                var artista = musica.Artistas[i];
+
+                                <a asp-controller="Artista" asp-action="Index"
+                                   asp-route-id="@artista.IdArtista">@artista.Nome</a>
+
+                                @if (i < musica.Artistas.Count - 1)
+                                {
+                                    <text>, </text>
+                                }
+                            }
+
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--! ARTISTAS -->
+
+    <section class="artistas">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    ARTISTAS
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="artistas-carrossel carrossel-lista">
+
+                @foreach (var artista in Model.Artistas)
+                {
+                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@artista.IdArtista">
+
+                        <div class="artista-item">
+
+                            <img src="@Url.Content("~/" + artista.ImagemArtista.TrimStart('/'))" alt="@artista.Nome">
+
+                            <p>@artista.Nome</p>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--! ESTAÇÕES -->
+
+    <section class="estacoes">
+
+        <div class="carrossel">
+
+            <div class="carrossel-cabecalho">
+
+                <h2 class="secao-titulo">
+                    ESTAÇÕES
+                </h2>
+
+                <div class="carrossel-controles" hidden>
+
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="cards-carrossel carrossel-lista">
+
+                @foreach (var estacao in Model.Estacoes)
+                {
+                    <a asp-controller="Estacoes" asp-action="Index" asp-route-id="@estacao.IdEstacao">
+
+                        <div class="card-capa">
+
+                            <img src="@Url.Content("~/" + estacao.ImagemEstacao.TrimStart('/'))" alt="@estacao.NomeEstacao">
+
+                            <p class="card-nome">
+                                @estacao.NomeEstacao
+                            </p>
+
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+<partial name="_Player" />
+
+@section Scripts {
+    <script src="~/js/home.js" asp-append-version="true"></script>
+    <script src="~/js/carrossel.js" asp-append-version="true"></script>
+    <script src="~/js/opcoes-musica.js" asp-append-version="true"></script>
 }

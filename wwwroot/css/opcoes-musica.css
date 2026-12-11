@@ -1,0 +1,94 @@
+.menu-opcoes {
+    display: none;
+    position: fixed;
+    width: 210px;
+
+    background: color-mix(in srgb, var(--azul-escuro) 50%, var(--fundo-escuro));
+    border: 1px solid var(--borda-brilho);
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.menu-opcoes.aberto {
+    display: block;
+}
+
+.item-opcao {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+
+    border: none;
+    background: transparent;
+    color: var(--texto-principal);
+    font-family: inherit;
+    font-size: 0.85em;
+    text-align: left;
+    cursor: pointer;
+}
+
+.item-opcao:hover {
+    background-color: var(--fundo-card-hover);
+}
+
+.item-opcao i {
+    color: var(--texto-suave);
+}
+
+.lista-playlists-box {
+    display: none;
+    max-height: 150px;
+    overflow-y: auto;
+    border-top: 1px solid var(--borda-card);
+    background: color-mix(in srgb, var(--fundo-escuro) 85%, var(--azul-escuro));
+}
+
+.lista-playlists-box.aberto {
+    display: block;
+}
+
+.playlist-linha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+}
+
+.playlist-linha:hover {
+    background-color: var(--fundo-card);
+}
+
+.capa-playlist-opcao {
+    display: block !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px;
+    border-radius: 5px !important;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.playlist-linha span {
+    flex: 1;
+    font-size: 0.8em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-add-playlist {
+    border: none;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-add-playlist:hover,
+.btn-add-playlist.adicionado {
+    color: var(--vermelho);
+}
