@@ -75,20 +75,22 @@
 
                 <div class="infos-icones">
 
-                    <button type="button"
-                            class="btn-play-principal"
-                            data-audio="@Url.Content("~/" + Model.ArquivoMusica.TrimStart('/'))"
-                            data-titulo="@Model.NomeMusica"
-                            data-artista="@nomesArtistas"
-                            data-capa="@Url.Content("~/" + Model.ImagemMusica.TrimStart('/'))"
-                            title="Reproduzir">
-
-                        <i class="fa-solid fa-play"></i>
-
-                    </button>
-
                     @if (User.IsInRole("Ouvinte"))
                     {
+                        <button type="button"
+                                class="btn-play-principal"
+                                data-id="@Model.IdMusica"
+                                data-audio="@(string.IsNullOrWhiteSpace(Model.ArquivoMusica) ? "" : Url.Content("~/" + Model.ArquivoMusica.TrimStart('/')))"
+                                data-titulo="@Model.NomeMusica"
+                                data-artista="@nomesArtistas"
+                                data-capa="@Url.Content("~/" + Model.ImagemMusica.TrimStart('/'))"
+                                title="Reproduzir"
+                                disabled="@string.IsNullOrWhiteSpace(Model.ArquivoMusica)">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
                         @Html.AntiForgeryToken()
 
                         <button type="button"
@@ -124,6 +126,26 @@
                 </div>
 
             </div>
+
+        </div>
+
+        <!--! FILA DE REPRODUÇÃO -->
+
+        <div id="fila-recomendacoes" hidden>
+
+            @foreach (var musica in Model.Recomendacoes)
+            {
+                if (!string.IsNullOrWhiteSpace(musica.ArquivoMusica))
+                {
+                    <div class="musica-fila"
+                         data-id="@musica.IdMusica"
+                         data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))"
+                         data-titulo="@musica.NomeMusica"
+                         data-artista="@musica.NomesArtistas"
+                         data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
+                    </div>
+                }
+            }
 
         </div>
 

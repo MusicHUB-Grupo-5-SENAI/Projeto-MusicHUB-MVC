@@ -1,4 +1,5 @@
 /* ===== CONTAINER DE MUSICA ===== */
+
 .caixas-conteudo {
     display: flex;
     flex-direction: column;
@@ -52,6 +53,7 @@
 }
 
 /* bolinha antes de cada item, menos o primeiro */
+
 .detalhes span + span::before {
     content: "";
     display: inline-block;
@@ -83,7 +85,41 @@
     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
+/* ===== BOTOES DE REPRODUCAO ===== */
+
+.btn-play-album,
+.btn-aleatorio-album,
+.btn-play-faixa {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-play-album,
+.btn-aleatorio-album {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-play-album:disabled,
+.btn-aleatorio-album:disabled,
+.btn-play-faixa:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-play-album:disabled i,
+.btn-aleatorio-album:disabled i {
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
 /* ===== CONTAINER LISTA MUSICAS ===== */
+
 .recomendacoes {
     padding: 16px;
     border-radius: 20px;
@@ -143,6 +179,34 @@
     color: rgba(204, 204, 204, 0.8);
 }
 
+.btn-play-faixa {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 36px;
+    text-align: left;
+}
+
+.btn-play-faixa i {
+    display: none;
+}
+
+.musica-linha:hover .btn-play-faixa:not(:disabled) span,
+.btn-play-faixa:focus-visible span,
+.btn-play-faixa.reproduzindo span {
+    display: none;
+}
+
+.musica-linha:hover .btn-play-faixa:not(:disabled) i,
+.btn-play-faixa:focus-visible i,
+.btn-play-faixa.reproduzindo i {
+    display: inline-block;
+}
+
+.musica-linha.faixa-atual .musica-textos strong {
+    color: var(--vermelho);
+}
+
 .musica-textos {
     display: flex;
     flex-direction: column;
@@ -181,7 +245,7 @@
     text-align: right;
 }
 
-/* ===== SEÇÃO DE RELACIONADOS ===== */
+/* ===== SECAO DE RELACIONADOS ===== */
 
 .relacionados {
     margin-top: 50px;
@@ -191,7 +255,7 @@
     font-size: 22px;
     font-weight: 500;
     letter-spacing: 0.5px;
-    margin-bottom: 24px; 
+    margin-bottom: 24px;
 }
 
 .secao-titulo span {
@@ -199,42 +263,42 @@
 }
 
 .cards-carrossel {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
 }
 
 .card-capa {
-  text-align: center;
-  padding: 6px;
-  border-radius: 8px;
-  cursor: pointer;
+    text-align: center;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 .card-capa:hover {
-    background: var(--fundo-card-hover); 
+    background: var(--fundo-card-hover);
 }
 
 .card-capa img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 16px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
 }
 
 .card-nome {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 500;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .card-sub {
-  display: block;
-  font-size: 10px;
-  color: var(--texto-suave);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    display: block;
+    font-size: 10px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .musica-textos span:hover,

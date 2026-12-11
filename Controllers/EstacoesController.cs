@@ -45,6 +45,7 @@ public class EstacoesController : Controller
                 .ToListAsync();
         }
 
+
         // Estação por gênero musical
 
         if (generoId.HasValue)
@@ -68,8 +69,11 @@ public class EstacoesController : Controller
             var vmGenero = new EstacaoViewModel
             {
                 Nome = $"Estação {genero.Nome}",
+
                 Imagem = $"{genero.Nome}.png",
+
                 TotalMusicas = musicasGenero.Count,
+
                 DuracaoTotal = DuracaoHelper.Total(totalSegundosGenero),
 
                 Musicas = musicasGenero
@@ -94,7 +98,13 @@ public class EstacoesController : Controller
                             ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
                             : "Artista desconhecido",
 
-                        Duracao = DuracaoHelper.Musica(m.DuracaoSegundos)
+                        Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
+
+                        ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+
+                        ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                            ? "imgs/musica-padrao.png"
+                            : m.ImagemMusica
 
                     })
                     .ToList()
@@ -167,7 +177,13 @@ public class EstacoesController : Controller
                         ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
                         : "Artista desconhecido",
 
-                    Duracao = DuracaoHelper.Musica(m.DuracaoSegundos)
+                    Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
+
+                    ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+
+                    ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                        ? "imgs/musica-padrao.png"
+                        : m.ImagemMusica
 
                 })
                 .ToList()
@@ -180,8 +196,6 @@ public class EstacoesController : Controller
     // =====================================
     // CADASTRAR ESTAÇÃO - GET
     // =====================================
-
-    // GET: /Estacoes/Cadastrar
 
     [Authorize(Roles = "Administrador")]
     [HttpGet]
@@ -198,8 +212,6 @@ public class EstacoesController : Controller
     // =====================================
     // CADASTRAR ESTAÇÃO - POST
     // =====================================
-
-    // POST: /Estacoes/Cadastrar
 
     [Authorize(Roles = "Administrador")]
     [HttpPost]

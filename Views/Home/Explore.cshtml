@@ -48,17 +48,47 @@
                 <p class="secao-vazia">Nenhuma música disponível no momento.</p>
             }
 
-            <div class="cards-carrossel carrossel-lista">
+            <div class="cards-carrossel carrossel-lista"
+                 id="musicas-em-alta">
 
                 @foreach (var musica in Model.MusicasEmAlta)
                 {
-                    <div class="card-capa">
+                    <div class="card-capa item-player"
+                         data-id="@musica.IdMusica"
+                         data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
+                         data-titulo="@musica.NomeMusica"
+                         data-artista="@musica.NomesArtistas"
+                         data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
-                        <a asp-controller="Musica" asp-action="Index"
+                        <div class="capa-player">
+
+                            <a asp-controller="Musica"
+                               asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
+
+                                <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                                     alt="@musica.NomeMusica">
+
+                            </a>
+
+                            @if (User.IsInRole("Ouvinte"))
+                            {
+                                <button type="button"
+                                        class="btn-play-item btn-play-card"
+                                        title="Reproduzir @musica.NomeMusica"
+                                        aria-label="Reproduzir @musica.NomeMusica"
+                                        disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
+
+                                    <i class="fa-solid fa-play"></i>
+
+                                </button>
+                            }
+
+                        </div>
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
                            asp-route-id="@musica.IdMusica">
-
-                            <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
-                                 alt="@musica.NomeMusica">
 
                             <p class="card-nome">@musica.NomeMusica</p>
 
@@ -70,7 +100,8 @@
                             {
                                 var artista = musica.Artistas[i];
 
-                                <a asp-controller="Artista" asp-action="Index"
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
                                    asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                 @if (i < musica.Artistas.Count - 1)
@@ -269,4 +300,5 @@
 
 @section Scripts {
     <script src="~/js/carrossel.js" asp-append-version="true"></script>
+    <script src="~/js/player-listas.js" asp-append-version="true"></script>
 }

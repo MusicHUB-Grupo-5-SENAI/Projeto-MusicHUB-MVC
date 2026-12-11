@@ -1,317 +1,86 @@
 /* ===== BANNER / CARROSSEL ===== */
+
 .banner {
-  text-align: center;
-  margin-bottom: 40px;
+    text-align: center;
+    margin-bottom: 40px;
 }
 
-.banner-chamada { 
-  text-align: left;
-  font-size: 28px; 
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-bottom: 20px; 
+.banner-chamada {
+    text-align: left;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
 }
 
-.banner-chamada span { 
-  color: var(--vermelho); 
+.banner-chamada span {
+    color: var(--vermelho);
 }
 
 .banner-carrossel {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 260px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 260px;
 }
 
 .banner-slides {
-  position: relative;
-  width: 79%;
-  height: 100%;
+    position: relative;
+    width: 79%;
+    height: 100%;
 }
 
 .banner-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.4s ease-in-out;
-  border-radius: 50px;
-  overflow: hidden;
-  box-shadow: 0 4px 10px var(--vermelho);
-  cursor: pointer;
-  pointer-events: none; 
-  z-index: 1;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--vermelho);
+    cursor: default;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .banner-lateral {
-  position: absolute;
-  background: #21262a;
-  border-radius: 50px;
-  box-shadow: 0 4px 10px var(--vermelho);
-}
-
-.banner-lateral.externo-esq {
-  left: 0;
-  width: 66%;
-  top: 15%;
-  bottom: 15%;
-}
-
-.banner-lateral.externo-dir {
-  right: 0;
-  width: 66%;
-  top: 15%;
-  bottom: 15%;
-}
-
-.banner-lateral.interno-esq {
-  left: 4.5%;
-  width: 69%;
-  top: 6%;
-  bottom: 6%;
-}
-
-.banner-lateral.interno-dir {
-  right: 3.3%;
-  width: 69%;
-  top: 6%;
-  bottom: 6%;
-}
-
-.banner-slide.ativo { 
-  opacity: 1; 
-  pointer-events: auto;
-  z-index: 2;
-}
-
-.banner-slide a {
-  display: block;
-  width: 100%;
-  height: 100%;
-  text-decoration: none;
-}
-
-.banner-slide img { 
-  width: 100%; 
-  height: 100%; 
-  object-fit: cover; 
-}
-
-.banner-seta {
-  position: absolute;
-  top: 50%;
-  z-index: 3;       
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--fundo-escuro);
-  font-size: 20px;
-  color: var(--vermelho);
-}
-
-.banner-seta.esquerda { left: 10.5%; }
-.banner-seta.direita  { left: 89.5%; }
-
-.banner-titulo {
-  text-align: center;
-  color: var(--vermelho);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin-top: 14px;
-}
-
-/* ===== SEÇÕES ===== */
-.secao-titulo {
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  margin: 32px 0 16px 0;
-}
-
-.secao-titulo span { 
-  color: var(--vermelho); 
-}
-
-/* MÚSICAS RECOMENDADAS */
-.musicas-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px 20px;
-}
-
-.musica-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
-  transition: background 0.2s;
-  cursor: pointer;
-}
-
-.musica-item:hover { 
-  background: var(--fundo-card-hover); 
-}
-
-.musica-item img {
-  width: 42px;
-  height: 42px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.musica-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.musica-info strong { 
-  font-size: 13px; 
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.musica-info span { 
-  font-size: 11px; 
-  color: var(--texto-suave); 
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* NOVIDADES & ESTAÇÕES CARROSSEL */
-.cards-carrossel {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.card-capa {
-  text-align: center;
-  padding: 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  width: 80%;
-  justify-self: center;  
-}
-
-.card-capa:hover {
-    background: var(--fundo-card-hover); 
-}
-
-.card-capa img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-.card-nome {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.card-sub {
-  display: block;
-  font-size: 10px;
-  color: var(--texto-suave);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ARTISTAS */
-.artistas-carrossel {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  text-align: center;
-}
-
-.artista-item {
-  padding: 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  width: 80%;
-  justify-self: center;
-}
-
-.artista-item:hover {
-    background: var(--fundo-card-hover); 
-}
-
-.artista-item img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid var(--vermelho);
-    box-shadow: 0 4px 25px var(--vermelho);
-}
-
-.artista-item p {
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.artista-item:hover p {
-  text-decoration: underline;
-}
-
-.musica-info span:hover,
-.card-sub:hover,
-.player-artista:hover,
-.fila-info span:hover {
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* linha vermelha separando as seções */
-.musicas::before,
-.novidades::before,
-.artistas::before,
-.estacoes::before {
-  content: "";
-  display: block;
-  width: 68%;
-  height: 1px;
-  margin: 0 auto;
-  background: var(--vermelho);
-}
-
-.musicas,
-.novidades,
-.artistas,
-.estacoes {
-  margin-top: 40px;
-}
-
-/* ===== AJUSTES DO BANNER ===== */
-
-.banner-lateral {
+    position: absolute;
+    background: #21262a;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px var(--vermelho);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     transition: background-image 0.4s ease;
 }
 
-.banner-slide img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.banner-lateral.externo-esq {
+    left: 0;
+    width: 66%;
+    top: 15%;
+    bottom: 15%;
+}
+
+.banner-lateral.externo-dir {
+    right: 0;
+    width: 66%;
+    top: 15%;
+    bottom: 15%;
+}
+
+.banner-lateral.interno-esq {
+    left: 4.5%;
+    width: 69%;
+    top: 6%;
+    bottom: 6%;
+}
+
+.banner-lateral.interno-dir {
+    right: 4.5%;
+    width: 69%;
+    top: 6%;
+    bottom: 6%;
 }
 
 .banner-lateral.externo-esq,
@@ -324,18 +93,335 @@
     filter: brightness(0.7);
 }
 
-.banner-lateral.interno-esq {
-    left: 4.5%;
+.banner-slide.ativo {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
 }
 
-.banner-lateral.interno-dir {
-    right: 4.5%;
+.banner-slide a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+}
+
+.banner-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-seta {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--fundo-escuro);
+    font-size: 20px;
+    color: var(--vermelho);
+}
+
+.banner-seta.esquerda {
+    left: 10.5%;
+}
+
+.banner-seta.direita {
+    left: 89.5%;
 }
 
 .banner-seta:hover {
     background: var(--fundo-card-hover);
 }
 
-.banner-slide {
-    cursor: default;
+.banner-titulo {
+    text-align: center;
+    color: var(--vermelho);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 14px;
+}
+
+/* ===== SEÇÕES ===== */
+
+.secao-titulo {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 32px 0 16px 0;
+}
+
+.secao-titulo span {
+    color: var(--vermelho);
+}
+
+/* ===== MÚSICAS RECOMENDADAS ===== */
+
+.musicas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 20px;
+}
+
+.musica-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.2s;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.musica-item:hover {
+    background: var(--fundo-card-hover);
+}
+
+.musica-item img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.musica-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.musica-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.musica-info span {
+    font-size: 11px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== NOVIDADES E ESTAÇÕES ===== */
+
+.cards-carrossel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card-capa {
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 80%;
+    justify-self: center;
+}
+
+.card-capa:hover {
+    background: var(--fundo-card-hover);
+}
+
+.card-capa img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.card-nome {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.card-sub {
+    display: block;
+    font-size: 10px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== ARTISTAS ===== */
+
+.artistas-carrossel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    text-align: center;
+}
+
+.artista-item {
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 80%;
+    justify-self: center;
+}
+
+.artista-item:hover {
+    background: var(--fundo-card-hover);
+}
+
+.artista-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--vermelho);
+    box-shadow: 0 4px 25px var(--vermelho);
+}
+
+.artista-item p {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.artista-item:hover p {
+    text-decoration: underline;
+}
+
+.musica-info span:hover,
+.card-sub:hover,
+.player-artista:hover,
+.fila-info span:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ===== SEPARADORES ===== */
+
+.musicas::before,
+.novidades::before,
+.artistas::before,
+.estacoes::before {
+    content: "";
+    display: block;
+    width: 68%;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--vermelho);
+}
+
+.musicas,
+.novidades,
+.artistas,
+.estacoes {
+    margin-top: 40px;
+}
+
+/* ===== INTEGRAÇÃO COM O PLAYER ===== */
+
+.capa-player {
+    position: relative;
+    width: 100%;
+}
+
+.capa-player > a {
+    display: block;
+}
+
+.capa-player img {
+    display: block;
+}
+
+.capa-player-pequena {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.btn-play-card {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Play sobre as capas pequenas */
+
+.capa-player-pequena .btn-play-card {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.65);
+    font-size: 16px;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Exibir Play ao passar o mouse */
+
+.item-player:hover .btn-play-card:not(:disabled),
+.btn-play-card:focus-visible,
+.btn-play-card.reproduzindo {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.btn-play-card:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+.btn-play-card:disabled {
+    display: none;
+}
+
+/* Destacar a música atual */
+
+.musica-item.item-atual .musica-info strong,
+.card-capa.item-atual .card-nome {
+    color: var(--vermelho);
+}
+
+.musica-item.item-atual {
+    background: var(--fundo-card-hover);
+    box-shadow: inset 2px 0 0 var(--vermelho);
+}
+
+/* Exibir os controles em telas touch */
+
+@media (hover: none) {
+    .btn-play-card:not(:disabled) {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
 }

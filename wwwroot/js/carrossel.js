@@ -1,17 +1,19 @@
-document.addEventListener("DOMContentLoaded", () => {
+function iniciarCarrosseis() {
 
     const carrosseis = document.querySelectorAll(".carrossel");
 
     carrosseis.forEach(carrossel => {
+
+        if (carrossel.dataset.iniciado === "true") return;
 
         const lista = carrossel.querySelector(".carrossel-lista");
         const controles = carrossel.querySelector(".carrossel-controles");
         const anterior = carrossel.querySelector(".carrossel-seta.anterior");
         const proximo = carrossel.querySelector(".carrossel-seta.proximo");
 
-        if (!lista || !controles || !anterior || !proximo) {
-            return;
-        }
+        if (!lista || !controles || !anterior || !proximo) return;
+
+        carrossel.dataset.iniciado = "true";
 
         function calcularLargura() {
 
@@ -25,7 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
         function atualizarSetas() {
 
             const totalCards = lista.children.length;
-            const limite = Math.max(0, lista.scrollWidth - lista.clientWidth);
+
+            const limite = Math.max(
+                0, lista.scrollWidth - lista.clientWidth
+            );
 
             const largura = calcularLargura();
 
@@ -44,9 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const largura = calcularLargura();
 
-            if (largura <= 0) {
-                return;
-            }
+            if (largura <= 0) return;
 
             const posicaoAtual = Math.round(
                 lista.scrollLeft / largura
@@ -71,18 +74,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         anterior.addEventListener("click", () => {
+
             moverCarrossel(-1);
         });
 
         proximo.addEventListener("click", () => {
+
             moverCarrossel(1);
         });
 
         lista.addEventListener("scroll", atualizarSetas);
-
-        window.addEventListener("resize", atualizarSetas);
-
-        window.addEventListener("load", atualizarSetas);
 
         const observador = new MutationObserver(() => {
 
@@ -101,8 +102,23 @@ document.addEventListener("DOMContentLoaded", () => {
             childList: true
         });
 
+        const observadorTamanho = new ResizeObserver(atualizarSetas);
+
+        observadorTamanho.observe(lista);
+
+        document.addEventListener("musichub:saida", () => {
+
+            observador.disconnect();
+
+            observadorTamanho.disconnect();
+
+        }, { once: true });
+
         atualizarSetas();
 
     });
+}
 
-});
+document.addEventListener("DOMContentLoaded", iniciarCarrosseis);
+
+document.addEventListener("musichub:navegacao", iniciarCarrosseis);

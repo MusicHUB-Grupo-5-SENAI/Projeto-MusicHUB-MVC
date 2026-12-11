@@ -5,7 +5,7 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-playlist.css">
+    <link rel="stylesheet" href="~/css/tela-playlist.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/playlist-modal.css">
 }
 
@@ -24,7 +24,8 @@
 
             <div class="capa">
 
-                <img src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))" alt="@Model.NomePlaylist">
+                <img src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))"
+                     alt="@Model.NomePlaylist">
 
             </div>
 
@@ -52,14 +53,38 @@
 
                 <div class="infos-icones">
 
-                    <button type="button" class="btn-icone-playlist" title="Editar playlist"
+                    <button type="button"
+                            class="btn-play-lista"
+                            data-lista="musicas-playlist"
+                            title="Reproduzir playlist"
+                            disabled="@(!Model.Musicas.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-aleatorio-lista"
+                            data-lista="musicas-playlist"
+                            title="Reproduzir em ordem aleatória"
+                            disabled="@(!Model.Musicas.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
+
+                        <i class="fa-solid fa-shuffle"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-icone-playlist"
+                            title="Editar playlist"
                             onclick="document.getElementById('modalEditar').showModal()">
 
                         <i class="fa-solid fa-pen"></i>
 
                     </button>
 
-                    <button type="button" class="btn-icone-playlist" title="Excluir playlist"
+                    <button type="button"
+                            class="btn-icone-playlist"
+                            title="Excluir playlist"
                             onclick="document.getElementById('modalExcluir').showModal()">
 
                         <i class="fa-solid fa-trash"></i>
@@ -93,7 +118,7 @@
 
             <hr>
 
-            <div class="musicas-recomendadas">
+            <div class="musicas-recomendadas" id="musicas-playlist">
 
                 @if (!Model.Musicas.Any())
                 {
@@ -105,20 +130,39 @@
 
                 @foreach (var musica in Model.Musicas)
                 {
-                    <div class="musica-linha" data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
+                    <div class="musica-linha item-player"
+                         data-id="@musica.IdMusica"
+                         data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
+                         data-titulo="@musica.NomeMusica"
+                         data-artista="@musica.NomesArtistas"
+                         data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
-                        <span class="numero">@musica.Numero</span>
+                        <button type="button"
+                                class="numero btn-play-item"
+                                title="Reproduzir @musica.NomeMusica"
+                                disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
 
-                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+                            <span>@musica.Numero</span>
 
-                            <img class="musica-capa" src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
+
+                            <img class="musica-capa"
+                                 src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
                                  alt="@musica.NomeMusica">
 
                         </a>
 
                         <div class="musica-textos">
 
-                            <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+                            <a asp-controller="Musica"
+                               asp-action="Index"
+                               asp-route-id="@musica.IdMusica">
 
                                 <strong>@musica.NomeMusica</strong>
 
@@ -128,7 +172,9 @@
 
                                 @for (int i = 0; i < musica.Artistas.Count; i++)
                                 {
-                                    <a asp-controller="Artista" asp-action="Index" asp-route-id="@musica.Artistas[i].IdArtista">
+                                    <a asp-controller="Artista"
+                                       asp-action="Index"
+                                       asp-route-id="@musica.Artistas[i].IdArtista">
 
                                         @musica.Artistas[i].Nome
 
@@ -146,15 +192,27 @@
 
                         <!-- REMOVER DA PLAYLIST -->
 
-                        <form asp-controller="Playlist" asp-action="RemoverMusica" method="post">
+                        <form asp-controller="Playlist"
+                              asp-action="RemoverMusica"
+                              method="post">
 
                             @Html.AntiForgeryToken()
 
-                            <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist">
+                            <input type="hidden"
+                                   name="idPlaylist"
+                                   value="@Model.IdPlaylist">
 
-                            <input type="hidden" name="idMusica" value="@musica.IdMusica">
+                            <input type="hidden"
+                                   name="idMusica"
+                                   value="@musica.IdMusica">
 
-                            <button type="submit" class="btn-remover" title="Remover da playlist">Remover</button>
+                            <button type="submit"
+                                    class="btn-remover"
+                                    title="Remover da playlist">
+
+                                Remover
+
+                            </button>
 
                         </form>
 
@@ -162,7 +220,8 @@
 
                         <button type="button"
                                 class="btn-favorito btn-icone-playlist @(musica.EhFavorita ? "favoritado" : "")"
-                                data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                data-id="@musica.IdMusica"
+                                data-url="@Url.Action("ToggleFavorito", "Musica")"
                                 data-parametro="idMusica"
                                 title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -211,15 +270,20 @@
             {
                 <div class="sugestao-item">
 
-                    <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+                    <a asp-controller="Musica"
+                       asp-action="Index"
+                       asp-route-id="@musica.IdMusica">
 
-                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))" alt="@musica.NomeMusica">
+                        <img src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                             alt="@musica.NomeMusica">
 
                     </a>
 
                     <div class="sugestao-info">
 
-                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
+                        <a asp-controller="Musica"
+                           asp-action="Index"
+                           asp-route-id="@musica.IdMusica">
 
                             <strong>@musica.NomeMusica</strong>
 
@@ -229,7 +293,9 @@
 
                             @for (int i = 0; i < musica.Artistas.Count; i++)
                             {
-                                <a asp-controller="Artista" asp-action="Index" asp-route-id="@musica.Artistas[i].IdArtista">
+                                <a asp-controller="Artista"
+                                   asp-action="Index"
+                                   asp-route-id="@musica.Artistas[i].IdArtista">
 
                                     @musica.Artistas[i].Nome
 
@@ -245,13 +311,19 @@
 
                     </div>
 
-                    <form asp-controller="Playlist" asp-action="AdicionarMusica" method="post">
+                    <form asp-controller="Playlist"
+                          asp-action="AdicionarMusica"
+                          method="post">
 
                         @Html.AntiForgeryToken()
 
-                        <input type="hidden" name="idPlaylist" value="@Model.IdPlaylist">
+                        <input type="hidden"
+                               name="idPlaylist"
+                               value="@Model.IdPlaylist">
 
-                        <input type="hidden" name="idMusica" value="@musica.IdMusica">
+                        <input type="hidden"
+                               name="idMusica"
+                               value="@musica.IdMusica">
 
                         <button type="submit" class="btn-adicionar">
                             Adicionar
@@ -274,22 +346,32 @@
 
             <h2>Editar <span class="letra-vermelha">playlist</span></h2>
 
-            <button type="button" class="btn-fechar" onclick="document.getElementById('modalEditar').close()">
+            <button type="button"
+                    class="btn-fechar"
+                    onclick="document.getElementById('modalEditar').close()">
+
                 <i class="fa-solid fa-xmark"></i>
+
             </button>
 
         </div>
 
-        <form asp-controller="Playlist" asp-action="Editar" asp-route-id="@Model.IdPlaylist" method="post"
+        <form asp-controller="Playlist"
+              asp-action="Editar"
+              asp-route-id="@Model.IdPlaylist"
+              method="post"
               enctype="multipart/form-data">
 
             @Html.AntiForgeryToken()
 
             <div class="area-foto-playlist">
 
-                <label for="foto" id="campo-foto" class="campo-foto-playlist">
+                <label for="foto"
+                       id="campo-foto"
+                       class="campo-foto-playlist">
 
-                    <img src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))" alt="Capa da playlist">
+                    <img src="@Url.Content("~/" + Model.ImagemPlaylist.TrimStart('/'))"
+                         alt="Capa da playlist">
 
                     <span class="editar-capa-playlist">
                         <i class="fa-solid fa-pen"></i>
@@ -297,7 +379,11 @@
 
                 </label>
 
-                <input type="file" id="foto" name="Imagem" class="input-foto-playlist" accept=".jpg,.jpeg,.png,.webp">
+                <input type="file"
+                       id="foto"
+                       name="Imagem"
+                       class="input-foto-playlist"
+                       accept=".jpg,.jpeg,.png,.webp">
 
                 <small>Alterar capa</small>
 
@@ -305,18 +391,27 @@
 
             <label for="nomePlaylist">Nome da playlist</label>
 
-            <input type="text" id="nomePlaylist" name="NomePlaylist" value="@Model.NomePlaylist" maxlength="100"
+            <input type="text"
+                   id="nomePlaylist"
+                   name="NomePlaylist"
+                   value="@Model.NomePlaylist"
+                   maxlength="100"
                    required>
 
             <label for="descricaoPlaylist">Descrição</label>
 
-            <textarea id="descricaoPlaylist" name="DescricaoPlaylist"
+            <textarea id="descricaoPlaylist"
+                      name="DescricaoPlaylist"
                       maxlength="200">@Model.DescricaoPlaylist</textarea>
 
             <div class="modal-acoes">
 
-                <button type="button" class="btn-cancelar" onclick="document.getElementById('modalEditar').close()">
+                <button type="button"
+                        class="btn-cancelar"
+                        onclick="document.getElementById('modalEditar').close()">
+
                     Cancelar
+
                 </button>
 
                 <button type="submit" class="btn-playlist">
@@ -337,7 +432,9 @@
 
             <h2>Excluir playlist</h2>
 
-            <button type="button" class="btn-fechar" onclick="document.getElementById('modalExcluir').close()">
+            <button type="button"
+                    class="btn-fechar"
+                    onclick="document.getElementById('modalExcluir').close()">
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -354,14 +451,21 @@
             Essa ação não poderá ser desfeita.
         </p>
 
-        <form asp-controller="Playlist" asp-action="Excluir" asp-route-id="@Model.IdPlaylist" method="post">
+        <form asp-controller="Playlist"
+              asp-action="Excluir"
+              asp-route-id="@Model.IdPlaylist"
+              method="post">
 
             @Html.AntiForgeryToken()
 
             <div class="modal-acoes">
 
-                <button type="button" class="btn-cancelar" onclick="document.getElementById('modalExcluir').close()">
+                <button type="button"
+                        class="btn-cancelar"
+                        onclick="document.getElementById('modalExcluir').close()">
+
                     Cancelar
+
                 </button>
 
                 <button type="submit" class="btn-playlist">
@@ -383,4 +487,5 @@
 @section Scripts {
     <script src="~/js/favoritos.js"></script>
     <script src="~/js/exibicao-foto-usuario.js"></script>
+    <script src="~/js/player-listas.js" asp-append-version="true"></script>
 }

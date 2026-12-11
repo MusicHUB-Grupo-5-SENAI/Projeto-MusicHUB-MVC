@@ -1,16 +1,15 @@
-document.addEventListener("DOMContentLoaded", () => {
-
-    // Notificações
+function iniciarHome() {
 
     const sino = document.querySelector(".sino");
 
-    if (sino) {
+    if (sino && sino.dataset.iniciado !== "true") {
+
+        sino.dataset.iniciado = "true";
+
         sino.addEventListener("click", () => {
             sino.classList.toggle("ativo");
         });
     }
-
-    // Carrossel principal
 
     const slides = document.querySelectorAll(".banner-slide");
 
@@ -25,14 +24,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const externoEsq = document.querySelector(".banner-lateral.externo-esq");
     const externoDir = document.querySelector(".banner-lateral.externo-dir");
 
-    if (!slides.length || !anterior || !proximo || !titulo) {
-        return;
-    }
+    if (!slides.length || !anterior || !proximo || !titulo) return;
+
+    if (anterior.dataset.iniciado === "true") return;
+
+    anterior.dataset.iniciado = "true";
 
     let indiceAtual = 0;
     let intervalo;
 
     function buscarIndice(indice) {
+
         return (indice % slides.length + slides.length) % slides.length;
     }
 
@@ -73,16 +75,22 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarCarrossel();
     }
 
-    // Reprodução automática
-
     function iniciarAutomatico() {
 
         clearInterval(intervalo);
 
-        intervalo = setInterval(avancar, 5000);
-    }
+        intervalo = setInterval(() => {
 
-    // Seta anterior
+            if (!slides[0].isConnected) {
+
+                clearInterval(intervalo);
+                return;
+            }
+
+            avancar();
+
+        }, 5000);
+    }
 
     anterior.addEventListener("click", () => {
 
@@ -91,21 +99,26 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarCarrossel();
 
         iniciarAutomatico();
-
     });
-
-    // Seta próxima
 
     proximo.addEventListener("click", () => {
 
         avancar();
 
         iniciarAutomatico();
-
     });
+
+    document.addEventListener("musichub:saida", () => {
+
+        clearInterval(intervalo);
+
+    }, { once: true });
 
     atualizarCarrossel();
 
     iniciarAutomatico();
+}
 
-});
+document.addEventListener("DOMContentLoaded", iniciarHome);
+
+document.addEventListener("musichub:navegacao", iniciarHome);

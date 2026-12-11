@@ -68,6 +68,7 @@
 }
 
 /* bolinha antes de cada item, menos o primeiro */
+
 .detalhes span + span::before {
     content: "";
     display: inline-block;
@@ -99,7 +100,41 @@
     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
+/* ===== BOTOES DE REPRODUCAO ===== */
+
+.btn-play-lista,
+.btn-aleatorio-lista,
+.btn-play-item {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-play-lista,
+.btn-aleatorio-lista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-play-lista:disabled,
+.btn-aleatorio-lista:disabled,
+.btn-play-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-play-lista:disabled i,
+.btn-aleatorio-lista:disabled i {
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+}
+
 /* ===== CONTAINER LISTA MUSICAS ===== */
+
 .recomendacoes {
     padding: 16px;
     border-radius: 20px;
@@ -157,6 +192,36 @@
 .numero {
     font-size: 30px;
     color: rgba(204, 204, 204, 0.8);
+}
+
+/* ===== PLAY INDIVIDUAL ===== */
+
+.btn-play-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 36px;
+    text-align: left;
+}
+
+.musica-linha .btn-play-item i {
+    display: none;
+}
+
+.musica-linha:hover .btn-play-item:not(:disabled) span,
+.btn-play-item:focus-visible span,
+.btn-play-item.reproduzindo span {
+    display: none;
+}
+
+.musica-linha:hover .btn-play-item:not(:disabled) i,
+.musica-linha .btn-play-item:focus-visible i,
+.musica-linha .btn-play-item.reproduzindo i {
+    display: inline-block;
+}
+
+.musica-linha.item-atual .musica-textos strong {
+    color: var(--vermelho);
 }
 
 .musica-textos {

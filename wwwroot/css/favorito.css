@@ -3,209 +3,209 @@
 /* ============================================ */
 
 /* ===== TITULOS ===== */
+
 .banner-chamada {
-  text-align: left;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
 }
 
 .banner-chamada span {
-  color: var(--vermelho);
+    color: var(--vermelho);
 }
 
 .titulo-secao {
-  text-align: left;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-bottom: 20px;
-  margin-top: 20px;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    margin-top: 20px;
 }
 
 .titulo-secao span {
-  color: var(--vermelho);
+    color: var(--vermelho);
 }
 
-/* ===== GRADES (mesma proporção da Home) ===== */
+/* ===== GRADES ===== */
+
 .playlist-grid,
 .artistas-grid,
 .musicas-grid,
 .albuns-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
 }
 
-/* ===== CARDS (mesmo tamanho e centralização da Home) ===== */
+/* ===== CARDS ===== */
+
 .playlist-item,
 .artista-item,
 .musica-item,
 .albun-item {
-  width: 80%;
-  justify-self: center;
-  padding: 8px;
-  border-radius: 8px;
-  text-align: center;
-  cursor: pointer;
-  transition: background 0.2s;
+    width: 80%;
+    justify-self: center;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
 .playlist-item:hover,
 .artista-item:hover,
 .musica-item:hover,
 .albun-item:hover {
-  background: var(--fundo-card-hover);
+    background: var(--fundo-card-hover);
 }
 
 /* ===== CAPAS ===== */
+
 .playlist-item img,
 .musica-item img,
 .albun-item img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 16px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
 }
 
 .artista-item img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid var(--vermelho);
-  box-shadow: 0 4px 25px var(--vermelho);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--vermelho);
+    box-shadow: 0 4px 25px var(--vermelho);
 }
 
-/* ===== TEXTOS (mesmos tamanhos da Home) ===== */
+/* ===== TEXTOS ===== */
+
 .playlist-info p,
 .musica-info strong,
 .albun-info strong {
-  display: block;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 500;
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .musica-info p,
 .albun-info p {
-  font-size: 10px;
-  color: var(--texto-suave);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    font-size: 10px;
+    color: var(--texto-suave);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .artista-item p {
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 500;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 /* ===== SUBLINHADO NOS NOMES ===== */
+
 .playlist-item:hover .playlist-info p,
 .artista-item:hover p {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .musica-info p:hover,
 .albun-info p:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 /* ===== ICONE DE FAVORITO ===== */
+
 .favorito-imagem {
-  position: relative;
+    position: relative;
 }
 
 .favorito-icone {
-  display: grid;
-  place-items: center;
-  position: absolute;
-
-  left: 90%;
-  bottom: 0%;
-
-  font-size: 30px;
-
-  height: 40px;
-  width: 40px;
-
-  box-shadow: 5px 5px 2px 3px rgba(0, 0, 0, 0.3);
-
-  background-color: var(--azul-escuro);
-  border-radius: 5px;
-
-  cursor: pointer;
-  transition: 0.2s;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 90%;
+    bottom: 0%;
+    font-size: 30px;
+    height: 40px;
+    width: 40px;
+    box-shadow: 5px 5px 2px 3px rgba(0, 0, 0, 0.3);
+    background-color: var(--azul-escuro);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 2;
 }
 
 .favorito-icone:hover {
-  transform: scale(1.1);
-  box-shadow: 0px 0px 10px 5px rgba(230, 57, 70, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0px 0px 10px 5px rgba(230, 57, 70, 0.4);
 }
 
 .favorito-icone-artista {
-  display: grid;
-  place-items: center;
-  position: absolute;
-
-  left: 80%;
-  bottom: 5%;
-
-  font-size: 30px;
-
-  height: 40px;
-  width: 40px;
-
-  box-shadow: 5px 5px 2px 3px rgba(0, 0, 0, 0.3);
-
-  background-color: var(--azul-escuro);
-  border-radius: 5px;
-
-  cursor: pointer;
-  transition: 0.2s;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 80%;
+    bottom: 5%;
+    font-size: 30px;
+    height: 40px;
+    width: 40px;
+    box-shadow: 5px 5px 2px 3px rgba(0, 0, 0, 0.3);
+    background-color: var(--azul-escuro);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 2;
 }
 
 .favorito-icone-artista:hover {
-  transform: scale(1.1);
-  box-shadow: 0px 0px 10px 5px rgba(230, 57, 70, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0px 0px 10px 5px rgba(230, 57, 70, 0.4);
 }
 
 .favorito-icone i,
 .favorito-icone-artista i {
-  font-weight: 900;
-  color: var(--vermelho);
-  opacity: 0.8;
-  transition: all 0.2s;
+    font-weight: 900;
+    color: var(--vermelho);
+    opacity: 0.8;
+    transition: all 0.2s;
 }
 
 .favorito-icone:hover i,
 .favorito-icone-artista:hover i {
-  opacity: 1;
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--vermelho) 80%, transparent));
 }
 
 /* ===== LINHA VERMELHA SEPARANDO AS SEÇÕES ===== */
+
 .artistas-favoritos::before,
 .musicas-favoritas::before,
 .albuns-favoritos::before {
-  content: "";
-  display: block;
-  width: 68%;
-  height: 1px;
-  margin: 0 auto;
-  background: var(--vermelho);
+    content: "";
+    display: block;
+    width: 68%;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--vermelho);
 }
 
 .artistas-favoritos,
 .musicas-favoritas,
 .albuns-favoritos {
-  margin-top: 40px;
+    margin-top: 40px;
 }
+
+/* ===== FAVORITOS ===== */
 
 .musicas-favoritas button.favorito-icone {
     border: none;
@@ -247,4 +247,71 @@ button.favorito-icone-artista {
 
 .secao-vazia[hidden] {
     display: none;
+}
+
+/* ===== INTEGRAÇÃO COM O PLAYER ===== */
+
+.musica-item .favorito-imagem > a {
+    display: block;
+}
+
+.musica-item .favorito-imagem img {
+    display: block;
+}
+
+.btn-play-card {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+/* EXIBIR PLAY AO PASSAR O MOUSE */
+
+.item-player:hover .btn-play-card:not(:disabled),
+.btn-play-card:focus-visible,
+.btn-play-card.reproduzindo {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.btn-play-card:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+.btn-play-card:disabled {
+    display: none;
+}
+
+/* DESTACAR MUSICA ATUAL */
+
+.musica-item.item-atual .musica-info strong {
+    color: var(--vermelho);
+}
+
+/* CONTROLES EM TELAS TOUCH */
+
+@media (hover: none) {
+    .btn-play-card:not(:disabled) {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
 }
