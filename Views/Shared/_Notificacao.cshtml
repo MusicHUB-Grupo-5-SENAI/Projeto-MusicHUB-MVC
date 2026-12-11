@@ -1,11 +1,14 @@
+
 @using Microsoft.EntityFrameworkCore
 @using Projeto_MusicHUB_MVC_1.Data
 @using Projeto_MusicHUB_MVC_1.ViewModels
+@inject AppDbContext _context
 
-@model NotificacaoViewModel
+@{
+    var playlists = _context.Playlist.ToList();
+}
 
 <link rel="stylesheet" href="~/css/notificacao.css">
-
 
 <div class="area-notificacao">
 
@@ -31,7 +34,8 @@
 
         <ul class="lista-notificacoes">
 
-            <li class="item-notificacao">
+            <!-- 1. Terapia -->
+            <li class="item-notificacao" data-id-musica="1">
                 <img src="~/imgs/musica-recomenda-Terapia.png" alt="Capa de Terapia">
 
                 <div class="info-notificacao">
@@ -42,44 +46,36 @@
                 <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
                     <i class="fa-solid fa-ellipsis"></i>
                 </button>
-            </li>
-            <li class="item-notificacao">
-                <img src="~/imgs/musica_recomenda-Vidinha_de_balada.png" alt="Capa de Vidinha de Balada">
 
-                <div class="info-notificacao">
-                    <h4>Vidinha de Balada</h4>
-                    <p>Henrique e Juliano</p>
+                <div class="menu-opcoes">
+                    <button type="button" class="item-opcao btn-encaminhar">
+                        <i class="fa-solid fa-share"></i>
+                        <span>Encaminhar</span>
+                    </button>
+
+                    <button type="button" class="item-opcao btn-ver-playlists">
+                        <i class="fa-solid fa-list-ul"></i>
+                        <span>Adicionar a Playlist</span>
+                    </button>
+
+                    <div class="lista-playlists-box">
+                        @foreach (var p in playlists)
+                        {
+                            var capa = string.IsNullOrEmpty(p.ImagemPlaylist)
+                                ? Url.Content("~/imgs/playlist-padrao.png")
+                                : Url.Content(p.ImagemPlaylist);
+
+                            <div class="playlist-linha" data-id-playlist="@p.IdPlaylist">
+                                <img src="@capa" alt="@p.NomePlaylist" class="capa-playlist-opcao">
+                                <span>@p.NomePlaylist</span>
+                                <button type="button" class="btn-add-playlist" title="Adicionar">
+                                    <i class="fa-solid fa-circle-plus"></i>
+                                </button>
+                            </div>
+                        }
+                    </div>
                 </div>
-
-                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
-                    <i class="fa-solid fa-ellipsis"></i>
-                </button>
             </li>
-            <li class="item-notificacao">
-                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="Capa de Te Esperando">
-
-                <div class="info-notificacao">
-                    <h4>Te Esperando</h4>
-                    <p>Luan Santana</p>
-                </div>
-
-                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
-                    <i class="fa-solid fa-ellipsis"></i>
-                </button>
-            </li>
-            <li class="item-notificacao">
-                <img src="~/imgs/musica_recomenda-Cupido.png" alt="Capa de Cupido">
-
-                <div class="info-notificacao">
-                    <h4>Cupido</h4>
-                    <p>Mc Hariel</p>
-                </div>
-
-                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
-                    <i class="fa-solid fa-ellipsis"></i>
-                </button>
-            </li>
-
         </ul>
 
     </div>
