@@ -1,4 +1,5 @@
 /* ===== BANNER / CARROSSEL ===== */
+
 .banner {
     text-align: center;
     margin-bottom: 40px;
@@ -130,6 +131,7 @@
 }
 
 /* ===== SEÇÕES ===== */
+
 .secao-titulo {
     font-size: 22px;
     font-weight: 500;
@@ -142,6 +144,7 @@
 }
 
 /* MÚSICAS RECOMENDADAS */
+
 .musicas-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -194,6 +197,7 @@
 }
 
 /* NOVIDADES & ESTAÇÕES CARROSSEL */
+
 .cards-carrossel {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -206,7 +210,7 @@
     cursor: pointer;
     width: 80%;
     padding: 8px;
-    justify-self: center;   
+    justify-self: center;
 }
 
 .card-capa:hover {
@@ -236,6 +240,7 @@
 }
 
 /* ARTISTAS */
+
 .artistas-carrossel {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -280,7 +285,8 @@
     cursor: pointer;
 }
 
-/* linha vermelha separando as seções */
+/* LINHA VERMELHA SEPARANDO AS SEÇÕES */
+
 .top-rankings::before,
 .estilos::before,
 .descobertas::before {
@@ -292,8 +298,78 @@
     background: var(--vermelho);
     margin-bottom: 20px;
 }
+
 .top-rankings,
 .estilos,
 .descobertas {
     margin-top: 40px;
+}
+
+/* ===== INTEGRAÇÃO COM O PLAYER ===== */
+
+.capa-player {
+    position: relative;
+    width: 100%;
+}
+
+.capa-player > a {
+    display: block;
+}
+
+.capa-player img {
+    display: block;
+}
+
+.btn-play-card {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(5px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.item-player:hover .btn-play-card:not(:disabled),
+.btn-play-card:focus-visible,
+.btn-play-card.reproduzindo {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.btn-play-card:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+.btn-play-card:disabled {
+    display: none;
+}
+
+/* DESTACAR MÚSICA ATUAL */
+
+.card-capa.item-atual .card-nome {
+    color: var(--vermelho);
+}
+
+/* CONTROLES EM TELAS TOUCH */
+
+@media (hover: none) {
+    .btn-play-card:not(:disabled) {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
 }

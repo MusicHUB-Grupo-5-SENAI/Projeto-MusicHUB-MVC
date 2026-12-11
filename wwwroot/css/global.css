@@ -646,3 +646,76 @@ button:hover {
     width: 32px;
     height: 32px;
 }
+
+/* ===== PLAYER DINÂMICO ===== */
+
+.fila-vazia {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 12px;
+    padding: 20px 8px;
+}
+
+.player-progresso input,
+.player-volume input {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.player-volume button {
+    font-size: 12px;
+}
+
+.player-progresso span {
+    min-width: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== ESTADOS DO PLAYER ===== */
+
+.player-controles button.ativo {
+    color: var(--texto-suave);
+    filter: drop-shadow(0 0 5px var(--texto-suave));
+}
+
+.player-controles button {
+    position: relative;
+}
+
+.player-controles button.repetir-musica::after {
+    content: "1";
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.fila-item.musica-atual {
+    background: var(--fundo-card-hover);
+    box-shadow: inset 2px 0 0 var(--vermelho);
+}
+
+.fila-item.musica-atual strong {
+    color: var(--vermelho);
+}
+
+.player-capa[src$="musica-padrao.png"] {
+    display: none;
+}
+
+.player-atual:has(.player-capa[src$="musica-padrao.png"])::before {
+    content: "\f001";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #0d1724;
+    border-radius: 12px;
+    color: var(--vermelho);
+    font-size: 65px;
+    margin-bottom: 12px;
+}

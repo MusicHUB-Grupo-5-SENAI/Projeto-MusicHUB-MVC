@@ -2,23 +2,83 @@
 <html lang="pt-br">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>MusicHUB - @ViewData["Title"]</title>
 
     <link rel="stylesheet" href="~/css/global.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
     <link rel="icon" href="~/favicon.ico" type="image/x-icon">
 
     @await RenderSectionAsync("Styles", required: false)
+
 </head>
 
 <body>
+
     <div class="layout">
+
         @RenderBody()
+
     </div>
-    @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/js/player.js" asp-append-version="true"></script>
+
+    @{
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+        var telaPlayer = User.IsInRole("Ouvinte") && (
+            (controller == "Home" &&
+                (action == "Index" ||
+                 action == "Explore" ||
+                 action == "Favorito"))
+            ||
+            (action == "Index" &&
+                (controller == "Musica" ||
+                 controller == "Album" ||
+                 controller == "Artista" ||
+                 controller == "Playlist" ||
+                 controller == "Estacoes"))
+        );
+    }
+
+    @if (telaPlayer)
+    {
+        if (IsSectionDefined("Scripts"))
+        {
+            IgnoreSection("Scripts");
+        }
+
+        <script src="~/js/home.js" asp-append-version="true"></script>
+
+        <script src="~/js/carrossel.js" asp-append-version="true"></script>
+
+        <script src="~/js/favoritos.js" asp-append-version="true"></script>
+
+        <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
+        <script src="~/js/album.js" asp-append-version="true"></script>
+
+        <script src="~/js/player-listas.js" asp-append-version="true"></script>
+
+        <script src="~/js/navegacao.js" asp-append-version="true"></script>
+    }
+    else
+    {
+        @await RenderSectionAsync("Scripts", required: false)
+    }
+
 </body>
 
 </html>

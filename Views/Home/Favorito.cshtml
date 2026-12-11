@@ -268,12 +268,17 @@
                 Você não possui músicas favoritas no momento.
             </p>
 
-            <div class="musicas-grid carrossel-lista">
+            <div class="musicas-grid carrossel-lista"
+                 id="musicas-favoritas">
 
                 @foreach (var musica in Model.MusicasFavoritas)
                 {
-                    <article class="musica-item"
-                             data-audio="@Url.Content("~/" + musica.ArquivoMusica.TrimStart('/'))">
+                    <article class="musica-item item-player"
+                             data-id="@musica.IdMusica"
+                             data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
+                             data-titulo="@musica.NomeMusica"
+                             data-artista="@musica.NomesArtistas"
+                             data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
                         <div class="favorito-imagem">
 
@@ -296,6 +301,16 @@
                                      alt="@musica.NomeMusica">
 
                             </a>
+
+                            <button type="button"
+                                    class="btn-play-item btn-play-card"
+                                    title="Reproduzir @musica.NomeMusica"
+                                    aria-label="Reproduzir @musica.NomeMusica"
+                                    disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
 
                         </div>
 
@@ -541,4 +556,5 @@
     <script src="~/js/favoritos.js" asp-append-version="true"></script>
     <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
     <script src="~/js/carrossel.js" asp-append-version="true"></script>
+    <script src="~/js/player-listas.js" asp-append-version="true"></script>
 }

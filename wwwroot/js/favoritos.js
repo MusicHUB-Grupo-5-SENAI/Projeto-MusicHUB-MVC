@@ -1,97 +1,113 @@
-const botoes = document.querySelectorAll(".btn-favorito");
+document.addEventListener("click", async evento => {
 
-botoes.forEach(botao => {
-    botao.addEventListener("click", async () => {
+    const botao = evento.target.closest(".btn-favorito");
 
-        const id = botao.dataset.id;
-        const url = botao.dataset.url;
-        const parametro = botao.dataset.parametro;
+    if (!botao || botao.disabled) return;
 
-        const token = document.querySelector(
-            'input[name="__RequestVerificationToken"]'
-        ).value;
+    const id = botao.dataset.id;
+    const url = botao.dataset.url;
+    const parametro = botao.dataset.parametro;
 
-        botao.disabled = true;
+    const token = document.querySelector(
+        'input[name="__RequestVerificationToken"]'
+    )?.value;
 
-        try {
-            const resposta = await fetch(url, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
-                    "RequestVerificationToken": token
-                },
-                body: new URLSearchParams({
-                    [parametro]: id
-                })
-            });
+    if (!token || !url || !parametro) return;
 
-            if (!resposta.ok) {
-                throw new Error("Erro ao alterar favorito");
+    botao.disabled = true;
+
+    try {
+
+        const resposta = await fetch(url, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "RequestVerificationToken": token
+            },
+
+            body: new URLSearchParams({
+                [parametro]: id
+            })
+        });
+
+        if (!resposta.ok) {
+
+            throw new Error("Erro ao alterar favorito");
+        }
+
+        const dados = await resposta.json();
+
+        botao.classList.toggle("favoritado", dados.favoritada);
+
+        if (botao.dataset.tipo === "artista") {
+
+            botao.textContent = dados.favoritada
+                ? "Inscrito"
+                : "Inscrever-se";
+
+            const totalInscritos = document.querySelector(
+                "#total-inscritos"
+            );
+
+            if (totalInscritos && botao.isConnected) {
+
+                totalInscritos.textContent =
+                    dados.totalInscritos + " Inscritos";
             }
 
-            const dados = await resposta.json();
+        } else {
 
-            botao.classList.toggle("favoritado", dados.favoritada);
+            const icone = botao.querySelector("i");
 
-            if (botao.dataset.tipo === "artista") {
+            if (icone) {
 
-                botao.textContent = dados.favoritada
-                    ? "Inscrito"
-                    : "Inscrever-se";
+                icone.classList.toggle("fa-solid", dados.favoritada);
 
-                const totalInscritos = document.querySelector("#total-inscritos");
-
-                if (totalInscritos) {
-                    totalInscritos.textContent = dados.totalInscritos + " Inscritos";
-                }
-
-            } else {
-
-                const icone = botao.querySelector("i");
-
-                if (icone) {
-                    icone.classList.toggle("fa-solid", dados.favoritada);
-                    icone.classList.toggle("fa-regular", !dados.favoritada);
-                }
-
-                botao.title = dados.favoritada
-                    ? "Remover dos favoritos"
-                    : "Adicionar aos favoritos";
+                icone.classList.toggle("fa-regular", !dados.favoritada);
             }
 
-            if (!dados.favoritada && botao.dataset.removerCard === "true") {
+            botao.title = dados.favoritada
+                ? "Remover dos favoritos"
+                : "Adicionar aos favoritos";
+        }
 
-                const secao = botao.closest("section");
+        if (!dados.favoritada &&
+            botao.dataset.removerCard === "true") {
 
-                const card = botao.closest(
+            const secao = botao.closest("section");
+
+            const card = botao.closest(
+                ".musica-item, .artista-item, .albun-item, .estacao-item"
+            );
+
+            card?.remove();
+
+            if (secao) {
+
+                const mensagem = secao.querySelector(".secao-vazia");
+
+                const itens = secao.querySelectorAll(
                     ".musica-item, .artista-item, .albun-item, .estacao-item"
                 );
 
-                card?.remove();
+                if (mensagem) {
 
-                if (secao) {
-
-                    const mensagem = secao.querySelector(".secao-vazia");
-
-                    const itens = secao.querySelectorAll(
-                        ".musica-item, .artista-item, .albun-item, .estacao-item"
-                    );
-
-                    if (mensagem) {
-                        mensagem.hidden = itens.length > 0;
-                    }
+                    mensagem.hidden = itens.length > 0;
                 }
             }
-
-        } catch (erro) {
-
-            console.error(erro);
-            alert("Não foi possível alterar o favorito.");
-
-        } finally {
-
-            botao.disabled = false;
-
         }
-    });
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert("Não foi possível alterar o favorito.");
+
+    } finally {
+
+        botao.disabled = false;
+    }
+
 });

@@ -47,6 +47,7 @@
     gap: 20px;
     font-size: 20px;
     white-space: nowrap;
+    flex-wrap: wrap;
 }
 
 .botao-inscrever {
@@ -57,6 +58,36 @@
     color: var(--texto-principal);
     font: inherit;
     font-size: 25px;
+}
+
+/* ---------- Reprodução ---------- */
+
+.btn-play-lista,
+.btn-aleatorio-lista {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--vermelho);
+    font-size: 30px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.2s;
+}
+
+.btn-play-lista:hover,
+.btn-aleatorio-lista:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6px var(--vermelho));
+}
+
+.btn-play-lista:disabled,
+.btn-aleatorio-lista:disabled,
+.btn-play-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
 }
 
 /* ---------- Títulos ---------- */
@@ -198,6 +229,40 @@
 .musica-numero {
     font-size: 30px;
     color: rgba(204, 204, 204, 0.8);
+}
+
+.btn-play-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 40px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-play-item i {
+    display: none;
+    font-size: 20px;
+    color: var(--vermelho);
+}
+
+.musica:hover .btn-play-item:not(:disabled) span,
+.btn-play-item:focus-visible span,
+.btn-play-item.reproduzindo span {
+    display: none;
+}
+
+.musica:hover .btn-play-item:not(:disabled) i,
+.btn-play-item:focus-visible i,
+.btn-play-item.reproduzindo i {
+    display: inline-block;
+}
+
+.musica.item-atual .musica-info strong {
+    color: var(--vermelho);
 }
 
 .musica-capa {

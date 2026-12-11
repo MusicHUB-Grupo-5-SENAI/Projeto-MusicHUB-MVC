@@ -32,6 +32,26 @@
 
                 @if (User.IsInRole("Ouvinte"))
                 {
+                    <button type="button"
+                            class="btn-play-lista"
+                            data-lista="musicas-artista"
+                            title="Reproduzir músicas do artista"
+                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="btn-aleatorio-lista"
+                            data-lista="musicas-artista"
+                            title="Reproduzir em ordem aleatória"
+                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
+
+                        <i class="fa-solid fa-shuffle"></i>
+
+                    </button>
+
                     <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")"
                             type="button"
                             data-id="@Model.IdArtista"
@@ -56,7 +76,7 @@
 
     <section class="destaques">
 
-        <!--! ÁLBUNS -->
+        <!-- ÁLBUNS -->
 
         <div class="carrossel">
 
@@ -140,19 +160,42 @@
 
         <hr>
 
-        <!--! MÚSICAS -->
+        <!-- MÚSICAS -->
 
         <h2 class="titulo-secao">
             Músicas <span>Principais</span>
         </h2>
 
-        <ol class="lista-musicas">
+        <ol class="lista-musicas" id="musicas-artista">
 
             @foreach (var musica in Model.MusicasPrincipais)
             {
-                <li class="musica">
+                <li class="musica item-player"
+                    data-id="@musica.IdMusica"
+                    data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
+                    data-titulo="@musica.NomeMusica"
+                    data-artista="@musica.NomesArtistas"
+                    data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
-                    <span class="musica-numero">@musica.Numero</span>
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <button type="button"
+                                class="musica-numero btn-play-item"
+                                title="Reproduzir @musica.NomeMusica"
+                                disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
+
+                            <span>@musica.Numero</span>
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
+                    }
+                    else
+                    {
+                        <span class="musica-numero">
+                            @musica.Numero
+                        </span>
+                    }
 
                     <img class="musica-capa"
                          src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
@@ -202,7 +245,9 @@
                         </button>
                     }
 
-                    <span class="musica-duracao">@musica.Duracao</span>
+                    <span class="musica-duracao">
+                        @musica.Duracao
+                    </span>
 
                 </li>
             }
@@ -227,4 +272,5 @@
 @section Scripts {
     <script src="~/js/favoritos.js" asp-append-version="true"></script>
     <script src="~/js/carrossel.js" asp-append-version="true"></script>
+    <script src="~/js/player-listas.js" asp-append-version="true"></script>
 }

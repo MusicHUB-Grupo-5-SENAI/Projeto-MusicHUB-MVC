@@ -84,9 +84,7 @@ public class EstacoesController : Controller
 
                 TotalMusicas = musicasGenero.Count,
 
-                DuracaoTotal = DuracaoHelper.Total(
-                    totalSegundosGenero
-                ),
+                DuracaoTotal = DuracaoHelper.Total(totalSegundosGenero),
 
                 Musicas = musicasGenero
                     .Select((m, i) => new MusicaLinhaViewModel
@@ -114,9 +112,13 @@ public class EstacoesController : Controller
                                 m.IdArtista.Select(a => a.Nome))
                             : "Artista desconhecido",
 
-                        Duracao = DuracaoHelper.Musica(
-                            m.DuracaoSegundos
-                        )
+                        Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
+
+                        ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+
+                        ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                            ? "imgs/musica-padrao.png"
+                            : m.ImagemMusica
 
                     }).ToList()
             };
@@ -204,9 +206,13 @@ public class EstacoesController : Controller
                             m.IdArtista.Select(a => a.Nome))
                         : "Artista desconhecido",
 
-                    Duracao = DuracaoHelper.Musica(
-                        m.DuracaoSegundos
-                    )
+                    Duracao = DuracaoHelper.Musica(m.DuracaoSegundos),
+
+                    ArquivoMusica = m.ArquivoMusica ?? string.Empty,
+
+                    ImagemMusica = string.IsNullOrEmpty(m.ImagemMusica)
+                        ? "imgs/musica-padrao.png"
+                        : m.ImagemMusica
 
                 }).ToList()
         };
