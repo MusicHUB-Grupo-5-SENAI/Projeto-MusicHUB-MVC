@@ -7,7 +7,8 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/formulario-usuario.css">
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/formulario-conteudo.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -16,8 +17,11 @@
 <main class="conteudo-listagem">
 
     <section class="cabecalho-pagina">
-        <h1>Cadastrar usuário</h1>
-        <p>Preencha as informações para cadastrar um novo usuário</p>
+
+        <h1>Cadastrar Usuário</h1>
+
+        <p>Preencha as informações para cadastrar um novo usuário.</p>
+
     </section>
 
     <section class="card-listagem">
@@ -25,19 +29,11 @@
         <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
               class="formulario-usuario">
 
-            <!-- FOTO -->
-            <div class="area-foto">
+            @Html.AntiForgeryToken()
 
-                <label for="foto" class="campo-foto" id="campo-foto">
-                    <i class="fa-solid fa-pencil"></i>
-                    <p>Adicionar foto</p>
-                    <span>Clique para selecionar uma imagem</span>
-                </label>
+            <!-- VALIDAÇÃO -->
 
-                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
-
-                <span asp-validation-for="Foto" class="mensagem-erro"></span>
-
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
             </div>
 
             @if (TempData["Sucesso"] != null)
@@ -47,76 +43,175 @@
                 </div>
             }
 
-            <!-- NOME -->
+
+            <!-- FOTO DO USUÁRIO -->
+
+            <div class="area-foto foto-circular">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+
+                    <i class="fa-solid fa-pencil"></i>
+
+                    <p>Adicionar foto do usuário</p>
+
+                    <span>Clique para selecionar uma imagem</span>
+
+                </label>
+
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+            </div>
+
+
+            <!-- NOME COMPLETO -->
+
             <div class="campo-formulario campo-nome">
 
                 <label asp-for="Nome">Nome completo</label>
-                <input asp-for="Nome" placeholder="Ex.: Luiz Gustavo...">
+
+                <input asp-for="Nome" maxlength="100" placeholder="Ex.: Luiz Gustavo">
+
                 <span asp-validation-for="Nome" class="mensagem-erro"></span>
 
             </div>
 
-            <!-- E-MAIL -->
-            <div class="campo-formulario campo-acesso">
-                <label asp-for="Email">E-mail</label>
-                <input asp-for="Email" type="email" placeholder="Ex.: email@email.com">
-                <span asp-validation-for="Email" class="mensagem-erro"></span>
-            </div>
-
-            <!-- SENHA -->
-            <div class="campo-formulario campo-acesso">
-                <label asp-for="Senha">Senha</label>
-                <input asp-for="Senha" type="password" placeholder="Informe a senha">
-                <span asp-validation-for="Senha" class="mensagem-erro"></span>
-            </div>
 
             <!-- TIPO DE USUÁRIO -->
+
             <div class="campo-formulario">
 
-                <label asp-for="TipoUsuario">Tipo de usuário</label>
+                <label id="titulo-tipo-usuario">
+                    Tipo de usuário
+                </label>
 
-                <select asp-for="TipoUsuario" id="tipo-usuario">
-                    <option value="">Selecione o tipo de usuário</option>
-                    <option value="Ouvinte">Ouvinte</option>
-                    <option value="Administrador">Administrador</option>
-                </select>
+                <div class="seletor-personalizado" id="seletor-tipo-usuario" role="group"
+                     aria-labelledby="titulo-tipo-usuario">
 
-                <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
+                    <button type="button" class="seletor-botao" aria-expanded="false"
+                            aria-controls="painel-tipo-usuario">
+
+                        <span id="texto-tipo-usuario">
+                            Selecione o tipo de usuário
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="seletor-painel" id="painel-tipo-usuario" hidden>
+
+                        <div class="seletor-opcoes">
+
+                            <label class="seletor-opcao">
+
+                                <input type="radio" name="TipoUsuario" value="Ouvinte" data-nome="Ouvinte"
+                                       checked="@(Model.TipoUsuario == "Ouvinte")">
+
+                                <span>Ouvinte</span>
+
+                            </label>
+
+                            <label class="seletor-opcao">
+
+                                <input type="radio" name="TipoUsuario" value="Administrador" data-nome="Administrador"
+                                       checked="@(Model.TipoUsuario == "Administrador")">
+
+                                <span>Administrador</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span asp-validation-for="TipoUsuario" class="mensagem-erro">
+                </span>
 
             </div>
 
+
+            <!-- E-MAIL -->
+
+            <div class="campo-formulario campo-acesso">
+
+                <label asp-for="Email">E-mail</label>
+
+                <input asp-for="Email" type="email" maxlength="150" placeholder="Ex.: email@email.com">
+
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+
+            <!-- SENHA -->
+
+            <div class="campo-formulario campo-acesso">
+
+                <label asp-for="Senha">Senha</label>
+
+                <input asp-for="Senha" type="password" autocomplete="new-password" placeholder="Informe a senha">
+
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
+
+            </div>
+
+
             <!-- CELULAR -->
+
             <div class="campo-formulario campo-ouvinte">
 
                 <label asp-for="Celular">Celular</label>
-                <input asp-for="Celular" type="tel" placeholder="Ex.: (11) 99999-9999">
+
+                <input asp-for="Celular" type="tel" maxlength="20" placeholder="Ex.: (11) 99999-9999">
+
                 <span asp-validation-for="Celular" class="mensagem-erro"></span>
 
             </div>
 
+
             <!-- DATA DE NASCIMENTO -->
+
             <div class="campo-formulario campo-ouvinte">
 
-                <label asp-for="DataNascimento">Data de nascimento</label>
+                <label asp-for="DataNascimento">
+                    Data de nascimento
+                </label>
+
                 <input asp-for="DataNascimento" type="date">
-                <span asp-validation-for="DataNascimento" class="mensagem-erro"></span>
+
+                <span asp-validation-for="DataNascimento" class="mensagem-erro">
+                </span>
 
             </div>
 
+
             <!-- NIF -->
+
             <div class="campo-formulario campo-administrador">
 
                 <label asp-for="NIF">NIF</label>
-                <input asp-for="NIF" placeholder="Informe o NIF">
+
+                <input asp-for="NIF" maxlength="20" placeholder="Informe o NIF">
+
                 <span asp-validation-for="NIF" class="mensagem-erro"></span>
 
             </div>
 
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
 
-            <!-- BOTÃO -->
+            <!-- BOTÃO CADASTRAR -->
+
             <div class="area-botao">
-                <button type="submit" class="botao-cadastrar">Cadastrar</button>
+
+                <button type="submit" class="botao-cadastrar">
+
+                    Cadastrar Usuário
+
+                </button>
+
             </div>
 
         </form>
@@ -128,7 +223,11 @@
 </main>
 
 @section Scripts {
-    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
-    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
-}
 
+    <script src="~/js/seletor-personalizado.js" asp-append-version="true"></script>
+
+    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
+
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+
+}

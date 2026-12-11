@@ -240,17 +240,26 @@ public class ArtistaController : Controller
 
         // Validar gênero selecionado
 
-        if (model.GeneroSelecionado.HasValue)
+        GeneroMusical? genero = null;
+
+        if (!model.GeneroSelecionado.HasValue)
         {
-            bool generoExiste = await _context.GeneroMusical
-                .AnyAsync(g =>
+            ModelState.AddModelError(
+                "GeneroSelecionado",
+                "Selecione um gênero musical."
+            );
+        }
+        else
+        {
+            genero = await _context.GeneroMusical
+                .FirstOrDefaultAsync(g =>
                     g.IdGeneroMusical == model.GeneroSelecionado.Value);
 
-            if (!generoExiste)
+            if (genero == null)
             {
                 ModelState.AddModelError(
                     "GeneroSelecionado",
-                    "O gênero selecionado é inválido."
+                    "O gênero musical selecionado é inválido."
                 );
             }
         }
@@ -310,16 +319,9 @@ public class ArtistaController : Controller
         };
 
 
-        // Associar gênero ao artista
+        // Associar apenas um gênero ao artista
 
-        var genero = await _context.GeneroMusical
-            .FirstOrDefaultAsync(g =>
-                g.IdGeneroMusical == model.GeneroSelecionado);
-
-        if (genero != null)
-        {
-            artista.IdGeneroMusical.Add(genero);
-        }
+        artista.IdGeneroMusical.Add(genero!);
 
 
         // Salvar no banco de dados

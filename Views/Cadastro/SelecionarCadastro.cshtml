@@ -4,7 +4,11 @@
 }
 
 @section Styles {
+
     <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+
+    <link rel="stylesheet" href="~/css/formulario-conteudo.css" asp-append-version="true">
+
 }
 
 <partial name="_Cabecalho" />
@@ -13,13 +17,18 @@
 <main class="conteudo-listagem">
 
     <section class="cabecalho-pagina">
+
         <h1>Cadastrar Conteúdo</h1>
+
         <p>Selecione o tipo de conteúdo que deseja cadastrar no MusicHUB.</p>
+
     </section>
 
     <section class="card-listagem">
 
         <form class="formulario-usuario">
+
+            <!-- TIPO DE CADASTRO -->
 
             <div class="campo-formulario">
 
@@ -28,11 +37,19 @@
                 </label>
 
                 <select id="tipo-cadastro" required>
-                    <option value="">Selecione uma opção</option>
+
+                    <option value="" disabled selected hidden>
+                        Selecione uma opção
+                    </option>
+
                     <option value="artista">Artista</option>
+
                     <option value="album">Álbum</option>
+
                     <option value="estacao">Estação</option>
+
                     <option value="musica">Música</option>
+
                 </select>
 
             </div>
@@ -46,5 +63,8 @@
 </main>
 
 @section Scripts {
-    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true">
+    </script>
+
 }

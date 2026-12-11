@@ -31,8 +31,13 @@ public class EstacoesController : Controller
     public async Task<IActionResult> Index(int? id, int? generoId)
     {
         var ouvinte = User.IsInRole("Ouvinte") &&
-            int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var idUsuario)
-            ? await _context.Ouvinte.FirstOrDefaultAsync(o => o.IdUsuario == idUsuario)
+            int.TryParse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                out var idUsuario
+            )
+            ? await _context.Ouvinte.FirstOrDefaultAsync(
+                o => o.IdUsuario == idUsuario
+            )
             : null;
 
         var musicasFavoritas = new List<int>();
@@ -45,13 +50,16 @@ public class EstacoesController : Controller
                 .ToListAsync();
         }
 
+
         // Estação por gênero musical
 
         if (generoId.HasValue)
         {
             var genero = await _context.GeneroMusical
                 .AsNoTracking()
-                .FirstOrDefaultAsync(g => g.IdGeneroMusical == generoId.Value);
+                .FirstOrDefaultAsync(
+                    g => g.IdGeneroMusical == generoId.Value
+                );
 
             if (genero == null)
                 return NotFound();
@@ -59,45 +67,58 @@ public class EstacoesController : Controller
             var musicasGenero = await _context.Musica
                 .AsNoTracking()
                 .Include(m => m.IdArtista)
-                .Where(m => m.IdGeneroMusical.Any(g => g.IdGeneroMusical == generoId.Value))
+                .Where(m => m.IdGeneroMusical.Any(
+                    g => g.IdGeneroMusical == generoId.Value
+                ))
                 .OrderBy(m => m.IdMusica)
                 .ToListAsync();
 
-            var totalSegundosGenero = musicasGenero.Sum(m => m.DuracaoSegundos);
+            var totalSegundosGenero = musicasGenero
+                .Sum(m => m.DuracaoSegundos);
 
             var vmGenero = new EstacaoViewModel
             {
                 Nome = $"Estação {genero.Nome}",
+
                 Imagem = $"{genero.Nome}.png",
+
                 TotalMusicas = musicasGenero.Count,
-                DuracaoTotal = DuracaoHelper.Total(totalSegundosGenero),
+
+                DuracaoTotal = DuracaoHelper.Total(
+                    totalSegundosGenero
+                ),
 
                 Musicas = musicasGenero
                     .Select((m, i) => new MusicaLinhaViewModel
                     {
                         IdMusica = m.IdMusica,
 
-                        EhFavorita = musicasFavoritas.Contains(m.IdMusica),
+                        EhFavorita = musicasFavoritas
+                            .Contains(m.IdMusica),
 
-                        ListaArtistas = m.IdArtista.Select(a => new ArtistaViewModel
-                        {
-                            IdArtista = a.IdArtista,
-                            Nome = a.Nome
+                        ListaArtistas = m.IdArtista
+                            .Select(a => new ArtistaViewModel
+                            {
+                                IdArtista = a.IdArtista,
 
-                        }).ToList(),
+                                Nome = a.Nome
+
+                            }).ToList(),
 
                         Numero = i + 1,
 
                         Nome = m.NomeMusica,
 
                         Artistas = m.IdArtista.Any()
-                            ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
+                            ? string.Join(", ",
+                                m.IdArtista.Select(a => a.Nome))
                             : "Artista desconhecido",
 
-                        Duracao = DuracaoHelper.Musica(m.DuracaoSegundos)
+                        Duracao = DuracaoHelper.Musica(
+                            m.DuracaoSegundos
+                        )
 
-                    })
-                    .ToList()
+                    }).ToList()
             };
 
             return View(vmGenero);
@@ -113,7 +134,9 @@ public class EstacoesController : Controller
             .AsQueryable();
 
         var estacao = id.HasValue
-            ? await query.FirstOrDefaultAsync(e => e.IdEstacao == id.Value)
+            ? await query.FirstOrDefaultAsync(
+                e => e.IdEstacao == id.Value
+            )
             : await query.FirstOrDefaultAsync();
 
         if (estacao == null)
@@ -123,19 +146,27 @@ public class EstacoesController : Controller
             .OrderBy(m => m.IdMusica)
             .ToList();
 
-        var totalSegundos = musicas.Sum(m => m.DuracaoSegundos);
+        var totalSegundos = musicas
+            .Sum(m => m.DuracaoSegundos);
 
-        var imagemLimpa = string.IsNullOrEmpty(estacao.ImagemEstacao)
+        var imagemLimpa = string.IsNullOrEmpty(
+            estacao.ImagemEstacao
+        )
             ? "estacao-padrao.png"
-            : estacao.ImagemEstacao.Replace("imgs/", "").TrimStart('/');
+            : estacao.ImagemEstacao
+                .Replace("imgs/", "")
+                .TrimStart('/');
 
         var vm = new EstacaoViewModel
         {
             IdEstacao = estacao.IdEstacao,
 
-            EhFavorita = ouvinte != null && await _context.Set<FavoritoEstacao>()
-                .AnyAsync(f => f.IdEstacao == estacao.IdEstacao &&
-                               f.IdOuvinte == ouvinte.IdOuvinte),
+            EhFavorita = ouvinte != null &&
+                await _context.Set<FavoritoEstacao>()
+                    .AnyAsync(f =>
+                        f.IdEstacao == estacao.IdEstacao &&
+                        f.IdOuvinte == ouvinte.IdOuvinte
+                    ),
 
             Nome = estacao.NomeEstacao,
 
@@ -143,34 +174,41 @@ public class EstacoesController : Controller
 
             TotalMusicas = musicas.Count,
 
-            DuracaoTotal = DuracaoHelper.Total(totalSegundos),
+            DuracaoTotal = DuracaoHelper.Total(
+                totalSegundos
+            ),
 
             Musicas = musicas
                 .Select((m, i) => new MusicaLinhaViewModel
                 {
                     IdMusica = m.IdMusica,
 
-                    EhFavorita = musicasFavoritas.Contains(m.IdMusica),
+                    EhFavorita = musicasFavoritas
+                        .Contains(m.IdMusica),
 
-                    ListaArtistas = m.IdArtista.Select(a => new ArtistaViewModel
-                    {
-                        IdArtista = a.IdArtista,
-                        Nome = a.Nome
+                    ListaArtistas = m.IdArtista
+                        .Select(a => new ArtistaViewModel
+                        {
+                            IdArtista = a.IdArtista,
 
-                    }).ToList(),
+                            Nome = a.Nome
+
+                        }).ToList(),
 
                     Numero = i + 1,
 
                     Nome = m.NomeMusica,
 
                     Artistas = m.IdArtista.Any()
-                        ? string.Join(", ", m.IdArtista.Select(a => a.Nome))
+                        ? string.Join(", ",
+                            m.IdArtista.Select(a => a.Nome))
                         : "Artista desconhecido",
 
-                    Duracao = DuracaoHelper.Musica(m.DuracaoSegundos)
+                    Duracao = DuracaoHelper.Musica(
+                        m.DuracaoSegundos
+                    )
 
-                })
-                .ToList()
+                }).ToList()
         };
 
         return View(vm);
@@ -180,8 +218,6 @@ public class EstacoesController : Controller
     // =====================================
     // CADASTRAR ESTAÇÃO - GET
     // =====================================
-
-    // GET: /Estacoes/Cadastrar
 
     [Authorize(Roles = "Administrador")]
     [HttpGet]
@@ -199,8 +235,6 @@ public class EstacoesController : Controller
     // CADASTRAR ESTAÇÃO - POST
     // =====================================
 
-    // POST: /Estacoes/Cadastrar
-
     [Authorize(Roles = "Administrador")]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -208,7 +242,9 @@ public class EstacoesController : Controller
         CadastrarEstacaoViewModel model)
     {
 
-        // Validar imagem
+        // =====================================
+        // VALIDAR IMAGEM
+        // =====================================
 
         if (model.Foto == null || model.Foto.Length == 0)
         {
@@ -240,26 +276,39 @@ public class EstacoesController : Controller
         }
 
 
-        // Validar gêneros selecionados
+        // =====================================
+        // VALIDAR GÊNEROS SELECIONADOS
+        // =====================================
 
-        if (model.GenerosSelecionados == null ||
-            !model.GenerosSelecionados.Any())
+        var idsGeneros = model.GenerosSelecionados?
+            .Distinct()
+            .ToList() ?? new List<int>();
+
+        var generos = new List<GeneroMusical>();
+
+        if (idsGeneros.Count == 0)
         {
             ModelState.AddModelError(
                 "GenerosSelecionados",
                 "Selecione pelo menos um gênero musical."
             );
         }
+        else if (idsGeneros.Count > 2)
+        {
+            ModelState.AddModelError(
+                "GenerosSelecionados",
+                "Selecione no máximo dois gêneros musicais."
+            );
+        }
         else
         {
-            var idsGeneros = model.GenerosSelecionados
-                .Distinct()
-                .ToList();
+            generos = await _context.GeneroMusical
+                .Where(g =>
+                    idsGeneros.Contains(g.IdGeneroMusical)
+                )
+                .ToListAsync();
 
-            var quantidadeGeneros = await _context.GeneroMusical
-                .CountAsync(g => idsGeneros.Contains(g.IdGeneroMusical));
-
-            if (quantidadeGeneros != idsGeneros.Count)
+            if (generos.Count != idsGeneros.Count)
             {
                 ModelState.AddModelError(
                     "GenerosSelecionados",
@@ -269,10 +318,17 @@ public class EstacoesController : Controller
         }
 
 
-        // Validar músicas selecionadas
+        // =====================================
+        // VALIDAR MÚSICAS SELECIONADAS
+        // =====================================
 
-        if (model.MusicasSelecionadas == null ||
-            !model.MusicasSelecionadas.Any())
+        var idsMusicas = model.MusicasSelecionadas?
+            .Distinct()
+            .ToList() ?? new List<int>();
+
+        var musicas = new List<Musica>();
+
+        if (idsMusicas.Count == 0)
         {
             ModelState.AddModelError(
                 "MusicasSelecionadas",
@@ -281,34 +337,61 @@ public class EstacoesController : Controller
         }
         else
         {
-            var idsMusicas = model.MusicasSelecionadas
-                .Distinct()
-                .ToList();
+            musicas = await _context.Musica
+                .Include(m => m.IdGeneroMusical)
+                .Where(m => idsMusicas.Contains(m.IdMusica))
+                .ToListAsync();
 
-            var quantidadeMusicas = await _context.Musica
-                .CountAsync(m => idsMusicas.Contains(m.IdMusica));
-
-            if (quantidadeMusicas != idsMusicas.Count)
+            if (musicas.Count != idsMusicas.Count)
             {
                 ModelState.AddModelError(
                     "MusicasSelecionadas",
                     "Uma ou mais músicas selecionadas são inválidas."
                 );
             }
+
+
+            // Verificar se todas as músicas pertencem
+            // a pelo menos um dos gêneros selecionados
+
+            if (idsGeneros.Count > 0)
+            {
+                var musicasInvalidas = musicas
+                    .Where(m => !m.IdGeneroMusical.Any(
+                        g => idsGeneros.Contains(g.IdGeneroMusical)
+                    ))
+                    .ToList();
+
+                if (musicasInvalidas.Any())
+                {
+                    ModelState.AddModelError(
+                        "MusicasSelecionadas",
+                        "Todas as músicas devem pertencer aos gêneros selecionados."
+                    );
+                }
+            }
         }
 
 
-        // Retornar ao formulário caso existam erros
+        // =====================================
+        // RETORNAR FORMULÁRIO COM ERROS
+        // =====================================
 
         if (!ModelState.IsValid)
         {
+            model.GenerosSelecionados = idsGeneros;
+
+            model.MusicasSelecionadas = idsMusicas;
+
             await CarregarDadosCadastro(model);
 
             return View(model);
         }
 
 
-        // Criar pasta de imagens
+        // =====================================
+        // CRIAR PASTA DE IMAGENS
+        // =====================================
 
         var pasta = Path.Combine(
             _environment.WebRootPath,
@@ -321,37 +404,29 @@ public class EstacoesController : Controller
 
         // Gerar nome único para a imagem
 
-        var extensaoArquivo = Path.GetExtension(model.Foto!.FileName)
-            .ToLowerInvariant();
+        var extensaoArquivo = Path.GetExtension(
+            model.Foto!.FileName
+        ).ToLowerInvariant();
 
-        var nomeArquivo = Guid.NewGuid().ToString() + extensaoArquivo;
+        var nomeArquivo =
+            Guid.NewGuid().ToString() + extensaoArquivo;
 
         var caminho = Path.Combine(pasta, nomeArquivo);
 
 
         // Salvar imagem
 
-        using (var stream = new FileStream(caminho, FileMode.Create))
+        using (var stream = new FileStream(
+            caminho,
+            FileMode.Create))
         {
             await model.Foto.CopyToAsync(stream);
         }
 
 
-        // Buscar gêneros selecionados
-
-        var generos = await _context.GeneroMusical
-            .Where(g => model.GenerosSelecionados.Contains(g.IdGeneroMusical))
-            .ToListAsync();
-
-
-        // Buscar músicas selecionadas
-
-        var musicas = await _context.Musica
-            .Where(m => model.MusicasSelecionadas.Contains(m.IdMusica))
-            .ToListAsync();
-
-
-        // Criar estação
+        // =====================================
+        // CRIAR ESTAÇÃO
+        // =====================================
 
         var estacao = new Estacao
         {
@@ -377,7 +452,9 @@ public class EstacoesController : Controller
         }
 
 
-        // Salvar no banco de dados
+        // =====================================
+        // SALVAR NO BANCO DE DADOS
+        // =====================================
 
         _context.Estacao.Add(estacao);
 
@@ -386,7 +463,8 @@ public class EstacoesController : Controller
 
         // Mensagem de sucesso
 
-        TempData["Sucesso"] = "Estação cadastrada com sucesso!";
+        TempData["Sucesso"] =
+            "Estação cadastrada com sucesso!";
 
 
         // Redirecionar para a estação cadastrada
@@ -412,6 +490,7 @@ public class EstacoesController : Controller
 
         model.MusicasDisponiveis = await _context.Musica
             .AsNoTracking()
+            .Include(m => m.IdGeneroMusical)
             .OrderBy(m => m.NomeMusica)
             .ToListAsync();
     }
@@ -446,17 +525,21 @@ public class EstacoesController : Controller
         }
 
         var favorito = await _context.Set<FavoritoEstacao>()
-            .FirstOrDefaultAsync(f => f.IdEstacao == idEstacao &&
-                                      f.IdOuvinte == ouvinte.IdOuvinte);
+            .FirstOrDefaultAsync(f =>
+                f.IdEstacao == idEstacao &&
+                f.IdOuvinte == ouvinte.IdOuvinte
+            );
 
         if (favorito == null)
         {
-            _context.Set<FavoritoEstacao>().Add(new FavoritoEstacao
-            {
-                IdEstacao = idEstacao,
+            _context.Set<FavoritoEstacao>().Add(
+                new FavoritoEstacao
+                {
+                    IdEstacao = idEstacao,
 
-                IdOuvinte = ouvinte.IdOuvinte
-            });
+                    IdOuvinte = ouvinte.IdOuvinte
+                }
+            );
         }
         else
         {

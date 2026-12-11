@@ -180,21 +180,6 @@ public class AlbumController : Controller
         return View(vm);
     }
 
-
-    // =====================================
-    // SELEÇÃO DE CADASTRO
-    // =====================================
-
-    // GET: /Album/SelecionarCadastro
-
-    [Authorize(Roles = "Administrador")]
-    [HttpGet]
-    public IActionResult SelecionarCadastro()
-    {
-        return View();
-    }
-
-
     // =====================================
     // CADASTRAR ÁLBUM - GET
     // =====================================

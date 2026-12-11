@@ -6,7 +6,8 @@
     bool exploreAtivo = controllerAtual == "Home" && actionAtual == "Explore";
 
     bool cadastrarConteudoAtivo =
-        (controllerAtual == "Album" && (actionAtual == "SelecionarCadastro" || actionAtual == "Cadastrar")) ||
+        (controllerAtual == "Cadastro" && actionAtual == "SelecionarCadastro") ||
+        (controllerAtual == "Album" && actionAtual == "Cadastrar") ||
         (controllerAtual == "Artista" && actionAtual == "Cadastrar") ||
         (controllerAtual == "Estacoes" && actionAtual == "Cadastrar") ||
         (controllerAtual == "Musica" && actionAtual == "Cadastrar");
@@ -63,7 +64,7 @@
 
         <!-- CADASTRAR CONTEÚDO -->
 
-        <a asp-controller="Album" asp-action="SelecionarCadastro" class="@(cadastrarConteudoAtivo ? "ativo" : "")"
+        <a asp-controller="Cadastro" asp-action="SelecionarCadastro" class="@(cadastrarConteudoAtivo ? "ativo" : "")"
            title="Cadastrar conteúdo">
 
             <img class="icone-gestao icone-musica" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar conteúdo">

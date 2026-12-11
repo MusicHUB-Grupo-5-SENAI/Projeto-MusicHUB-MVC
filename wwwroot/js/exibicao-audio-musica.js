@@ -1,5 +1,5 @@
-
 document.addEventListener("DOMContentLoaded", function () {
+
     const inputAudio = document.getElementById("arquivo-audio");
     const player = document.getElementById("pre-visualizacao-audio");
     const nomeArquivo = document.getElementById("nome-arquivo-audio");
@@ -11,125 +11,361 @@ document.addEventListener("DOMContentLoaded", function () {
     const tempoAtual = document.getElementById("tempo-atual-audio");
     const duracaoAudio = document.getElementById("duracao-audio");
 
+    const duracaoMinutos = document.getElementById("DuracaoMinutos");
+    const duracaoSegundos = document.getElementById("DuracaoSegundosParte");
+
+    const textoDuracao = document.getElementById("texto-duracao-musica");
+
     if (
         !inputAudio || !player || !nomeArquivo ||
-        !botaoPlay || !barraProgresso || !barraVolume
+        !botaoPlay || !barraProgresso || !barraVolume ||
+        !tempoAtual || !duracaoAudio ||
+        !duracaoMinutos || !duracaoSegundos || !textoDuracao
     ) {
         return;
     }
 
+    const formulario = inputAudio.closest("form");
+
     const audio = new Audio();
 
+    audio.preload = "metadata";
+
     let urlAudio = null;
+    let duracaoIdentificada = false;
+
+    const mensagemInicial =
+        "A duração será identificada automaticamente ao selecionar o MP3.";
+
+
+    // =====================================
+    // FORMATAR TEMPO
+    // =====================================
 
     function formatarTempo(segundos) {
+
         if (!Number.isFinite(segundos)) return "0:00";
 
         const minutos = Math.floor(segundos / 60);
         const segundosRestantes = Math.floor(segundos % 60);
 
         return `${minutos}:${String(segundosRestantes).padStart(2, "0")}`;
+
     }
+
+
+    // =====================================
+    // ATUALIZAR BOTÃO PLAY
+    // =====================================
 
     function atualizarBotaoPlay() {
+
         if (audio.paused) {
+
             botaoPlay.innerHTML = '<i class="fa-solid fa-play"></i>';
+
             botaoPlay.setAttribute("aria-label", "Reproduzir áudio");
+
         } else {
+
             botaoPlay.innerHTML = '<i class="fa-solid fa-pause"></i>';
+
             botaoPlay.setAttribute("aria-label", "Pausar áudio");
+
         }
+
     }
 
-    inputAudio.addEventListener("change", function () {
-        const arquivo = this.files[0];
+
+    // =====================================
+    // LIMPAR ÁUDIO ANTERIOR
+    // =====================================
+
+    function limparAudio() {
+
+        duracaoIdentificada = false;
 
         audio.pause();
         audio.removeAttribute("src");
         audio.load();
 
         if (urlAudio) {
+
             URL.revokeObjectURL(urlAudio);
+
             urlAudio = null;
+
         }
 
         player.classList.remove("visivel");
         nomeArquivo.classList.remove("visivel");
 
-        if (!arquivo) return;
-
-        const extensao = arquivo.name.split(".").pop().toLowerCase();
-
-        if (extensao !== "mp3") {
-            alert("Selecione um arquivo no formato MP3.");
-            this.value = "";
-            return;
-        }
-
-        urlAudio = URL.createObjectURL(arquivo);
-        audio.src = urlAudio;
-        audio.load();
-
-        nomeArquivo.querySelector("span").textContent = arquivo.name;
-        nomeArquivo.classList.add("visivel");
-
-        player.classList.add("visivel");
+        nomeArquivo.querySelector("span").textContent =
+            "Nenhum arquivo selecionado";
 
         barraProgresso.value = 0;
+
         tempoAtual.textContent = "0:00";
         duracaoAudio.textContent = "0:00";
 
+        duracaoMinutos.value = 0;
+        duracaoSegundos.value = 0;
+
+        textoDuracao.textContent = mensagemInicial;
+
+        botaoPlay.disabled = true;
+
         atualizarBotaoPlay();
+
+    }
+
+
+    // =====================================
+    // SELECIONAR ARQUIVO MP3
+    // =====================================
+
+    inputAudio.addEventListener("change", function () {
+
+        const arquivo = this.files[0];
+
+        limparAudio();
+
+        if (!arquivo) return;
+
+        const extensao = arquivo.name
+            .split(".")
+            .pop()
+            .toLowerCase();
+
+        if (extensao !== "mp3") {
+
+            this.value = "";
+
+            textoDuracao.textContent =
+                "Selecione um arquivo no formato MP3.";
+
+            return;
+
+        }
+
+        textoDuracao.textContent =
+            "Identificando a duração da música...";
+
+        nomeArquivo.querySelector("span").textContent = arquivo.name;
+
+        nomeArquivo.classList.add("visivel");
+
+        urlAudio = URL.createObjectURL(arquivo);
+
+        audio.src = urlAudio;
+
+        audio.load();
+
     });
 
-    // Reproduzir e pausar.
+
+    // =====================================
+    // IDENTIFICAR DURAÇÃO AUTOMATICAMENTE
+    // =====================================
+
+    audio.addEventListener("loadedmetadata", function () {
+
+        if (!urlAudio) return;
+
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+
+            limparAudio();
+
+            inputAudio.value = "";
+
+            textoDuracao.textContent =
+                "Não foi possível identificar a duração do arquivo.";
+
+            return;
+
+        }
+
+        const totalSegundos = Math.max(1, Math.floor(audio.duration));
+
+        const minutos = Math.floor(totalSegundos / 60);
+
+        const segundos = totalSegundos % 60;
+
+        if (minutos > 600) {
+
+            limparAudio();
+
+            inputAudio.value = "";
+
+            textoDuracao.textContent =
+                "A duração da música ultrapassa o limite permitido.";
+
+            return;
+
+        }
+
+        // Preencher os campos ocultos enviados ao Controller.
+
+        duracaoMinutos.value = minutos;
+
+        duracaoSegundos.value = segundos;
+
+        // Atualizar duração no player.
+
+        duracaoAudio.textContent = formatarTempo(totalSegundos);
+
+        // Atualizar aviso de duração.
+
+        textoDuracao.textContent =
+            `Duração da música: ${formatarTempo(totalSegundos)} ` +
+            "(identificada automaticamente).";
+
+        duracaoIdentificada = true;
+
+        botaoPlay.disabled = false;
+
+        player.classList.add("visivel");
+
+    });
+
+
+    // =====================================
+    // ERRO NO CARREGAMENTO
+    // =====================================
+
+    audio.addEventListener("error", function () {
+
+        if (!urlAudio) return;
+
+        limparAudio();
+
+        inputAudio.value = "";
+
+        textoDuracao.textContent =
+            "Não foi possível carregar o MP3. Selecione outro arquivo.";
+
+    });
+
+
+    // =====================================
+    // REPRODUZIR E PAUSAR
+    // =====================================
+
     botaoPlay.addEventListener("click", function () {
-        if (!audio.src) return;
+
+        if (!duracaoIdentificada) return;
 
         if (audio.paused) {
-            audio.play().catch(() => {
+
+            audio.play().catch(function () {
+
                 alert("Não foi possível reproduzir este arquivo de áudio.");
+
             });
+
         } else {
+
             audio.pause();
+
         }
+
     });
 
-    // Atualizar botão.
     audio.addEventListener("play", atualizarBotaoPlay);
+
     audio.addEventListener("pause", atualizarBotaoPlay);
 
-    // Carregar duração.
-    audio.addEventListener("loadedmetadata", function () {
-        duracaoAudio.textContent = formatarTempo(audio.duration);
-    });
 
-    // Atualizar progresso.
+    // =====================================
+    // ATUALIZAR PROGRESSO
+    // =====================================
+
     audio.addEventListener("timeupdate", function () {
-        if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
-        const progresso = (audio.currentTime / audio.duration) * 100;
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
 
-        barraProgresso.value = progresso;
+            return;
+
+        }
+
+        barraProgresso.value =
+            (audio.currentTime / audio.duration) * 100;
+
         tempoAtual.textContent = formatarTempo(audio.currentTime);
+
     });
 
-    // Avançar ou voltar na música.
+
+    // =====================================
+    // AVANÇAR OU VOLTAR NA MÚSICA
+    // =====================================
+
     barraProgresso.addEventListener("input", function () {
-        if (!Number.isFinite(audio.duration)) return;
 
-        audio.currentTime = (Number(this.value) / 100) * audio.duration;
+        if (!duracaoIdentificada) return;
+
+        audio.currentTime =
+            (Number(this.value) / 100) * audio.duration;
+
     });
 
-    // Controle de volume.
+
+    // =====================================
+    // CONTROLE DE VOLUME
+    // =====================================
+
     barraVolume.addEventListener("input", function () {
+
         audio.volume = Number(this.value);
+
     });
 
-    // Quando a música terminar.
+    audio.volume = Number(barraVolume.value);
+
+
+    // =====================================
+    // FINALIZAR REPRODUÇÃO
+    // =====================================
+
     audio.addEventListener("ended", function () {
+
+        audio.currentTime = 0;
+
         barraProgresso.value = 0;
+
         tempoAtual.textContent = "0:00";
+
         atualizarBotaoPlay();
+
     });
+
+
+    // =====================================
+    // VALIDAR ANTES DE CADASTRAR
+    // =====================================
+
+    if (formulario) {
+
+        formulario.addEventListener("submit", function (evento) {
+
+            if (!duracaoIdentificada) {
+
+                evento.preventDefault();
+
+                textoDuracao.textContent =
+                    "Selecione um MP3 válido e aguarde a identificação da duração.";
+
+            }
+
+        });
+
+    }
+
+
+    // =====================================
+    // INICIALIZAÇÃO
+    // =====================================
+
+    limparAudio();
+
 });

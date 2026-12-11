@@ -1,4 +1,3 @@
-@using Microsoft.AspNetCore.Mvc.Rendering
 @model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarAlbumViewModel
 
 @{
@@ -7,7 +6,11 @@
 }
 
 @section Styles {
+
     <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+
+    <link rel="stylesheet" href="~/css/formulario-conteudo.css" asp-append-version="true">
+
 }
 
 <partial name="_Cabecalho" />
@@ -16,8 +19,11 @@
 <main class="conteudo-listagem">
 
     <section class="cabecalho-pagina">
+
         <h1>Cadastrar Álbum</h1>
-        <p>Preencha as informações para cadastrar um novo álbum.</p>
+
+        <p>Preencha as informações para cadastrar um novo álbum no MusicHUB.</p>
+
     </section>
 
     <section class="card-listagem">
@@ -27,90 +33,213 @@
 
             @Html.AntiForgeryToken()
 
-            <!-- FOTO DO ÁLBUM -->
 
-            <div class="area-foto">
+            <!-- VALIDAÇÃO -->
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
+            </div>
+
+
+            <!-- CAPA DO ÁLBUM -->
+
+            <div class="area-foto foto-quadrada">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
+
                     <i class="fa-solid fa-pencil"></i>
+
                     <p>Adicionar capa do álbum</p>
+
                     <span>Clique para selecionar uma imagem</span>
+
                 </label>
 
                 <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
 
-                <span asp-validation-for="Foto" class="mensagem-erro"></span>
+                <span asp-validation-for="Foto" class="mensagem-erro">
+                </span>
 
             </div>
 
-            <!-- TÍTULO -->
+
+            <!-- TÍTULO DO ÁLBUM -->
 
             <div class="campo-formulario">
 
-                <label asp-for="TituloAlbum">Título do Álbum</label>
+                <label asp-for="TituloAlbum">
+                    Título do Álbum
+                </label>
 
                 <input asp-for="TituloAlbum" maxlength="150" placeholder="Ex.: Máquina do Tempo">
 
-                <span asp-validation-for="TituloAlbum" class="mensagem-erro"></span>
+                <span asp-validation-for="TituloAlbum" class="mensagem-erro">
+                </span>
 
             </div>
+
 
             <!-- DATA DE LANÇAMENTO -->
 
             <div class="campo-formulario">
 
-                <label asp-for="DataLancamento">Data de Lançamento</label>
+                <label asp-for="DataLancamento">
+                    Data de Lançamento
+                </label>
 
                 <input asp-for="DataLancamento" type="date">
 
-                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
+                <span asp-validation-for="DataLancamento" class="mensagem-erro">
+                </span>
 
             </div>
+
 
             <!-- TIPO DE CADASTRO -->
 
             <div class="campo-formulario">
 
-                <label for="tipo-cadastro">O que deseja cadastrar?</label>
+                <label for="tipo-cadastro">
+                    O que deseja cadastrar?
+                </label>
 
                 <select id="tipo-cadastro">
-                    <option value="">Selecione uma opção</option>
-                    <option value="artista">Artista</option>
-                    <option value="album" selected>Álbum</option>
-                    <option value="estacao">Estação</option>
-                    <option value="musica">Música</option>
+
+                    <option value="" disabled hidden>
+                        Selecione uma opção
+                    </option>
+
+                    <option value="artista">
+                        Artista
+                    </option>
+
+                    <option value="album" selected>
+                        Álbum
+                    </option>
+
+                    <option value="estacao">
+                        Estação
+                    </option>
+
+                    <option value="musica">
+                        Música
+                    </option>
+
                 </select>
 
             </div>
 
-            <!-- ARTISTAS -->
+
+            <!-- ARTISTAS DO ÁLBUM -->
 
             <div class="campo-formulario">
 
-                <label asp-for="ArtistasSelecionados">Artistas do Álbum</label>
+                <label id="titulo-artistas">
+                    Artistas do Álbum
+                </label>
 
-                <select asp-for="ArtistasSelecionados"
-                        asp-items="@(new MultiSelectList(Model.ArtistasDisponiveis, "IdArtista", "Nome"))" multiple>
-                </select>
+                <div class="seletor-personalizado" data-singular="artista" data-plural="artistas" role="group"
+                     aria-labelledby="titulo-artistas">
 
-                <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro"></span>
 
-                <small>
-                    Para selecionar vários artistas, mantenha Ctrl pressionado enquanto clica.
-                </small>
+                    <!-- BOTÃO DE ABERTURA -->
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-artistas">
+
+                        <span>Selecione os artistas do álbum</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+
+                    <!-- PAINEL DE SELEÇÃO -->
+
+                    <div class="seletor-painel" id="painel-artistas" hidden>
+
+
+                        <!-- PESQUISA -->
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar artista..." aria-label="Pesquisar artista"
+                                   autocomplete="off">
+
+                        </div>
+
+
+                        <!-- OPÇÕES -->
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var artista in Model.ArtistasDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="ArtistasSelecionados" value="@artista.IdArtista"
+                                           data-nome="@artista.Nome"
+                                           checked="@(Model.ArtistasSelecionados.Contains(artista.IdArtista))">
+
+                                    <span>@artista.Nome</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhum artista encontrado.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR SELEÇÃO -->
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+
+                <span class="seletor-contador" aria-live="polite">
+
+                    0 artistas selecionados
+
+                </span>
+
+
+                <!-- ARTISTAS SELECIONADOS -->
+
+                <div class="seletor-selecionados"></div>
+
+
+                <!-- VALIDAÇÃO -->
+
+                <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro">
+                </span>
 
             </div>
 
-            <!-- VALIDAÇÃO -->
 
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
-
-            <!-- BOTÃO -->
+            <!-- BOTÃO CADASTRAR -->
 
             <div class="area-botao">
 
                 <button type="submit" class="botao-cadastrar">
+
                     Cadastrar Álbum
+
                 </button>
 
             </div>
@@ -125,8 +254,13 @@
 
 @section Scripts {
 
-    <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+    <script src="~/js/selecao-cadastro.js" asp-append-version="true">
+    </script>
 
-    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true">
+    </script>
+
+    <script src="~/js/seletor-personalizado.js" asp-append-version="true">
+    </script>
 
 }

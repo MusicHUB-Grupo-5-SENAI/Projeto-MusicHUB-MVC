@@ -1,6 +1,6 @@
 /* =========================================
    MUSIC HUB - FORMULÁRIO DE CADASTRO
-   ========================================= */
+========================================= */
 
 /* ===== ÁREA PRINCIPAL ===== */
 
@@ -18,6 +18,7 @@
     color: var(--texto-principal);
     box-shadow: inset 0 4px 10px rgba(230, 57, 70, 0.25);
 }
+
 
 /* ===== CABEÇALHO ===== */
 
@@ -38,6 +39,7 @@
     font-size: 15px;
 }
 
+
 /* ===== CARD ===== */
 
 .card-listagem {
@@ -45,23 +47,26 @@
     max-width: none;
     margin: 0 auto 30px;
     padding: 35px;
-
     border: 2px solid var(--borda-card);
     border-radius: 14px;
     background: var(--fundo-card);
     box-shadow: var(--sombra-painel);
 }
 
+
 /* ===== FORMULÁRIO ===== */
 
 .formulario-usuario {
+    --altura-seletor: 50px;
+    --tamanho-seta: 16px;
+    --borda-seletor: #293D50;
+    --fundo-seletor: #101F30;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     width: 100%;
 }
-
-/* Elementos que ocupam as duas colunas */
 
 .area-foto,
 .resumo-validacao,
@@ -69,6 +74,7 @@
 .campo-arquivo-audio {
     grid-column: 1 / -1;
 }
+
 
 /* ===== FOTO ===== */
 
@@ -86,10 +92,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     border: 2px dashed var(--azul-medio);
     border-radius: 50%;
+
     background: rgba(29, 53, 87, 0.35);
     color: var(--texto-principal);
+
     cursor: pointer;
     text-align: center;
     overflow: hidden;
@@ -120,19 +129,18 @@
     font-size: 11px;
 }
 
-/* Pré-visualização da foto */
-
 .foto-atual {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: inherit;
     display: block;
 }
 
 #foto {
     display: none;
 }
+
 
 /* ===== CAMPOS ===== */
 
@@ -149,8 +157,10 @@
     font-weight: 600;
 }
 
-.campo-formulario input:not([type="checkbox"]),
+.campo-formulario input:not([type="checkbox"]):not([type="radio"]),
 .campo-formulario select {
+    box-sizing: border-box;
+
     width: 100%;
     min-height: 48px;
     padding: 12px 15px;
@@ -158,10 +168,13 @@
     border: 2px solid var(--borda-card);
     border-radius: 8px;
     outline: none;
+
     background: #101F30;
     color: var(--texto-principal);
+
     font-family: inherit;
     font-size: 14px;
+
     transition: 0.25s ease;
     user-select: text;
 }
@@ -170,20 +183,62 @@
     color: #8291A0;
 }
 
-.campo-formulario input:focus,
+.campo-formulario input:not([type="checkbox"]):not([type="radio"]):focus,
 .campo-formulario select:focus {
     border-color: var(--vermelho);
     box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
 }
 
-.campo-formulario select {
+
+/* ===== SELETORES COMUNS ===== */
+
+.formulario-usuario select:not([multiple]):not([size]),
+.formulario-usuario select:not([multiple])[size="1"] {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: var(--altura-seletor);
+    min-height: var(--altura-seletor);
+
+    padding: 0 40px 0 15px;
+
+    border: 2px solid var(--borda-seletor);
+    border-radius: 8px;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-color: var(--fundo-seletor);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E63946' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: var(--tamanho-seta);
+
     cursor: pointer;
 }
 
-.campo-formulario select option {
+.formulario-usuario select:open {
+    border-color: var(--vermelho);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E63946' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E");
+}
+
+.formulario-usuario select:focus {
+    border-color: var(--vermelho);
+}
+
+.formulario-usuario select option {
     background: #101F30;
     color: white;
 }
+
+.formulario-usuario select[hidden] {
+    display: none !important;
+}
+
 
 /* ===== DURAÇÃO ===== */
 
@@ -205,6 +260,7 @@
     font-size: 11px;
 }
 
+
 /* ===== MENSAGENS ===== */
 
 .mensagem-erro {
@@ -217,9 +273,10 @@
     padding: 10px 0;
 }
 
+
 /* =========================================
-   ARQUIVO DE ÁUDIO - MUSIC HUB
-   ========================================= */
+   ARQUIVO DE ÁUDIO
+========================================= */
 
 .campo-arquivo-audio {
     display: flex;
@@ -234,25 +291,28 @@
     font-weight: 600;
 }
 
-/* Input original escondido */
-
 .input-arquivo-audio {
     display: none;
 }
 
-/* Botão personalizado */
+
+/* ===== BOTÃO DE UPLOAD ===== */
 
 .botao-selecionar-audio {
     display: flex;
     align-items: center;
     gap: 12px;
+
     width: 100%;
     min-height: 58px;
     padding: 12px 16px;
+
     border: 1px dashed var(--azul-medio);
     border-radius: 9px;
+
     background: rgba(29, 53, 87, 0.25);
     color: var(--texto-principal);
+
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -267,11 +327,15 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
     width: 38px;
     height: 38px;
+
     border-radius: 8px;
+
     background: rgba(230, 57, 70, 0.13);
     color: var(--vermelho);
+
     font-size: 17px;
 }
 
@@ -292,13 +356,15 @@
     font-size: 11px;
 }
 
-/* Nome do arquivo selecionado */
+
+/* ===== NOME DO ARQUIVO ===== */
 
 .nome-arquivo-audio {
     display: none;
     align-items: center;
     gap: 8px;
     min-width: 0;
+
     color: #AAB7C4;
     font-size: 12px;
 }
@@ -318,17 +384,23 @@
     text-overflow: ellipsis;
 }
 
-/* ===== PLAYER PERSONALIZADO ===== */
+
+/* =========================================
+   PLAYER PERSONALIZADO
+========================================= */
 
 .player-audio {
     display: none;
     align-items: center;
     gap: 15px;
+
     width: 100%;
     min-height: 76px;
     padding: 15px 18px;
+
     border: 1px solid var(--borda-card);
     border-radius: 12px;
+
     background: linear-gradient(135deg, #14283D, #101F30);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
@@ -337,19 +409,24 @@
     display: flex;
 }
 
-/* Botão play/pause */
+
+/* ===== PLAY E PAUSE ===== */
 
 .botao-play-audio {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
     width: 42px;
     height: 42px;
+
     border: none;
     border-radius: 50%;
+
     background: var(--vermelho);
     color: white;
+
     font-size: 15px;
     cursor: pointer;
     transition: 0.25s ease;
@@ -360,7 +437,8 @@
     transform: scale(1.06);
 }
 
-/* Área central do player */
+
+/* ===== CONTROLES ===== */
 
 .controles-audio {
     display: flex;
@@ -374,20 +452,26 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
+
     color: #AAB7C4;
     font-size: 11px;
     font-variant-numeric: tabular-nums;
 }
 
-/* Barra de progresso */
+
+/* ===== PROGRESSO ===== */
 
 .barra-progresso-audio {
     width: 100%;
     height: 5px;
+
     border-radius: 10px;
+
     appearance: none;
     -webkit-appearance: none;
+
     background: #34485D;
+
     cursor: pointer;
     outline: none;
 }
@@ -395,9 +479,12 @@
 .barra-progresso-audio::-webkit-slider-thumb {
     width: 12px;
     height: 12px;
+
     border-radius: 50%;
+
     appearance: none;
     -webkit-appearance: none;
+
     background: var(--vermelho);
     box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
 }
@@ -405,19 +492,23 @@
 .barra-progresso-audio::-moz-range-thumb {
     width: 12px;
     height: 12px;
+
     border: none;
     border-radius: 50%;
+
     background: var(--vermelho);
     box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
 }
 
-/* Volume */
+
+/* ===== VOLUME ===== */
 
 .controle-volume-audio {
     display: flex;
     align-items: center;
     gap: 9px;
     flex-shrink: 0;
+
     color: #AAB7C4;
 }
 
@@ -428,16 +519,16 @@
 .barra-volume-audio {
     width: 65px;
     height: 4px;
+
     accent-color: var(--vermelho);
     cursor: pointer;
 }
-
-/* Texto auxiliar */
 
 .campo-arquivo-audio>small {
     color: #AAB7C4;
     font-size: 11px;
 }
+
 
 /* ===== BOTÃO CADASTRAR ===== */
 
@@ -450,13 +541,17 @@
 .botao-cadastrar {
     min-width: 180px;
     padding: 14px 25px;
+
     border: none;
     border-radius: 8px;
+
     background: var(--vermelho);
     color: white;
+
     font-family: var(--fonte-principal);
     font-size: 16px;
     font-weight: 600;
+
     cursor: pointer;
     transition: 0.3s ease;
 }
@@ -471,14 +566,17 @@
     transform: translateY(0);
 }
 
+
 /* ===== LAYOUT ===== */
 
 .layout:has(.conteudo-listagem) {
     grid-template-columns: 60px minmax(0, 1fr);
     grid-template-rows: 60px minmax(0, 1fr);
+
     grid-template-areas:
         "cabecalho cabecalho"
         "menu conteudo";
+
     width: 100%;
     height: 100vh;
 }
@@ -490,6 +588,7 @@
 .menu-lateral-esquerdo {
     grid-area: menu;
 }
+
 
 /* ===== RESPONSIVIDADE ===== */
 

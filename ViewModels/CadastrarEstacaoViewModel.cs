@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 using Projeto_MusicHUB_MVC_1.Models;
@@ -16,6 +15,7 @@ public class CadastrarEstacaoViewModel
 
     [Required(ErrorMessage = "Selecione pelo menos um gênero musical.")]
     [MinLength(1, ErrorMessage = "Selecione pelo menos um gênero musical.")]
+    [MaxLength(2, ErrorMessage = "Selecione no máximo dois gêneros musicais.")]
     public List<int> GenerosSelecionados { get; set; } = new();
 
     [Required(ErrorMessage = "Selecione pelo menos uma música.")]

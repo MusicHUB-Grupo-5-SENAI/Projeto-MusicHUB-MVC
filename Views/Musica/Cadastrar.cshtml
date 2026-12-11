@@ -1,4 +1,3 @@
-@using Microsoft.AspNetCore.Mvc.Rendering
 @model Projeto_MusicHUB_MVC_1.ViewModels.CadastrarMusicaViewModel
 
 @{
@@ -8,6 +7,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/formulario-conteudo.css" asp-append-version="true">
 }
 
 <partial name="_Cabecalho" />
@@ -27,14 +27,23 @@
 
             @Html.AntiForgeryToken()
 
-            <!-- IMAGEM DA MÚSICA -->
+            <!-- VALIDAÇÃO -->
 
-            <div class="area-foto">
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
+            </div>
+
+            <!-- CAPA DA MÚSICA -->
+
+            <div class="area-foto foto-quadrada">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
+
                     <i class="fa-solid fa-pencil"></i>
+
                     <p>Adicionar capa da música</p>
+
                     <span>Clique para selecionar uma imagem</span>
+
                 </label>
 
                 <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
@@ -55,23 +64,6 @@
 
             </div>
 
-            <!-- TIPO DE CADASTRO -->
-
-            <div class="campo-formulario">
-
-                <label for="tipo-cadastro">O que deseja cadastrar?</label>
-
-                <select id="tipo-cadastro">
-                    <option value="">Selecione uma opção</option>
-                    <option value="artista">Artista</option>
-                    <option value="album">Álbum</option>
-                    <option value="estacao">Estação</option>
-                    <option value="musica" selected>Música</option>
-                </select>
-
-            </div>
-
-
             <!-- DATA DE LANÇAMENTO -->
 
             <div class="campo-formulario">
@@ -84,28 +76,27 @@
 
             </div>
 
-            <!-- DURAÇÃO -->
+            <!-- TIPO DE CADASTRO -->
 
             <div class="campo-formulario">
 
-                <label>Duração da Música</label>
+                <label for="tipo-cadastro">O que deseja cadastrar?</label>
 
-                <div class="campos-duracao">
+                <select id="tipo-cadastro">
 
-                    <div>
-                        <input asp-for="DuracaoMinutos" type="number" min="0" max="600" placeholder="Minutos">
-                        <small>Minutos</small>
-                    </div>
+                    <option value="" disabled hidden>
+                        Selecione uma opção
+                    </option>
 
-                    <div>
-                        <input asp-for="DuracaoSegundosParte" type="number" min="0" max="59" placeholder="Segundos">
-                        <small>Segundos</small>
-                    </div>
+                    <option value="artista">Artista</option>
 
-                </div>
+                    <option value="album">Álbum</option>
 
-                <span asp-validation-for="DuracaoMinutos" class="mensagem-erro"></span>
-                <span asp-validation-for="DuracaoSegundosParte" class="mensagem-erro"></span>
+                    <option value="estacao">Estação</option>
+
+                    <option value="musica" selected>Música</option>
+
+                </select>
 
             </div>
 
@@ -113,34 +104,149 @@
 
             <div class="campo-formulario">
 
-                <label asp-for="IdAlbumSelecionado">Álbum</label>
+                <label id="titulo-album">Álbum</label>
 
-                <select asp-for="IdAlbumSelecionado"
-                        asp-items="@(new SelectList(Model.AlbunsDisponiveis, "IdAlbum", "TituloAlbum"))">
+                <div class="seletor-personalizado" id="seletor-album-musica" data-singular="álbum" data-plural="álbuns"
+                     data-limite="1" role="group" aria-labelledby="titulo-album">
 
-                    <option value="">Música sem álbum</option>
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-album">
 
-                </select>
+                        <span>Selecione o álbum (opcional)</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="seletor-painel" id="painel-album" hidden>
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar álbum..." aria-label="Pesquisar álbum"
+                                   autocomplete="off">
+
+                        </div>
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var album in Model.AlbunsDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="radio" name="IdAlbumSelecionado" value="@album.IdAlbum"
+                                           data-nome="@album.TituloAlbum"
+                                           checked="@(Model.IdAlbumSelecionado == album.IdAlbum)">
+
+                                    <span>@album.TituloAlbum</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhum álbum encontrado.
+
+                            </div>
+
+                        </div>
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span class="seletor-contador" aria-live="polite">
+                    0 álbuns selecionados
+                </span>
+
+                <div class="seletor-selecionados"></div>
+
+                <small>
+                    Deixe sem seleção caso a música não pertença a um álbum.
+                </small>
 
                 <span asp-validation-for="IdAlbumSelecionado" class="mensagem-erro"></span>
 
             </div>
 
-            <!-- ARTISTAS -->
+            <!-- ARTISTAS DA MÚSICA -->
 
             <div class="campo-formulario">
 
-                <label asp-for="ArtistasSelecionados">Artistas da Música</label>
+                <label id="titulo-artistas">Artistas da Música</label>
 
-                <select asp-for="ArtistasSelecionados"
-                        asp-items="@(new MultiSelectList(Model.ArtistasDisponiveis, "IdArtista", "Nome"))" multiple>
-                </select>
+                <div class="seletor-personalizado" id="seletor-artistas-musica" data-singular="artista"
+                     data-plural="artistas" role="group" aria-labelledby="titulo-artistas">
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-artistas">
+
+                        <span>Selecione os artistas da música</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="seletor-painel" id="painel-artistas" hidden>
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar artista..." aria-label="Pesquisar artista"
+                                   autocomplete="off">
+
+                        </div>
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var artista in Model.ArtistasDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="ArtistasSelecionados" value="@artista.IdArtista"
+                                           data-nome="@artista.Nome"
+                                           checked="@(Model.ArtistasSelecionados.Contains(artista.IdArtista))">
+
+                                    <span>@artista.Nome</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhum artista encontrado.
+
+                            </div>
+
+                        </div>
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span class="seletor-contador" aria-live="polite">
+                    0 artistas selecionados
+                </span>
+
+                <div class="seletor-selecionados"></div>
 
                 <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro"></span>
-
-                <small>
-                    Para selecionar vários artistas, mantenha Ctrl pressionado enquanto clica.
-                </small>
 
             </div>
 
@@ -148,26 +254,80 @@
 
             <div class="campo-formulario">
 
-                <label asp-for="GenerosSelecionados">Gêneros Musicais</label>
+                <label id="titulo-generos">Gêneros Musicais</label>
 
-                <select asp-for="GenerosSelecionados"
-                        asp-items="@(new MultiSelectList(Model.GenerosDisponiveis, "IdGeneroMusical", "Nome"))" multiple>
-                </select>
+                <div class="seletor-personalizado" id="seletor-generos-musica" data-singular="gênero"
+                     data-plural="gêneros" role="group" aria-labelledby="titulo-generos">
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-generos">
+
+                        <span>Selecione os gêneros musicais</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="seletor-painel" id="painel-generos" hidden>
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar gênero musical..."
+                                   aria-label="Pesquisar gênero musical" autocomplete="off">
+
+                        </div>
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var genero in Model.GenerosDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="GenerosSelecionados" value="@genero.IdGeneroMusical"
+                                           data-nome="@genero.Nome"
+                                           checked="@(Model.GenerosSelecionados.Contains(genero.IdGeneroMusical))">
+
+                                    <span>@genero.Nome</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhum gênero encontrado.
+
+                            </div>
+
+                        </div>
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span class="seletor-contador" aria-live="polite">
+                    0 gêneros selecionados
+                </span>
+
+                <div class="seletor-selecionados"></div>
 
                 <span asp-validation-for="GenerosSelecionados" class="mensagem-erro"></span>
 
-                <small>
-                    Para selecionar vários gêneros, mantenha Ctrl pressionado enquanto clica.
-                </small>
-
             </div>
 
-           
             <!-- ARQUIVO DE ÁUDIO -->
 
             <div class="campo-formulario campo-arquivo-audio">
 
-                <label asp-for="ArquivoAudio">Arquivo de Áudio</label>
+                <label for="arquivo-audio">Arquivo de Áudio</label>
 
                 <input asp-for="ArquivoAudio" type="file" id="arquivo-audio" class="input-arquivo-audio"
                        accept=".mp3,audio/mpeg">
@@ -175,32 +335,49 @@
                 <label for="arquivo-audio" class="botao-selecionar-audio">
 
                     <span class="icone-upload-audio">
+
                         <i class="fa-solid fa-cloud-arrow-up"></i>
+
                     </span>
 
                     <span class="texto-upload-audio">
+
                         <strong>Selecionar arquivo de áudio</strong>
+
                         <span>Clique para escolher uma música em MP3</span>
+
                     </span>
 
                 </label>
 
+                <!-- NOME DO ARQUIVO -->
+
                 <div id="nome-arquivo-audio" class="nome-arquivo-audio">
+
                     <i class="fa-solid fa-file-audio"></i>
+
                     <span>Nenhum arquivo selecionado</span>
+
                 </div>
+
+                <!-- PLAYER DE ÁUDIO -->
 
                 <div id="pre-visualizacao-audio" class="player-audio">
 
                     <button type="button" id="botao-play-audio" class="botao-play-audio" aria-label="Reproduzir áudio">
+
                         <i class="fa-solid fa-play"></i>
+
                     </button>
 
                     <div class="controles-audio">
 
                         <div class="informacoes-tempo-audio">
+
                             <span id="tempo-atual-audio">0:00</span>
+
                             <span id="duracao-audio">0:00</span>
+
                         </div>
 
                         <input type="range" id="barra-progresso-audio" class="barra-progresso-audio" min="0" max="100"
@@ -209,13 +386,37 @@
                     </div>
 
                     <div class="controle-volume-audio">
+
                         <i class="fa-solid fa-volume-high"></i>
 
                         <input type="range" id="barra-volume-audio" class="barra-volume-audio" min="0" max="1"
                                step="0.01" value="1" aria-label="Volume">
+
                     </div>
 
                 </div>
+
+                <!-- DURAÇÃO AUTOMÁTICA -->
+
+                <input asp-for="DuracaoMinutos" type="hidden">
+
+                <input asp-for="DuracaoSegundosParte" type="hidden">
+
+                <small id="aviso-duracao-musica" aria-live="polite">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span id="texto-duracao-musica">
+
+                        A duração será identificada automaticamente ao selecionar o MP3.
+
+                    </span>
+
+                </small>
+
+                <span asp-validation-for="DuracaoMinutos" class="mensagem-erro"></span>
+
+                <span asp-validation-for="DuracaoSegundosParte" class="mensagem-erro"></span>
 
                 <span asp-validation-for="ArquivoAudio" class="mensagem-erro"></span>
 
@@ -223,17 +424,14 @@
 
             </div>
 
-
-            <!-- RESUMO DE VALIDAÇÃO -->
-
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao"></div>
-
-            <!-- BOTÃO -->
+            <!-- BOTÃO CADASTRAR -->
 
             <div class="area-botao">
 
                 <button type="submit" class="botao-cadastrar">
+
                     Cadastrar Música
+
                 </button>
 
             </div>
@@ -251,6 +449,8 @@
     <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true"></script>
 
     <script src="~/js/selecao-cadastro.js" asp-append-version="true"></script>
+
+    <script src="~/js/seletor-personalizado.js" asp-append-version="true"></script>
 
     <script src="~/js/exibicao-audio-musica.js" asp-append-version="true"></script>
 
