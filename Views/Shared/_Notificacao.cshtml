@@ -2,7 +2,10 @@
 @using Projeto_MusicHUB_MVC_1.Data
 @using Projeto_MusicHUB_MVC_1.ViewModels
 
+@model NotificacaoViewModel
+
 <link rel="stylesheet" href="~/css/notificacao.css">
+
 
 <div class="area-notificacao">
 
@@ -28,21 +31,54 @@
 
         <ul class="lista-notificacoes">
 
-            @foreach (var musica in ViewBag.Musicas)
-            {
-                <li class="item-notificacao">
-                    <img src="@musica.Capa" alt="Capa de @musica.Titulo">
+            <li class="item-notificacao">
+                <img src="~/imgs/musica-recomenda-Terapia.png" alt="Capa de Terapia">
 
-                    <div class="info-notificacao">
-                        <h4>@musica.Titulo</h4>
-                        <p>@musica.Artista</p>
-                    </div>
+                <div class="info-notificacao">
+                    <h4>Terapia</h4>
+                    <p>Mc Kevin</p>
+                </div>
 
-                    <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
-                        <i class="fa-solid fa-ellipsis"></i>
-                    </button>
-                </li>
-            }
+                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </li>
+            <li class="item-notificacao">
+                <img src="~/imgs/musica_recomenda-Vidinha_de_balada.png" alt="Capa de Vidinha de Balada">
+
+                <div class="info-notificacao">
+                    <h4>Vidinha de Balada</h4>
+                    <p>Henrique e Juliano</p>
+                </div>
+
+                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </li>
+            <li class="item-notificacao">
+                <img src="~/imgs/novidades_semana-Te_esperando.png" alt="Capa de Te Esperando">
+
+                <div class="info-notificacao">
+                    <h4>Te Esperando</h4>
+                    <p>Luan Santana</p>
+                </div>
+
+                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </li>
+            <li class="item-notificacao">
+                <img src="~/imgs/musica_recomenda-Cupido.png" alt="Capa de Cupido">
+
+                <div class="info-notificacao">
+                    <h4>Cupido</h4>
+                    <p>Mc Hariel</p>
+                </div>
+
+                <button type="button" class="opcoes-notificacao" aria-label="Mais opções">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+            </li>
 
         </ul>
 
