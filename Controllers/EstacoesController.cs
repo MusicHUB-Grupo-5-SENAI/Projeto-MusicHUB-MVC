@@ -130,9 +130,8 @@ public class EstacoesController : Controller
         // Estação cadastrada no banco
 
         var query = _context.Set<Estacao>()
-            .AsTracking()
-            .Include(e => e.IdMusica)
-                .ThenInclude(m => m.IdArtista)
+            .AsNoTracking()
+            .Include(e => e.IdGeneroMusical)
             .AsQueryable();
 
         var estacao = id.HasValue
@@ -144,9 +143,24 @@ public class EstacoesController : Controller
         if (estacao == null)
             return NotFound();
 
-        var musicas = estacao.IdMusica
-            .OrderBy(m => m.IdMusica)
+
+        // Buscar os gêneros da estação
+
+        var idsGenerosEstacao = estacao.IdGeneroMusical
+            .Select(g => g.IdGeneroMusical)
             .ToList();
+
+
+        // Buscar todas as músicas dos gêneros da estação
+
+        var musicas = await _context.Musica
+            .AsNoTracking()
+            .Include(m => m.IdArtista)
+            .Where(m => m.IdGeneroMusical.Any(
+                g => idsGenerosEstacao.Contains(g.IdGeneroMusical)
+            ))
+            .OrderBy(m => m.IdMusica)
+            .ToListAsync();
 
         var totalSegundos = musicas
             .Sum(m => m.DuracaoSegundos);
@@ -325,69 +339,12 @@ public class EstacoesController : Controller
 
 
         // =====================================
-        // VALIDAR MÚSICAS SELECIONADAS
-        // =====================================
-
-        var idsMusicas = model.MusicasSelecionadas?
-            .Distinct()
-            .ToList() ?? new List<int>();
-
-        var musicas = new List<Musica>();
-
-        if (idsMusicas.Count == 0)
-        {
-            ModelState.AddModelError(
-                "MusicasSelecionadas",
-                "Selecione pelo menos uma música."
-            );
-        }
-        else
-        {
-            musicas = await _context.Musica
-                .Include(m => m.IdGeneroMusical)
-                .Where(m => idsMusicas.Contains(m.IdMusica))
-                .ToListAsync();
-
-            if (musicas.Count != idsMusicas.Count)
-            {
-                ModelState.AddModelError(
-                    "MusicasSelecionadas",
-                    "Uma ou mais músicas selecionadas são inválidas."
-                );
-            }
-
-
-            // Verificar se todas as músicas pertencem
-            // a pelo menos um dos gêneros selecionados
-
-            if (idsGeneros.Count > 0)
-            {
-                var musicasInvalidas = musicas
-                    .Where(m => !m.IdGeneroMusical.Any(
-                        g => idsGeneros.Contains(g.IdGeneroMusical)
-                    ))
-                    .ToList();
-
-                if (musicasInvalidas.Any())
-                {
-                    ModelState.AddModelError(
-                        "MusicasSelecionadas",
-                        "Todas as músicas devem pertencer aos gêneros selecionados."
-                    );
-                }
-            }
-        }
-
-
-        // =====================================
         // RETORNAR FORMULÁRIO COM ERROS
         // =====================================
 
         if (!ModelState.IsValid)
         {
             model.GenerosSelecionados = idsGeneros;
-
-            model.MusicasSelecionadas = idsMusicas;
 
             await CarregarDadosCadastro(model);
 
@@ -406,9 +363,6 @@ public class EstacoesController : Controller
         );
 
         Directory.CreateDirectory(pasta);
-
-
-        // Gerar nome único para a imagem
 
         var extensaoArquivo = Path.GetExtension(
             model.Foto!.FileName
@@ -450,14 +404,6 @@ public class EstacoesController : Controller
         }
 
 
-        // Associar músicas à estação
-
-        foreach (var musica in musicas)
-        {
-            estacao.IdMusica.Add(musica);
-        }
-
-
         // =====================================
         // SALVAR NO BANCO DE DADOS
         // =====================================
@@ -492,12 +438,6 @@ public class EstacoesController : Controller
         model.GenerosDisponiveis = await _context.GeneroMusical
             .AsNoTracking()
             .OrderBy(g => g.Nome)
-            .ToListAsync();
-
-        model.MusicasDisponiveis = await _context.Musica
-            .AsNoTracking()
-            .Include(m => m.IdGeneroMusical)
-            .OrderBy(m => m.NomeMusica)
             .ToListAsync();
     }
 

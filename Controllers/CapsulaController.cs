@@ -30,12 +30,12 @@ public class CapsulaController : Controller
         {
             MesAtual = new ResumoMensalViewModel
             {
-                Mes = "Agosto de 2026",
+                Mes = "Dezembro de 2026",
                 EmAnalise = true
             },
             MesAnterior = new ResumoMensalViewModel
             {
-                Mes = "Junho de 2026",
+                Mes = "Novembro de 2026",
                 MinutosOuvidos = 5067,
 
                 IdArtista = artista?.IdArtista,
