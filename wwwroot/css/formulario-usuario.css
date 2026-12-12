@@ -653,3 +653,83 @@
     }
 
 }
+
+/* ===== EDIÇÃO DE USUÁRIO ===== */
+
+.pagina-editar-usuario .campo-foto {
+    width: min(280px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.pagina-editar-usuario .campo-foto i {
+    font-size: 42px;
+}
+
+.pagina-editar-usuario .campo-foto p {
+    font-size: 18px;
+}
+
+.pagina-editar-usuario .campo-foto span {
+    max-width: 190px;
+    font-size: 14px;
+}
+
+.pagina-editar-usuario .foto-atual {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.pagina-editar-usuario .area-botao {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.pagina-editar-usuario .botao-cancelar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 140px;
+    padding: 14px 25px;
+
+    border: 2px solid var(--borda-card);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--texto-principal);
+
+    font-family: var(--fonte-principal);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pagina-editar-usuario .botao-cancelar:hover {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+    background: rgba(230, 57, 70, 0.08);
+}
+
+.pagina-editar-usuario .botao-cadastrar {
+    border: 2px solid transparent;
+}
+
+.pagina-editar-usuario .texto-orientacao {
+    color: #AAB7C4;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pagina-editar-usuario .resumo-validacao.validation-summary-valid {
+    display: none;
+}

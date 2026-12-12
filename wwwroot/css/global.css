@@ -719,3 +719,25 @@ button:hover {
     font-size: 65px;
     margin-bottom: 12px;
 }
+
+/* ===== CALENDÁRIO GLOBAL ===== */
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) saturate(100%)
+            invert(30%) sepia(95%)
+            saturate(2500%) hue-rotate(335deg);
+
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 1;
+    transition: 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 0.7;
+}

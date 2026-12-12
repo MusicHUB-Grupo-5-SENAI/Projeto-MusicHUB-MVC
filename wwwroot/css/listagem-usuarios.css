@@ -1,27 +1,5 @@
 /* ÁREA DE BUSCA */
 
-.banner {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.banner-chamada { 
-  text-align: left;
-  font-size: 28px; 
-  font-weight: 500;
-  letter-spacing: 1px;
-  margin-bottom: 10px; 
-}
-
-.banner-chamada span { 
-  color: var(--vermelho); 
-}
-
-.banner p {
-    font-size: 20px;
-    text-align: left;
-}
-
 .area-busca {
     display: flex;
     gap: 20px;
