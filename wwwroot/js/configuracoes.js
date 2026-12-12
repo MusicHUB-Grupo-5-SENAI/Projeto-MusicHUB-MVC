@@ -1,8 +1,27 @@
-document.addEventListener("DOMContentLoaded", function () {
+function iniciarConfiguracoes() {
 
-    // =====================================
-    // FORMULÁRIOS DE E-MAIL, SENHA E NOME
-    // =====================================
+    const pagina = document.querySelector(".conteudo-principal");
+
+    if (!pagina) return;
+
+    if (!/^\/Configuracoes\//i.test(location.pathname)) return;
+
+    if (pagina.dataset.configuracoesIniciadas === "true") return;
+
+    pagina.dataset.configuracoesIniciadas = "true";
+
+    const controlador = new AbortController();
+
+    const signal = controlador.signal;
+
+    document.addEventListener("musichub:saida", () => {
+
+        controlador.abort();
+
+    }, { once: true });
+
+
+    // FORMULARIOS DE EMAIL, SENHA E NOME
 
     function configurarFormulario(botaoId, formularioId, cancelarId) {
 
@@ -16,14 +35,11 @@ document.addEventListener("DOMContentLoaded", function () {
             'input:not([type="hidden"])'
         );
 
-        const valoresOriginais = Array.from(campos).map(function (campo) {
+        const valoresOriginais = Array.from(campos).map(campo => {
 
             return campo.type === "password" ? "" : campo.value;
 
         });
-
-
-        // Estado inicial do formulário
 
         botao.hidden = !formulario.hidden;
 
@@ -35,9 +51,9 @@ document.addEventListener("DOMContentLoaded", function () {
         botao.setAttribute("aria-controls", formularioId);
 
 
-        // Abrir formulário
+        // Abrir formulario
 
-        botao.addEventListener("click", function () {
+        botao.addEventListener("click", () => {
 
             botao.hidden = true;
             formulario.hidden = false;
@@ -51,27 +67,24 @@ document.addEventListener("DOMContentLoaded", function () {
                 primeiroCampo.focus();
 
                 if (primeiroCampo.type !== "password") {
+
                     primeiroCampo.select();
                 }
-
             }
 
-        });
+        }, { signal });
 
 
-        // Cancelar edição
+        // Cancelar edicao
 
-        cancelar.addEventListener("click", function () {
+        cancelar.addEventListener("click", () => {
 
             formulario.hidden = true;
             botao.hidden = false;
 
             botao.setAttribute("aria-expanded", "false");
 
-
-            // Restaurar os valores originais
-
-            campos.forEach(function (campo, indice) {
+            campos.forEach((campo, indice) => {
 
                 campo.value = valoresOriginais[indice] ?? "";
 
@@ -81,27 +94,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
-
-            // Limpar mensagens de erro
-
             formulario.querySelectorAll(".mensagem-erro")
-                .forEach(function (mensagem) {
+                .forEach(mensagem => {
 
                     mensagem.textContent = "";
 
                 });
 
-
-            // Retornar o foco ao botão original
-
             botao.focus();
 
-        });
-
+        }, { signal });
     }
 
-
-    // Formulário de e-mail
 
     configurarFormulario(
         "botao-alterar-email",
@@ -109,17 +113,11 @@ document.addEventListener("DOMContentLoaded", function () {
         "cancelar-email"
     );
 
-
-    // Formulário de senha
-
     configurarFormulario(
         "botao-alterar-senha",
         "formulario-senha",
         "cancelar-senha"
     );
-
-
-    // Formulário de nome
 
     configurarFormulario(
         "botao-alterar-nome",
@@ -128,9 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 
-    // =====================================
-    // SELEÇÃO DE IDIOMA
-    // =====================================
+    // SELECAO DE IDIOMA
 
     const botaoIdioma = document.getElementById("botao-idioma");
     const opcoesIdioma = document.getElementById("opcoes-idioma");
@@ -140,10 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const opcoes = opcoesIdioma.querySelectorAll(".opcao-idioma");
 
-
-        // Abrir ou fechar as opções
-
-        botaoIdioma.addEventListener("click", function () {
+        botaoIdioma.addEventListener("click", () => {
 
             opcoesIdioma.hidden = !opcoesIdioma.hidden;
 
@@ -152,14 +145,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 String(!opcoesIdioma.hidden)
             );
 
-        });
+        }, { signal });
 
+        opcoes.forEach(opcao => {
 
-        // Selecionar idioma
-
-        opcoes.forEach(function (opcao) {
-
-            opcao.addEventListener("click", function () {
+            opcao.addEventListener("click", () => {
 
                 idiomaSelecionado.textContent = opcao.dataset.idioma;
 
@@ -169,14 +159,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 botaoIdioma.focus();
 
-            });
+            }, { signal });
 
         });
 
-
-        // Fechar ao clicar fora
-
-        document.addEventListener("click", function (evento) {
+        document.addEventListener("click", evento => {
 
             if (
                 !botaoIdioma.contains(evento.target) &&
@@ -186,17 +173,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 opcoesIdioma.hidden = true;
 
                 botaoIdioma.setAttribute("aria-expanded", "false");
-
             }
 
-        });
-
+        }, { signal });
     }
 
 
-    // =====================================
-    // PLANOS PLUS - MUSIC HUB
-    // =====================================
+    // PLANOS PLUS
 
     const botaoPlanos = document.getElementById("botao-planos");
     const opcoesPlanos = document.getElementById("opcoes-planos");
@@ -221,9 +204,9 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
-        // Abrir ou fechar painel de planos
+        // Abrir ou fechar planos
 
-        botaoPlanos.addEventListener("click", function () {
+        botaoPlanos.addEventListener("click", () => {
 
             opcoesPlanos.hidden = !opcoesPlanos.hidden;
 
@@ -235,27 +218,28 @@ document.addEventListener("DOMContentLoaded", function () {
             if (opcoesPlanos.hidden) {
 
                 if (confirmacaoPlano) {
+
                     confirmacaoPlano.hidden = true;
                 }
 
                 if (mensagemPlano) {
+
                     mensagemPlano.hidden = true;
                 }
 
                 planoSelecionado = "";
-
             }
 
-        });
+        }, { signal });
 
 
-        // Selecionar um plano
+        // Selecionar plano
 
         opcoesPlanos
             .querySelectorAll(".botao-selecionar-plano[data-plano]")
-            .forEach(function (botao) {
+            .forEach(botao => {
 
-                botao.addEventListener("click", function () {
+                botao.addEventListener("click", () => {
 
                     planoSelecionado = botao.dataset.plano;
 
@@ -267,14 +251,14 @@ document.addEventListener("DOMContentLoaded", function () {
                             ". Deseja confirmar essa escolha?";
 
                         confirmacaoPlano.hidden = false;
-
                     }
 
                     if (mensagemPlano) {
+
                         mensagemPlano.hidden = true;
                     }
 
-                });
+                }, { signal });
 
             });
 
@@ -283,7 +267,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (confirmarPlano) {
 
-            confirmarPlano.addEventListener("click", function () {
+            confirmarPlano.addEventListener("click", () => {
 
                 if (planoSelecionado === "") return;
 
@@ -295,46 +279,43 @@ document.addEventListener("DOMContentLoaded", function () {
                         " confirmada com sucesso!";
 
                     mensagemPlano.hidden = false;
-
                 }
 
                 if (confirmacaoPlano) {
+
                     confirmacaoPlano.hidden = true;
                 }
 
                 planoSelecionado = "";
 
-            });
-
+            }, { signal });
         }
 
 
-        // Cancelar seleção do plano
+        // Cancelar plano
 
         if (cancelarPlano) {
 
-            cancelarPlano.addEventListener("click", function () {
+            cancelarPlano.addEventListener("click", () => {
 
                 if (confirmacaoPlano) {
+
                     confirmacaoPlano.hidden = true;
                 }
 
                 if (mensagemPlano) {
+
                     mensagemPlano.hidden = true;
                 }
 
                 planoSelecionado = "";
 
-            });
-
+            }, { signal });
         }
-
     }
 
 
-    // =====================================
     // PRIVACIDADE E STATUS
-    // =====================================
 
     function configurarSelecao(botaoId, opcoesId, textoId) {
 
@@ -347,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Abrir ou fechar menu
 
-        botao.addEventListener("click", function () {
+        botao.addEventListener("click", () => {
 
             menu.hidden = !menu.hidden;
 
@@ -356,15 +337,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 String(!menu.hidden)
             );
 
-        });
+        }, { signal });
 
 
-        // Selecionar opção
+        // Selecionar opcao
 
         menu.querySelectorAll(".opcao-personalizar")
-            .forEach(function (opcao) {
+            .forEach(opcao => {
 
-                opcao.addEventListener("click", function () {
+                opcao.addEventListener("click", () => {
 
                     texto.textContent = opcao.dataset.valor;
 
@@ -374,14 +355,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     botao.focus();
 
-                });
+                }, { signal });
 
             });
 
 
         // Fechar ao clicar fora
 
-        document.addEventListener("click", function (evento) {
+        document.addEventListener("click", evento => {
 
             if (
                 !botao.contains(evento.target) &&
@@ -391,15 +372,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 menu.hidden = true;
 
                 botao.setAttribute("aria-expanded", "false");
-
             }
 
-        });
-
+        }, { signal });
     }
 
-
-    // Seleção de privacidade
 
     configurarSelecao(
         "botao-privacidade",
@@ -407,13 +384,17 @@ document.addEventListener("DOMContentLoaded", function () {
         "privacidade-selecionada"
     );
 
-
-    // Seleção de status
-
     configurarSelecao(
         "botao-status",
         "opcoes-status",
         "status-selecionado"
     );
+}
 
-});
+document.addEventListener(
+    "DOMContentLoaded", iniciarConfiguracoes
+);
+
+document.addEventListener(
+    "musichub:navegacao", iniciarConfiguracoes
+);

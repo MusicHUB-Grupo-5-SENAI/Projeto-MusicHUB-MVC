@@ -1,5 +1,5 @@
+function iniciarFotoPersonalizar() {
 
-document.addEventListener("DOMContentLoaded", function () {
     const inputFoto = document.getElementById("foto");
     const campoFoto = document.getElementById("campo-foto");
     const formularioFoto = document.getElementById("formulario-foto");
@@ -13,10 +13,19 @@ document.addEventListener("DOMContentLoaded", function () {
         !botaoEditarFoto ||
         !botaoCancelarFoto
     ) {
+
         return;
     }
 
-    botaoEditarFoto.addEventListener("click", function () {
+    if (inputFoto.dataset.personalizarIniciado === "true") return;
+
+    inputFoto.dataset.personalizarIniciado = "true";
+
+
+    // EDITAR FOTO
+
+    botaoEditarFoto.addEventListener("click", () => {
+
         campoFoto.hidden = false;
         formularioFoto.hidden = false;
 
@@ -29,14 +38,17 @@ document.addEventListener("DOMContentLoaded", function () {
         botaoEditarFoto.hidden = true;
 
         inputFoto.click();
+
     });
 
+
+    // PRE-VISUALIZACAO
+
     inputFoto.addEventListener("change", function () {
+
         const arquivo = this.files[0];
 
-        if (!arquivo) {
-            return;
-        }
+        if (!arquivo) return;
 
         const formatosPermitidos = [
             "image/jpeg",
@@ -45,20 +57,29 @@ document.addEventListener("DOMContentLoaded", function () {
         ];
 
         if (!formatosPermitidos.includes(arquivo.type)) {
+
             alert("Selecione uma imagem JPG, PNG ou WEBP.");
+
             resetarFoto();
+
             return;
         }
 
         if (arquivo.size > 5 * 1024 * 1024) {
+
             alert("A imagem deve ter no máximo 5 MB.");
+
             resetarFoto();
+
             return;
         }
 
         const leitor = new FileReader();
 
         leitor.onload = function (evento) {
+
+            if (!campoFoto.isConnected) return;
+
             campoFoto.innerHTML = `
                 <img
                     src="${evento.target.result}"
@@ -68,22 +89,46 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         leitor.onerror = function () {
+
+            if (!campoFoto.isConnected) return;
+
             alert("Não foi possível carregar a imagem.");
+
             resetarFoto();
         };
 
         leitor.readAsDataURL(arquivo);
+
     });
 
-    botaoCancelarFoto.addEventListener("click", function () {
+
+    // CANCELAR FOTO
+
+    botaoCancelarFoto.addEventListener("click", () => {
+
         resetarFoto();
+
     });
+
 
     function resetarFoto() {
+
         inputFoto.value = "";
+
         campoFoto.innerHTML = "";
+
         campoFoto.hidden = true;
+
         formularioFoto.hidden = true;
+
         botaoEditarFoto.hidden = false;
     }
-});
+}
+
+document.addEventListener(
+    "DOMContentLoaded", iniciarFotoPersonalizar
+);
+
+document.addEventListener(
+    "musichub:navegacao", iniciarFotoPersonalizar
+);

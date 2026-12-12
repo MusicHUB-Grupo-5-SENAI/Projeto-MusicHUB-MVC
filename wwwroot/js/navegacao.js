@@ -10,11 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
         /^\/$/,
         /^\/Home\/?$/i,
         /^\/Home\/(Index|Explore|Favorito)\/?$/i,
-        /^\/(Musica|Album|Artista|Playlist|Estacoes)(\/Index)?(\/\d+)?\/?$/i
+        /^\/(Musica|Album|Artista|Playlist|Estacoes)(\/Index)?(\/\d+)?\/?$/i,
+        /^\/Capsula(\/Index)?\/?$/i,
+        /^\/Configuracoes\/(Conta|Personalizar|Informacoes)\/?$/i
     ];
-
-
-    // VERIFICAR PAGINA
 
     function paginaPermitida(url) {
 
@@ -65,7 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 estilo.media = "not all";
 
                 estilo.onload = resolve;
-
                 estilo.onerror = reject;
 
                 preparados.push({
