@@ -1,19 +1,30 @@
 @using System.Security.Claims
 
 <header class="cabecalho @(User.IsInRole("Administrador") ? "cabecalho-adm" : "")">
-    <a asp-controller="Home" asp-action="Index" class="logo">
-        <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg" alt="MusicHUB Logo">
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="logo">
+
+        <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg"
+             alt="MusicHUB Logo">
+
     </a>
 
     <div class="busca">
+
         <i class="fa-solid fa-magnifying-glass"></i>
+
         <input type="text" placeholder="O que você busca?">
+
     </div>
 
     <div class="acoes">
-        <button type="button" class="icone-btn sino" aria-label="Notificações">
-            <i class="fa-regular fa-bell"></i>
-        </button>
+
+        @if (User.IsInRole("Ouvinte"))
+        {
+            <partial name="_Notificacao" />
+        }
 
         @if (User.IsInRole("Administrador"))
         {
@@ -22,7 +33,9 @@
                asp-route-id="@User.FindFirst(ClaimTypes.NameIdentifier)?.Value"
                class="icone-btn avatar"
                aria-label="Perfil">
+
                 <i class="fa-solid fa-circle-user"></i>
+
             </a>
         }
         else
@@ -31,8 +44,12 @@
                asp-action="Conta"
                class="icone-btn avatar"
                aria-label="Perfil">
+
                 <i class="fa-solid fa-circle-user"></i>
+
             </a>
         }
+
     </div>
+
 </header>

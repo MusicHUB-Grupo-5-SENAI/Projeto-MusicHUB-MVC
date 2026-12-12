@@ -1,16 +1,5 @@
 function iniciarHome() {
 
-    const sino = document.querySelector(".sino");
-
-    if (sino && sino.dataset.iniciado !== "true") {
-
-        sino.dataset.iniciado = "true";
-
-        sino.addEventListener("click", () => {
-            sino.classList.toggle("ativo");
-        });
-    }
-
     const slides = document.querySelectorAll(".banner-slide");
 
     const anterior = document.querySelector(".banner-seta.esquerda");
@@ -103,7 +92,9 @@ function iniciarHome() {
 
     proximo.addEventListener("click", () => {
 
-        avancar();
+        indiceAtual = buscarIndice(indiceAtual + 1);
+
+        atualizarCarrossel();
 
         iniciarAutomatico();
     });
