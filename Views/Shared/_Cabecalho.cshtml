@@ -5,9 +5,10 @@
         <img src="~/imgs/Logo_superior_esquerdo-MusicHub.svg" alt="MusicHUB Logo">
     </a>
 
-    <div class="busca">
+    <div class="busca" data-url="@Url.Action("Busca", "Busca")">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" placeholder="O que você busca?">
+        <input type="text" placeholder="O que você busca?" autocomplete="off" class="input-busca">
+        <ul class="lista-busca" hidden></ul>
     </div>
 
     <div class="acoes">
