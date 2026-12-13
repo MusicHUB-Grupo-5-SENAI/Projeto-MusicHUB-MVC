@@ -65,10 +65,17 @@
                 {
                     <div class="infos-icones">
 
-                        <i class="fa-solid fa-play"></i>
+                        <button type="button"
+                                class="btn-play-album"
+                                title="Reproduzir álbum">
+
+                            <i class="fa-solid fa-play"></i>
+
+                        </button>
 
                         <button type="button" class="btn-favorito @(Model.EhFavorito ? "favoritado" : "")"
-                                data-id="@Model.IdAlbum" data-url="@Url.Action("ToggleFavorito", "Album")"
+                                data-id="@Model.IdAlbum"
+                                data-url="@Url.Action("ToggleFavorito", "Album")"
                                 data-parametro="idAlbum"
                                 title="@(Model.EhFavorito ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
@@ -76,7 +83,14 @@
 
                         </button>
 
-                        <i class="fa-solid fa-shuffle"></i>
+                        <button type="button"
+                                class="btn-aleatorio-album"
+                                title="Reproduzir aleatoriamente">
+
+                            <i class="fa-solid fa-shuffle"></i>
+
+                        </button>
+
                         <i class="fa-regular fa-circle-down"></i>
                         <i class="fa-solid fa-ellipsis"></i>
 
@@ -108,9 +122,29 @@
 
                 @foreach (var musica in Model.Faixas)
                 {
-                    <div class="musica-linha">
+                    <div class="musica-linha faixa-album"
+                         data-id="@musica.IdMusica"
+                         data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
+                         data-titulo="@musica.NomeMusica"
+                         data-artista="@musica.NomesArtistas"
+                         data-capa="@Url.Content("~/" + Model.ImagemAlbum.TrimStart('/'))">
 
-                        <span class="numero">@musica.Numero</span>
+                        @if (User.IsInRole("Ouvinte"))
+                        {
+                            <button type="button"
+                                    class="btn-play-faixa"
+                                    title="Reproduzir @musica.NomeMusica">
+
+                                <span class="numero">@musica.Numero</span>
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="numero">@musica.Numero</span>
+                        }
 
                         <div class="musica-textos">
 
@@ -145,7 +179,8 @@
                         @if (User.IsInRole("Ouvinte"))
                         {
                             <button type="button" class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
-                                    data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
+                                    data-id="@musica.IdMusica"
+                                    data-url="@Url.Action("ToggleFavorito", "Musica")"
                                     data-parametro="idMusica"
                                     title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 

@@ -339,3 +339,45 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* REPRODUCAO DO ALBUM */
+
+.btn-play-album,
+.btn-aleatorio-album,
+.btn-play-faixa {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-play-album,
+.btn-aleatorio-album {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-play-faixa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    min-width: 24px;
+}
+
+.btn-play-faixa i {
+    display: none;
+}
+
+.faixa-album:hover .btn-play-faixa .numero,
+.faixa-atual .btn-play-faixa .numero {
+    display: none;
+}
+
+.faixa-album:hover .btn-play-faixa i,
+.faixa-atual .btn-play-faixa i {
+    display: inline-block;
+}
