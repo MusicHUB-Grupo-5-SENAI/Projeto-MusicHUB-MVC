@@ -180,49 +180,82 @@ document.addEventListener("DOMContentLoaded", () => {
                 pagina, resposta.url
             );
 
-            await new Promise((resolve, reject) => {
 
-                requestAnimationFrame(() => {
+            // TROCAR CONTEUDO
 
-                    try {
+            function trocarConteudo() {
 
-                        document.dispatchEvent(
-                            new CustomEvent("musichub:saida")
-                        );
+                document.dispatchEvent(
+                    new CustomEvent("musichub:saida")
+                );
 
-                        if (salvarHistorico) {
+                if (salvarHistorico) {
 
-                            history.pushState({}, "", url);
-                        }
+                    history.pushState({}, "", url);
+                }
 
-                        aplicarEstilos(estilos);
+                aplicarEstilos(estilos);
 
-                        atual.replaceWith(conteudo);
+                atual.replaceWith(conteudo);
 
-                        atualizarMenu(pagina);
+                atualizarMenu(pagina);
 
-                        document.title = pagina.title;
+                document.title = pagina.title;
 
-                        conteudo.scrollTop = 0;
+                conteudo.scrollTop = 0;
 
-                        window.scrollTo(0, 0);
+                window.scrollTo(0, 0);
 
-                        window.musicHubPlayer?.atualizarIcones();
+                window.musicHubPlayer?.atualizarIcones?.();
 
-                        document.dispatchEvent(
-                            new CustomEvent("musichub:navegacao")
-                        );
+                document.dispatchEvent(
+                    new CustomEvent("musichub:navegacao")
+                );
+            }
 
-                        resolve();
 
-                    } catch (erro) {
+            // TRANSICAO SUAVE
 
-                        reject(erro);
-                    }
+            const reduzirMovimento = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (document.startViewTransition && !reduzirMovimento) {
+
+                const transicao = document.startViewTransition(() => {
+
+                    trocarConteudo();
 
                 });
 
-            });
+                await transicao.updateCallbackDone;
+
+                await transicao.finished;
+
+            } else {
+
+                trocarConteudo();
+
+                if (!reduzirMovimento && conteudo.animate) {
+
+                    conteudo.animate(
+                        [
+                            {
+                                opacity: 0.25,
+                                transform: "translateY(6px)"
+                            },
+                            {
+                                opacity: 1,
+                                transform: "translateY(0)"
+                            }
+                        ],
+                        {
+                            duration: 320,
+                            easing: "ease-out"
+                        }
+                    );
+                }
+            }
 
         } catch (erro) {
 
