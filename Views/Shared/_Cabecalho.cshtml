@@ -11,11 +11,16 @@
 
     </a>
 
-    <div class="busca">
+    <div class="busca" data-url="@Url.Action("Busca", "Busca")">
 
         <i class="fa-solid fa-magnifying-glass"></i>
 
-        <input type="text" placeholder="O que você busca?">
+        <input type="text"
+               placeholder="O que você busca?"
+               autocomplete="off"
+               class="input-busca">
+
+        <ul class="lista-busca" hidden></ul>
 
     </div>
 
@@ -48,6 +53,7 @@
                 <i class="fa-solid fa-circle-user"></i>
 
             </a>
+
         }
 
     </div>
