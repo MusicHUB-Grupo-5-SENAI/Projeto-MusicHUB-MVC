@@ -60,6 +60,38 @@
     font-size: 25px;
 }
 
+/* ---------- Ícone de edição ---------- */
+
+.artista-info .infos-icones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px clamp(20px, 2.5vw, 35px);
+    margin-top: 24px;
+}
+
+.artista-info .infos-icones a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.artista-info .infos-icones i {
+    font-size: 35px;
+    color: var(--vermelho);
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.2s;
+}
+
+.artista-info .infos-icones i:hover {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6px color-mix(in srgb,
+                var(--vermelho) 80%,
+                transparent));
+}
+
 /* ---------- Reprodução ---------- */
 
 .btn-play-lista,
@@ -159,7 +191,7 @@
     background: var(--fundo-card-hover);
 }
 
-.album-card > a {
+.album-card>a {
     display: block;
     width: 100%;
     min-width: 0;
@@ -308,13 +340,9 @@
 .musica-favoritar:hover {
     opacity: 1;
     transform: scale(1.1);
-    filter: drop-shadow(
-        0 0 6px color-mix(
-            in srgb,
-            var(--vermelho) 80%,
-            transparent
-        )
-    );
+    filter: drop-shadow(0 0 6px color-mix(in srgb,
+                var(--vermelho) 80%,
+                transparent));
 }
 
 .musica-duracao {

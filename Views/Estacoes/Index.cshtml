@@ -39,48 +39,50 @@
 
                 <div class="infos-icones">
 
-                    @if (User.IsInRole("Ouvinte"))
+                    @if (User.IsInRole("Administrador"))
                     {
-                        <button type="button"
-                                class="btn-play-lista"
-                                data-lista="musicas-estacao"
-                                title="Reproduzir estação"
+                        @if (Model.IdEstacao.HasValue)
+                        {
+                            <a asp-controller="Estacoes" asp-action="Editar" asp-route-id="@Model.IdEstacao"
+                               title="Editar estação" aria-label="Editar estação">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </a>
+                        }
+                    }
+                    else if (User.IsInRole("Ouvinte"))
+                    {
+                        <button type="button" class="btn-play-lista" data-lista="musicas-estacao" title="Reproduzir estação"
                                 disabled="@(!Model.Musicas.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
 
                             <i class="fa-solid fa-play"></i>
 
                         </button>
-                    }
 
-                    @if (User.IsInRole("Ouvinte") && Model.IdEstacao.HasValue)
-                    {
-                        <button type="button"
-                                class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
-                                data-id="@Model.IdEstacao"
-                                data-url="@Url.Action("ToggleFavorito", "Estacoes")"
-                                data-parametro="idEstacao"
-                                title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
+                        @if (Model.IdEstacao.HasValue)
+                        {
+                            <button type="button" class="btn-favorito @(Model.EhFavorita ? "favoritado" : "")"
+                                    data-id="@Model.IdEstacao" data-url="@Url.Action("ToggleFavorito", "Estacoes")"
+                                    data-parametro="idEstacao"
+                                    title="@(Model.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
-                            <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
+                                <i class="@(Model.EhFavorita ? "fa-solid" : "fa-regular") fa-heart"></i>
 
-                        </button>
-                    }
+                            </button>
+                        }
 
-                    @if (User.IsInRole("Ouvinte"))
-                    {
-                        <button type="button"
-                                class="btn-aleatorio-lista"
-                                data-lista="musicas-estacao"
+                        <button type="button" class="btn-aleatorio-lista" data-lista="musicas-estacao"
                                 title="Reproduzir estação em ordem aleatória"
                                 disabled="@(!Model.Musicas.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
 
                             <i class="fa-solid fa-shuffle"></i>
 
                         </button>
-                    }
 
-                    <i class="fa-regular fa-circle-down"></i>
-                    <i class="fa-solid fa-ellipsis"></i>
+                        <i class="fa-regular fa-circle-down"></i>
+                        <i class="fa-solid fa-ellipsis"></i>
+                    }
 
                 </div>
 
@@ -109,18 +111,14 @@
 
                 @foreach (var musica in Model.Musicas)
                 {
-                    <div class="musica-linha item-player"
-                         data-id="@musica.IdMusica"
+                    <div class="musica-linha item-player" data-id="@musica.IdMusica"
                          data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
-                         data-titulo="@musica.Nome"
-                         data-artista="@musica.Artistas"
+                         data-titulo="@musica.Nome" data-artista="@musica.Artistas"
                          data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
                         @if (User.IsInRole("Ouvinte"))
                         {
-                            <button type="button"
-                                    class="numero btn-play-item"
-                                    title="Reproduzir @musica.Nome"
+                            <button type="button" class="numero btn-play-item" title="Reproduzir @musica.Nome"
                                     disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
 
                                 <span>@musica.Numero</span>
@@ -136,9 +134,7 @@
 
                         <div class="musica-textos">
 
-                            <a asp-controller="Musica"
-                               asp-action="Index"
-                               asp-route-id="@musica.IdMusica">
+                            <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
 
                                 <strong>@musica.Nome</strong>
 
@@ -150,8 +146,7 @@
                                 {
                                     var artista = musica.ListaArtistas[i];
 
-                                    <a asp-controller="Artista"
-                                       asp-action="Index"
+                                    <a asp-controller="Artista" asp-action="Index"
                                        asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                     @if (i < musica.ListaArtistas.Count - 1)
@@ -171,10 +166,8 @@
 
                         @if (User.IsInRole("Ouvinte"))
                         {
-                            <button type="button"
-                                    class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
-                                    data-id="@musica.IdMusica"
-                                    data-url="@Url.Action("ToggleFavorito", "Musica")"
+                            <button type="button" class="btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
+                                    data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
                                     data-parametro="idMusica"
                                     title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 
