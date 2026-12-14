@@ -11,12 +11,14 @@
 <partial name="_Cabecalho" />
 <partial name="_MenuLateral" />
 
-<main class="conteudo-principal">
+<main class="conteudo-principal pagina-configuracoes">
 
     <div class="configuracoes">
+
         <h1 class="configuracoes-titulos">Configurações</h1>
 
         <nav class="configuracoes-aba">
+
             <a asp-controller="Configuracoes" asp-action="Conta" class="item-aba">
                 Conta
             </a>
@@ -28,10 +30,15 @@
             <a asp-controller="Configuracoes" asp-action="Personalizar" class="item-aba-ativa">
                 Personalizar perfil
             </a>
+
         </nav>
 
         <hr class="divisao" />
+
     </div>
+
+
+    <!-- MENSAGENS -->
 
     @if (TempData["SucessoPersonalizar"] != null)
     {
@@ -47,69 +54,101 @@
         </p>
     }
 
-    <!-- Alterar foto -->
+
+    <!-- ALTERAR FOTO -->
+
     <div class="grid-alterar-foto">
 
         <div>
-            <h2 class="configuracoes-titulo">Alterar foto de perfil</h2>
-            <p class="configuracoes-subtitulo">Altere a sua foto de perfil.</p>
+
+            <h2 class="configuracoes-titulo">Foto de perfil</h2>
+
+            <p class="configuracoes-subtitulo">
+                Personalize a imagem do seu perfil no MusicHUB.
+            </p>
+
         </div>
 
         <div class="area-foto-personalizar">
 
-            <!-- Ícone exibido inicialmente -->
             <button type="button" class="botao-editar-foto" id="botao-editar-foto" aria-label="Selecionar nova foto">
+
                 <img src="~/imgs/editar-foto.png" alt="Editar foto">
+
             </button>
 
-            <!-- Formulário de alteração da foto -->
             <form asp-controller="Configuracoes" asp-action="AlterarFoto" method="post" enctype="multipart/form-data"
                   id="formulario-foto" class="formulario-foto" hidden>
 
-                <!-- Pré-visualização à esquerda -->
+                <!-- PRÉ-VISUALIZAÇÃO -->
+
                 <div id="campo-foto" hidden>
+
                     <div class="mensagem-pre-visualizacao">
                         Pré-visualização da foto
                     </div>
+
                 </div>
 
-                <!-- Seleção de arquivo à direita -->
+
+                <!-- SELEÇÃO DE ARQUIVO -->
+
                 <div class="campo-configuracao">
+
                     <label for="foto">Escolha uma imagem</label>
 
                     <input type="file" id="foto" name="Foto" accept=".jpg,.jpeg,.png,.webp">
 
-                    <small>JPG, PNG ou WEBP. Máximo de 5 MB.</small>
+                    <small>
+                        JPG, PNG ou WEBP. Máximo de 5 MB.
+                    </small>
+
                 </div>
 
-                <!-- Botões abaixo -->
+
+                <!-- BOTÕES -->
+
                 <div class="botoes-edicao">
+
                     <button type="submit" class="botao-configuracoes">
                         Salvar foto
                     </button>
 
                     <button type="button" class="botao-cancelar-configuracao" id="cancelar-foto">
+
                         Cancelar
+
                     </button>
+
                 </div>
 
             </form>
 
         </div>
+
     </div>
 
-    <!-- Alterar nome -->
+
+    <!-- ALTERAR NOME -->
+
     <div class="grid-alterar-nome">
 
         <div>
-            <h2 class="configuracoes-titulo">Alterar nome de usuário</h2>
-            <p class="configuracoes-subtitulo">Altere o seu nome de usuário.</p>
+
+            <h2 class="configuracoes-titulo">Nome de usuário</h2>
+
+            <p class="configuracoes-subtitulo">
+                Altere o nome exibido no seu perfil.
+            </p>
+
         </div>
 
         <div class="linha-configuracao">
 
             <button type="button" class="botao-configuracoes" id="botao-alterar-nome">
+
                 Alterar nome
+
             </button>
 
             <div id="formulario-nome" class="formulario-configuracao" hidden>
@@ -117,33 +156,49 @@
                 <form asp-controller="Configuracoes" asp-action="AlterarNome" method="post">
 
                     <div class="campo-configuracao">
+
                         <label for="novoNome">Novo nome</label>
 
                         <input type="text" id="novoNome" name="novoNome" value="@nomeUsuario" maxlength="100"
                                placeholder="Digite seu novo nome" required>
+
                     </div>
 
                     <div class="botoes-edicao">
+
                         <button type="submit" class="botao-configuracoes">
                             Salvar
                         </button>
 
                         <button type="button" class="botao-cancelar-configuracao" id="cancelar-nome">
+
                             Cancelar
+
                         </button>
+
                     </div>
 
                 </form>
+
             </div>
+
         </div>
+
     </div>
 
-    <!-- Privacidade -->
+
+    <!-- PRIVACIDADE -->
+
     <div class="grid-privacidade">
 
         <div>
+
             <h2 class="configuracoes-titulo">Privacidade do perfil</h2>
-            <p class="configuracoes-subtitulo">Altere a privacidade da sua conta.</p>
+
+            <p class="configuracoes-subtitulo">
+                Escolha a privacidade do seu perfil.
+            </p>
+
         </div>
 
         <div class="area-selecao-personalizar">
@@ -152,28 +207,44 @@
                     aria-expanded="false" aria-controls="opcoes-privacidade">
 
                 <span id="privacidade-selecionada">Pública</span>
+
                 <img src="~/imgs/seta-baixo.svg" alt="">
+
             </button>
 
             <div class="opcoes-personalizar" id="opcoes-privacidade" hidden>
 
                 <button type="button" class="opcao-personalizar" data-valor="Pública">
+
                     Pública
+
                 </button>
 
                 <button type="button" class="opcao-personalizar" data-valor="Privada">
+
                     Privada
+
                 </button>
+
             </div>
+
         </div>
+
     </div>
 
-    <!-- Status -->
+
+    <!-- STATUS -->
+
     <div class="grid-status">
 
         <div>
+
             <h2 class="configuracoes-titulo">Status</h2>
-            <p class="configuracoes-subtitulo">Altere o status do seu perfil.</p>
+
+            <p class="configuracoes-subtitulo">
+                Escolha como seu status será exibido.
+            </p>
+
         </div>
 
         <div class="area-selecao-personalizar">
@@ -182,20 +253,29 @@
                     aria-expanded="false" aria-controls="opcoes-status">
 
                 <span id="status-selecionado">Online</span>
+
                 <img src="~/imgs/seta-baixo.svg" alt="">
+
             </button>
 
             <div class="opcoes-personalizar" id="opcoes-status" hidden>
 
                 <button type="button" class="opcao-personalizar" data-valor="Online">
+
                     Online
+
                 </button>
 
                 <button type="button" class="opcao-personalizar" data-valor="Offline">
+
                     Offline
+
                 </button>
+
             </div>
+
         </div>
+
     </div>
 
     <partial name="_Rodape" />

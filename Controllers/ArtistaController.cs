@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -342,6 +343,329 @@ public class ArtistaController : Controller
             nameof(Index),
             new { id = artista.IdArtista }
         );
+    }
+
+
+    // =====================================
+    // EDITAR ARTISTA - GET
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var artista = await _context.Artista
+            .AsNoTracking()
+            .Include(a => a.IdGeneroMusical)
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
+
+        if (artista == null)
+        {
+            return NotFound();
+        }
+
+        var model = new EditarArtistaViewModel
+        {
+            IdArtista = artista.IdArtista,
+
+            Nome = artista.Nome,
+
+            Nacionalidade = artista.Nacionalidade,
+
+            ImagemAtual = artista.ImagemArtista,
+
+            GeneroSelecionado = artista.IdGeneroMusical
+                .Select(g => (int?)g.IdGeneroMusical)
+                .FirstOrDefault(),
+
+            GenerosDisponiveis = await _context.GeneroMusical
+                .AsNoTracking()
+                .OrderBy(g => g.Nome)
+                .ToListAsync()
+        };
+
+        return View(model);
+    }
+
+
+    // =====================================
+    // EDITAR ARTISTA - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Editar(
+        int id,
+        EditarArtistaViewModel model)
+    {
+        if (id != model.IdArtista)
+        {
+            return BadRequest();
+        }
+
+
+        // Buscar artista
+
+        var artista = await _context.Artista
+            .AsTracking()
+            .Include(a => a.IdGeneroMusical)
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
+
+        if (artista == null)
+        {
+            return NotFound();
+        }
+
+        model.ImagemAtual = artista.ImagemArtista;
+
+
+        // Validar nova foto, caso selecionada
+
+        if (model.Foto != null)
+        {
+            var extensao = Path.GetExtension(model.Foto.FileName)
+                .ToLowerInvariant();
+
+            string[] extensoesPermitidas =
+            {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp"
+            };
+
+            if (model.Foto.Length == 0)
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Selecione uma imagem válida."
+                );
+            }
+            else if (!extensoesPermitidas.Contains(extensao))
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Formato de imagem inválido. Use JPG, PNG ou WEBP."
+                );
+            }
+        }
+
+
+        // Validar gênero musical
+
+        GeneroMusical? genero = null;
+
+        if (!model.GeneroSelecionado.HasValue)
+        {
+            ModelState.AddModelError(
+                "GeneroSelecionado",
+                "Selecione um gênero musical."
+            );
+        }
+        else
+        {
+            genero = await _context.GeneroMusical
+                .AsTracking()
+                .FirstOrDefaultAsync(g =>
+                    g.IdGeneroMusical == model.GeneroSelecionado.Value);
+
+            if (genero == null)
+            {
+                ModelState.AddModelError(
+                    "GeneroSelecionado",
+                    "O gênero musical selecionado é inválido."
+                );
+            }
+        }
+
+
+        // Retornar formulário caso existam erros
+
+        if (!ModelState.IsValid)
+        {
+            model.GenerosDisponiveis = await _context.GeneroMusical
+                .AsNoTracking()
+                .OrderBy(g => g.Nome)
+                .ToListAsync();
+
+            return View(model);
+        }
+
+
+        // Atualizar informações do artista
+
+        artista.Nome = model.Nome;
+
+        artista.Nacionalidade = model.Nacionalidade;
+
+
+        // Atualizar gênero musical
+
+        artista.IdGeneroMusical.Clear();
+
+        artista.IdGeneroMusical.Add(genero!);
+
+
+        // Atualizar foto somente se uma nova for selecionada
+
+        string? caminhoNovaFoto = null;
+
+        try
+        {
+            if (model.Foto != null)
+            {
+                var pasta = Path.Combine(
+                    _environment.WebRootPath,
+                    "imgs",
+                    "artistas"
+                );
+
+                Directory.CreateDirectory(pasta);
+
+                var extensaoArquivo = Path.GetExtension(
+                    model.Foto.FileName
+                ).ToLowerInvariant();
+
+                var nomeArquivo =
+                    Guid.NewGuid().ToString() + extensaoArquivo;
+
+                caminhoNovaFoto = Path.Combine(pasta, nomeArquivo);
+
+                using (var stream = new FileStream(
+                    caminhoNovaFoto,
+                    FileMode.CreateNew))
+                {
+                    await model.Foto.CopyToAsync(stream);
+                }
+
+                artista.ImagemArtista =
+                    "/imgs/artistas/" + nomeArquivo;
+            }
+
+
+            // Salvar alterações
+
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex) when (
+            ex is DbUpdateException ||
+            ex is IOException ||
+            ex is UnauthorizedAccessException)
+        {
+            if (caminhoNovaFoto != null)
+            {
+                try
+                {
+                    System.IO.File.Delete(caminhoNovaFoto);
+                }
+                catch (IOException)
+                {
+                }
+                catch (UnauthorizedAccessException)
+                {
+                }
+            }
+
+            ModelState.AddModelError(
+                string.Empty,
+                "Não foi possível salvar as alterações do artista."
+            );
+
+            model.GenerosDisponiveis = await _context.GeneroMusical
+                .AsNoTracking()
+                .OrderBy(g => g.Nome)
+                .ToListAsync();
+
+            return View(model);
+        }
+
+
+        // Mensagem de sucesso
+
+        TempData["Sucesso"] = "Artista atualizado com sucesso!";
+
+
+        // Redirecionar para a página do artista
+
+        return RedirectToAction(
+            nameof(Index),
+            new { id = artista.IdArtista }
+        );
+    }
+
+
+    // =====================================
+    // EXCLUIR ARTISTA - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var artista = await _context.Artista
+            .AsTracking()
+            .Include(a => a.IdAlbum)
+            .Include(a => a.IdMusica)
+            .Include(a => a.IdGeneroMusical)
+            .Include(a => a.FavoritoArtista)
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
+
+        if (artista == null)
+        {
+            return NotFound();
+        }
+
+
+        // Impedir exclusão caso existam conteúdos vinculados
+
+        if (artista.IdAlbum.Any() || artista.IdMusica.Any())
+        {
+            TempData["Erro"] =
+                "Não é possível excluir este artista enquanto ele possuir músicas ou álbuns vinculados.";
+
+            return RedirectToAction(
+                nameof(Editar),
+                new { id }
+            );
+        }
+
+
+        // Remover relacionamentos com favoritos
+
+        _context.FavoritoArtista.RemoveRange(
+            artista.FavoritoArtista
+        );
+
+
+        // Remover relacionamento com gênero musical
+
+        artista.IdGeneroMusical.Clear();
+
+
+        // Excluir artista
+
+        _context.Artista.Remove(artista);
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] =
+                "Não foi possível excluir o artista.";
+
+            return RedirectToAction(
+                nameof(Editar),
+                new { id }
+            );
+        }
+
+        TempData["Sucesso"] = "Artista excluído com sucesso!";
+
+        return RedirectToAction("Explore", "Home");
     }
 
 

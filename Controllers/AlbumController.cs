@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -77,6 +78,7 @@ public class AlbumController : Controller
 
         var totalSegundos = faixasOrdenadas
             .Sum(m => m.DuracaoSegundos);
+
 
         // Buscar músicas relacionadas aos artistas do álbum
 
@@ -180,11 +182,10 @@ public class AlbumController : Controller
         return View(vm);
     }
 
+
     // =====================================
     // CADASTRAR ÁLBUM - GET
     // =====================================
-
-    // GET: /Album/Cadastrar
 
     [Authorize(Roles = "Administrador")]
     [HttpGet]
@@ -205,8 +206,6 @@ public class AlbumController : Controller
     // =====================================
     // CADASTRAR ÁLBUM - POST
     // =====================================
-
-    // POST: /Album/Cadastrar
 
     [Authorize(Roles = "Administrador")]
     [HttpPost]
@@ -363,6 +362,349 @@ public class AlbumController : Controller
             nameof(Index),
             new { id = album.IdAlbum }
         );
+    }
+
+
+    // =====================================
+    // EDITAR ÁLBUM - GET
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var album = await _context.Album
+            .AsNoTracking()
+            .Include(a => a.IdArtista)
+            .FirstOrDefaultAsync(a => a.IdAlbum == id);
+
+        if (album == null)
+        {
+            return NotFound();
+        }
+
+
+        // Preencher formulário com os dados atuais
+
+        var model = new EditarAlbumViewModel
+        {
+            IdAlbum = album.IdAlbum,
+
+            TituloAlbum = album.TituloAlbum,
+
+            DataLancamento = album.DataLancamento,
+
+            ImagemAtual = album.ImagemAlbum,
+
+            ArtistasSelecionados = album.IdArtista
+                .Select(a => a.IdArtista)
+                .ToList(),
+
+            ArtistasDisponiveis = await _context.Artista
+                .AsNoTracking()
+                .OrderBy(a => a.Nome)
+                .ToListAsync()
+        };
+
+        return View(model);
+    }
+
+
+    // =====================================
+    // EDITAR ÁLBUM - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Editar(
+        int id,
+        EditarAlbumViewModel model)
+    {
+        if (id != model.IdAlbum)
+        {
+            return BadRequest();
+        }
+
+
+        // Buscar álbum
+
+        var album = await _context.Album
+            .AsTracking()
+            .Include(a => a.IdArtista)
+            .FirstOrDefaultAsync(a => a.IdAlbum == id);
+
+        if (album == null)
+        {
+            return NotFound();
+        }
+
+        model.ImagemAtual = album.ImagemAlbum;
+
+
+        // Validar nova imagem, caso selecionada
+
+        if (model.Foto != null)
+        {
+            var extensao = Path.GetExtension(model.Foto.FileName)
+                .ToLowerInvariant();
+
+            string[] extensoesPermitidas =
+            {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp"
+            };
+
+            if (model.Foto.Length == 0)
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Selecione uma imagem válida."
+                );
+            }
+            else if (!extensoesPermitidas.Contains(extensao))
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Formato de imagem inválido. Use JPG, PNG ou WEBP."
+                );
+            }
+        }
+
+
+        // Validar artistas selecionados
+
+        var idsUnicos = model.ArtistasSelecionados?
+            .Distinct()
+            .ToList() ?? new List<int>();
+
+        var artistas = new List<Artista>();
+
+        if (!idsUnicos.Any())
+        {
+            ModelState.AddModelError(
+                "ArtistasSelecionados",
+                "Selecione pelo menos um artista."
+            );
+        }
+        else
+        {
+            artistas = await _context.Artista
+                .AsTracking()
+                .Where(a => idsUnicos.Contains(a.IdArtista))
+                .ToListAsync();
+
+            if (artistas.Count != idsUnicos.Count)
+            {
+                ModelState.AddModelError(
+                    "ArtistasSelecionados",
+                    "Um ou mais artistas selecionados são inválidos."
+                );
+            }
+        }
+
+
+        // Retornar formulário caso existam erros
+
+        if (!ModelState.IsValid)
+        {
+            model.ArtistasDisponiveis = await _context.Artista
+                .AsNoTracking()
+                .OrderBy(a => a.Nome)
+                .ToListAsync();
+
+            return View(model);
+        }
+
+
+        // Atualizar informações do álbum
+
+        album.TituloAlbum = model.TituloAlbum;
+
+        album.DataLancamento = model.DataLancamento!.Value;
+
+
+        // Atualizar relacionamento com artistas
+
+        var artistasRemovidos = album.IdArtista
+            .Where(a => !idsUnicos.Contains(a.IdArtista))
+            .ToList();
+
+        foreach (var artista in artistasRemovidos)
+        {
+            album.IdArtista.Remove(artista);
+        }
+
+        foreach (var artista in artistas)
+        {
+            if (!album.IdArtista.Any(a =>
+                a.IdArtista == artista.IdArtista))
+            {
+                album.IdArtista.Add(artista);
+            }
+        }
+
+
+        // Atualizar capa somente se uma nova for selecionada
+
+        string? caminhoNovaFoto = null;
+
+        try
+        {
+            if (model.Foto != null)
+            {
+                var pasta = Path.Combine(
+                    _environment.WebRootPath,
+                    "imgs",
+                    "albuns"
+                );
+
+                Directory.CreateDirectory(pasta);
+
+                var extensaoArquivo = Path.GetExtension(
+                    model.Foto.FileName
+                ).ToLowerInvariant();
+
+                var nomeArquivo =
+                    Guid.NewGuid().ToString() + extensaoArquivo;
+
+                caminhoNovaFoto = Path.Combine(pasta, nomeArquivo);
+
+                using (var stream = new FileStream(
+                    caminhoNovaFoto,
+                    FileMode.CreateNew))
+                {
+                    await model.Foto.CopyToAsync(stream);
+                }
+
+                album.ImagemAlbum =
+                    "/imgs/albuns/" + nomeArquivo;
+            }
+
+
+            // Salvar alterações
+
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex) when (
+            ex is DbUpdateException ||
+            ex is IOException ||
+            ex is UnauthorizedAccessException)
+        {
+            if (caminhoNovaFoto != null)
+            {
+                try
+                {
+                    System.IO.File.Delete(caminhoNovaFoto);
+                }
+                catch (IOException)
+                {
+                }
+                catch (UnauthorizedAccessException)
+                {
+                }
+            }
+
+            ModelState.AddModelError(
+                string.Empty,
+                "Não foi possível salvar as alterações do álbum."
+            );
+
+            model.ArtistasDisponiveis = await _context.Artista
+                .AsNoTracking()
+                .OrderBy(a => a.Nome)
+                .ToListAsync();
+
+            return View(model);
+        }
+
+
+        // Mensagem de sucesso
+
+        TempData["Sucesso"] = "Álbum atualizado com sucesso!";
+
+
+        // Redirecionar para a página do álbum
+
+        return RedirectToAction(
+            nameof(Index),
+            new { id = album.IdAlbum }
+        );
+    }
+
+
+    // =====================================
+    // EXCLUIR ÁLBUM - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var album = await _context.Album
+            .AsTracking()
+            .Include(a => a.Musica)
+            .Include(a => a.IdArtista)
+            .Include(a => a.FavoritoAlbum)
+            .FirstOrDefaultAsync(a => a.IdAlbum == id);
+
+        if (album == null)
+        {
+            return NotFound();
+        }
+
+
+        // Impedir exclusão caso existam músicas vinculadas
+
+        if (album.Musica.Any())
+        {
+            TempData["Erro"] =
+                "Não é possível excluir este álbum enquanto ele possuir músicas vinculadas.";
+
+            return RedirectToAction(
+                nameof(Editar),
+                new { id }
+            );
+        }
+
+
+        // Remover relacionamentos com favoritos
+
+        _context.FavoritoAlbum.RemoveRange(
+            album.FavoritoAlbum
+        );
+
+
+        // Remover relacionamentos com artistas
+
+        album.IdArtista.Clear();
+
+
+        // Excluir álbum
+
+        _context.Album.Remove(album);
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] =
+                "Não foi possível excluir o álbum.";
+
+            return RedirectToAction(
+                nameof(Editar),
+                new { id }
+            );
+        }
+
+        TempData["Sucesso"] = "Álbum excluído com sucesso!";
+
+        return RedirectToAction("Explore", "Home");
     }
 
 
