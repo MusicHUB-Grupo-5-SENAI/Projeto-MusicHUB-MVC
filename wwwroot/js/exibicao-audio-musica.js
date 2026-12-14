@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const inputAudio = document.getElementById("arquivo-audio");
@@ -31,8 +32,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     audio.preload = "metadata";
 
+
+    // =====================================
+    // IDENTIFICAR CADASTRO OU EDIÇÃO
+    // =====================================
+
+    const modoEdicao =
+        inputAudio.dataset.modoEdicao === "true";
+
+    const audioAtual =
+        inputAudio.dataset.audioAtual || "";
+
+    const duracaoAtual =
+        Number(inputAudio.dataset.duracaoAtual || 0);
+
     let urlAudio = null;
+
     let duracaoIdentificada = false;
+
+    let reproduzindoArquivoAtual = false;
 
     const mensagemInicial =
         "A duração será identificada automaticamente ao selecionar o MP3.";
@@ -47,9 +65,28 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!Number.isFinite(segundos)) return "0:00";
 
         const minutos = Math.floor(segundos / 60);
+
         const segundosRestantes = Math.floor(segundos % 60);
 
         return `${minutos}:${String(segundosRestantes).padStart(2, "0")}`;
+
+    }
+
+
+    // =====================================
+    // PREENCHER DURAÇÃO
+    // =====================================
+
+    function preencherDuracao(totalSegundos) {
+
+        duracaoMinutos.value =
+            Math.floor(totalSegundos / 60);
+
+        duracaoSegundos.value =
+            totalSegundos % 60;
+
+        duracaoAudio.textContent =
+            formatarTempo(totalSegundos);
 
     }
 
@@ -62,15 +99,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (audio.paused) {
 
-            botaoPlay.innerHTML = '<i class="fa-solid fa-play"></i>';
+            botaoPlay.innerHTML =
+                '<i class="fa-solid fa-play"></i>';
 
-            botaoPlay.setAttribute("aria-label", "Reproduzir áudio");
+            botaoPlay.setAttribute(
+                "aria-label",
+                "Reproduzir áudio"
+            );
 
         } else {
 
-            botaoPlay.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            botaoPlay.innerHTML =
+                '<i class="fa-solid fa-pause"></i>';
 
-            botaoPlay.setAttribute("aria-label", "Pausar áudio");
+            botaoPlay.setAttribute(
+                "aria-label",
+                "Pausar áudio"
+            );
 
         }
 
@@ -85,8 +130,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         duracaoIdentificada = false;
 
+        reproduzindoArquivoAtual = false;
+
         audio.pause();
+
         audio.removeAttribute("src");
+
         audio.load();
 
         if (urlAudio) {
@@ -98,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         player.classList.remove("visivel");
+
         nomeArquivo.classList.remove("visivel");
 
         nomeArquivo.querySelector("span").textContent =
@@ -106,9 +156,11 @@ document.addEventListener("DOMContentLoaded", function () {
         barraProgresso.value = 0;
 
         tempoAtual.textContent = "0:00";
+
         duracaoAudio.textContent = "0:00";
 
         duracaoMinutos.value = 0;
+
         duracaoSegundos.value = 0;
 
         textoDuracao.textContent = mensagemInicial;
@@ -116,6 +168,67 @@ document.addEventListener("DOMContentLoaded", function () {
         botaoPlay.disabled = true;
 
         atualizarBotaoPlay();
+
+    }
+
+
+    // =====================================
+    // CARREGAR ÁUDIO ATUAL DA MÚSICA
+    // =====================================
+
+    function carregarAudioAtual() {
+
+        limparAudio();
+
+        if (!modoEdicao || !audioAtual) {
+
+            return;
+
+        }
+
+        reproduzindoArquivoAtual = true;
+
+        preencherDuracao(duracaoAtual);
+
+        nomeArquivo.querySelector("span").textContent =
+            "Arquivo de áudio atual";
+
+        nomeArquivo.classList.add("visivel");
+
+        player.classList.add("visivel");
+
+        textoDuracao.textContent =
+            `Duração atual da música: ${formatarTempo(duracaoAtual)}.`;
+
+        audio.src = audioAtual;
+
+        audio.load();
+
+    }
+
+
+    // =====================================
+    // RESTAURAR ÁUDIO EM CASO DE ERRO
+    // =====================================
+
+    function restaurarAudio(mensagem) {
+
+        inputAudio.value = "";
+
+        if (modoEdicao && audioAtual) {
+
+            carregarAudioAtual();
+
+            textoDuracao.textContent =
+                mensagem + " O áudio original será mantido.";
+
+        } else {
+
+            limparAudio();
+
+            textoDuracao.textContent = mensagem;
+
+        }
 
     }
 
@@ -130,7 +243,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         limparAudio();
 
-        if (!arquivo) return;
+        if (!arquivo) {
+
+            if (modoEdicao) {
+
+                carregarAudioAtual();
+
+            }
+
+            return;
+
+        }
 
         const extensao = arquivo.name
             .split(".")
@@ -139,10 +262,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (extensao !== "mp3") {
 
-            this.value = "";
-
-            textoDuracao.textContent =
-                "Selecione um arquivo no formato MP3.";
+            restaurarAudio(
+                "Selecione um arquivo no formato MP3."
+            );
 
             return;
 
@@ -151,7 +273,8 @@ document.addEventListener("DOMContentLoaded", function () {
         textoDuracao.textContent =
             "Identificando a duração da música...";
 
-        nomeArquivo.querySelector("span").textContent = arquivo.name;
+        nomeArquivo.querySelector("span").textContent =
+            arquivo.name;
 
         nomeArquivo.classList.add("visivel");
 
@@ -170,51 +293,71 @@ document.addEventListener("DOMContentLoaded", function () {
 
     audio.addEventListener("loadedmetadata", function () {
 
-        if (!urlAudio) return;
-
-        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
-
-            limparAudio();
-
-            inputAudio.value = "";
-
-            textoDuracao.textContent =
-                "Não foi possível identificar a duração do arquivo.";
+        if (!urlAudio && !reproduzindoArquivoAtual) {
 
             return;
 
         }
 
-        const totalSegundos = Math.max(1, Math.floor(audio.duration));
+        if (!Number.isFinite(audio.duration) ||
+            audio.duration <= 0) {
 
-        const minutos = Math.floor(totalSegundos / 60);
+            if (reproduzindoArquivoAtual) {
 
-        const segundos = totalSegundos % 60;
+                botaoPlay.disabled = true;
+
+                textoDuracao.textContent =
+                    "Não foi possível reproduzir o áudio atual. A duração cadastrada será mantida.";
+
+                return;
+
+            }
+
+            restaurarAudio(
+                "Não foi possível identificar a duração do arquivo."
+            );
+
+            return;
+
+        }
+
+
+        // Manter duração original durante a edição
+
+        if (reproduzindoArquivoAtual) {
+
+            preencherDuracao(duracaoAtual);
+
+            duracaoIdentificada = true;
+
+            botaoPlay.disabled = false;
+
+            player.classList.add("visivel");
+
+            return;
+
+        }
+
+
+        // Identificar duração do novo MP3
+
+        const totalSegundos =
+            Math.max(1, Math.floor(audio.duration));
+
+        const minutos =
+            Math.floor(totalSegundos / 60);
 
         if (minutos > 600) {
 
-            limparAudio();
-
-            inputAudio.value = "";
-
-            textoDuracao.textContent =
-                "A duração da música ultrapassa o limite permitido.";
+            restaurarAudio(
+                "A duração da música ultrapassa o limite permitido."
+            );
 
             return;
 
         }
 
-        // Preencher os campos ocultos enviados ao Controller.
-
-        duracaoMinutos.value = minutos;
-
-        duracaoSegundos.value = segundos;
-
-        // Atualizar duração no player.
-
-        duracaoAudio.textContent = formatarTempo(totalSegundos);
-
-        // Atualizar aviso de duração.
+        preencherDuracao(totalSegundos);
 
         textoDuracao.textContent =
             `Duração da música: ${formatarTempo(totalSegundos)} ` +
@@ -235,14 +378,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     audio.addEventListener("error", function () {
 
+        if (reproduzindoArquivoAtual) {
+
+            duracaoIdentificada = false;
+
+            botaoPlay.disabled = true;
+
+            textoDuracao.textContent =
+                "Não foi possível reproduzir o áudio atual. Você pode mantê-lo ou selecionar outro MP3.";
+
+            return;
+
+        }
+
         if (!urlAudio) return;
 
-        limparAudio();
-
-        inputAudio.value = "";
-
-        textoDuracao.textContent =
-            "Não foi possível carregar o MP3. Selecione outro arquivo.";
+        restaurarAudio(
+            "Não foi possível carregar o MP3. Selecione outro arquivo."
+        );
 
     });
 
@@ -259,7 +412,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             audio.play().catch(function () {
 
-                alert("Não foi possível reproduzir este arquivo de áudio.");
+                alert(
+                    "Não foi possível reproduzir este arquivo de áudio."
+                );
 
             });
 
@@ -282,7 +437,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     audio.addEventListener("timeupdate", function () {
 
-        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+        if (!Number.isFinite(audio.duration) ||
+            audio.duration <= 0) {
 
             return;
 
@@ -291,7 +447,8 @@ document.addEventListener("DOMContentLoaded", function () {
         barraProgresso.value =
             (audio.currentTime / audio.duration) * 100;
 
-        tempoAtual.textContent = formatarTempo(audio.currentTime);
+        tempoAtual.textContent =
+            formatarTempo(audio.currentTime);
 
     });
 
@@ -303,6 +460,13 @@ document.addEventListener("DOMContentLoaded", function () {
     barraProgresso.addEventListener("input", function () {
 
         if (!duracaoIdentificada) return;
+
+        if (!Number.isFinite(audio.duration) ||
+            audio.duration <= 0) {
+
+            return;
+
+        }
 
         audio.currentTime =
             (Number(this.value) / 100) * audio.duration;
@@ -341,21 +505,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // VALIDAR ANTES DE CADASTRAR
+    // VALIDAR ANTES DE SALVAR
     // =====================================
 
     if (formulario) {
 
         formulario.addEventListener("submit", function (evento) {
 
-            if (!duracaoIdentificada) {
+            const novoArquivo =
+                inputAudio.files.length > 0;
+
+
+            // Permitir edição sem alterar o MP3
+
+            if (modoEdicao && !novoArquivo && audioAtual) {
+
+                preencherDuracao(duracaoAtual);
+
+                audio.pause();
+
+                return;
+
+            }
+
+
+            // Validar novo arquivo selecionado
+
+            if (!novoArquivo || !duracaoIdentificada) {
 
                 evento.preventDefault();
 
                 textoDuracao.textContent =
                     "Selecione um MP3 válido e aguarde a identificação da duração.";
 
+                return;
+
             }
+
+            audio.pause();
 
         });
 
@@ -363,9 +550,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
+    // LIMPAR PLAYER AO SAIR DA PÁGINA
+    // =====================================
+
+    document.addEventListener("musichub:saida", function () {
+
+        limparAudio();
+
+    }, { once: true });
+
+    window.addEventListener("pagehide", function () {
+
+        limparAudio();
+
+    }, { once: true });
+
+
+    // =====================================
     // INICIALIZAÇÃO
     // =====================================
 
-    limparAudio();
+    if (modoEdicao) {
+
+        carregarAudioAtual();
+
+    } else {
+
+        limparAudio();
+
+    }
 
 });

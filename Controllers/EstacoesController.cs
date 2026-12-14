@@ -1,3 +1,4 @@
+
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -429,11 +430,380 @@ public class EstacoesController : Controller
 
 
     // =====================================
+    // EDITAR ESTAÇÃO - GET
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var estacao = await _context.Estacao
+            .AsNoTracking()
+            .Include(e => e.IdGeneroMusical)
+            .FirstOrDefaultAsync(e => e.IdEstacao == id);
+
+        if (estacao == null)
+        {
+            return NotFound();
+        }
+
+
+        // Preencher formulário com os dados atuais
+
+        var model = new EditarEstacaoViewModel
+        {
+            IdEstacao = estacao.IdEstacao,
+
+            NomeEstacao = estacao.NomeEstacao,
+
+            ImagemAtual = estacao.ImagemEstacao,
+
+            GenerosSelecionados = estacao.IdGeneroMusical
+                .Select(g => g.IdGeneroMusical)
+                .ToList()
+        };
+
+        await CarregarDadosEdicao(model);
+
+        return View(model);
+    }
+
+
+    // =====================================
+    // EDITAR ESTAÇÃO - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Editar(
+        int id,
+        EditarEstacaoViewModel model)
+    {
+        if (id != model.IdEstacao)
+        {
+            return BadRequest();
+        }
+
+
+        // Buscar estação
+
+        var estacao = await _context.Estacao
+            .AsTracking()
+            .Include(e => e.IdGeneroMusical)
+            .FirstOrDefaultAsync(e => e.IdEstacao == id);
+
+        if (estacao == null)
+        {
+            return NotFound();
+        }
+
+        model.ImagemAtual = estacao.ImagemEstacao;
+
+
+        // =====================================
+        // VALIDAR NOVA IMAGEM
+        // =====================================
+
+        if (model.Foto != null)
+        {
+            var extensao = Path.GetExtension(
+                model.Foto.FileName
+            ).ToLowerInvariant();
+
+            string[] extensoesPermitidas =
+            {
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".webp"
+            };
+
+            if (model.Foto.Length == 0)
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Selecione uma imagem válida."
+                );
+            }
+            else if (!extensoesPermitidas.Contains(extensao))
+            {
+                ModelState.AddModelError(
+                    "Foto",
+                    "Formato de imagem inválido. Use JPG, PNG ou WEBP."
+                );
+            }
+        }
+
+
+        // =====================================
+        // VALIDAR GÊNEROS SELECIONADOS
+        // =====================================
+
+        var idsGeneros = model.GenerosSelecionados?
+            .Distinct()
+            .ToList() ?? new List<int>();
+
+        var generos = new List<GeneroMusical>();
+
+        if (idsGeneros.Count == 0)
+        {
+            ModelState.AddModelError(
+                "GenerosSelecionados",
+                "Selecione pelo menos um gênero musical."
+            );
+        }
+        else if (idsGeneros.Count > 2)
+        {
+            ModelState.AddModelError(
+                "GenerosSelecionados",
+                "Selecione no máximo dois gêneros musicais."
+            );
+        }
+        else
+        {
+            generos = await _context.GeneroMusical
+                .AsTracking()
+                .Where(g =>
+                    idsGeneros.Contains(g.IdGeneroMusical)
+                )
+                .ToListAsync();
+
+            if (generos.Count != idsGeneros.Count)
+            {
+                ModelState.AddModelError(
+                    "GenerosSelecionados",
+                    "Um ou mais gêneros selecionados são inválidos."
+                );
+            }
+        }
+
+
+        // =====================================
+        // RETORNAR FORMULÁRIO COM ERROS
+        // =====================================
+
+        if (!ModelState.IsValid)
+        {
+            model.GenerosSelecionados = idsGeneros;
+
+            await CarregarDadosEdicao(model);
+
+            return View(model);
+        }
+
+
+        // =====================================
+        // ATUALIZAR NOME DA ESTAÇÃO
+        // =====================================
+
+        estacao.NomeEstacao = model.NomeEstacao;
+
+
+        // =====================================
+        // ATUALIZAR RELACIONAMENTO COM GÊNEROS
+        // =====================================
+
+        var generosRemovidos = estacao.IdGeneroMusical
+            .Where(g =>
+                !idsGeneros.Contains(g.IdGeneroMusical)
+            )
+            .ToList();
+
+        foreach (var genero in generosRemovidos)
+        {
+            estacao.IdGeneroMusical.Remove(genero);
+        }
+
+        foreach (var genero in generos)
+        {
+            if (!estacao.IdGeneroMusical.Any(g =>
+                g.IdGeneroMusical == genero.IdGeneroMusical))
+            {
+                estacao.IdGeneroMusical.Add(genero);
+            }
+        }
+
+
+        // =====================================
+        // ATUALIZAR CAPA DA ESTAÇÃO
+        // =====================================
+
+        string? caminhoNovaFoto = null;
+
+        try
+        {
+            if (model.Foto != null)
+            {
+                var pasta = Path.Combine(
+                    _environment.WebRootPath,
+                    "imgs",
+                    "estacoes"
+                );
+
+                Directory.CreateDirectory(pasta);
+
+                var extensaoArquivo = Path.GetExtension(
+                    model.Foto.FileName
+                ).ToLowerInvariant();
+
+                var nomeArquivo =
+                    Guid.NewGuid().ToString() + extensaoArquivo;
+
+                caminhoNovaFoto = Path.Combine(
+                    pasta,
+                    nomeArquivo
+                );
+
+                using (var stream = new FileStream(
+                    caminhoNovaFoto,
+                    FileMode.CreateNew))
+                {
+                    await model.Foto.CopyToAsync(stream);
+                }
+
+                estacao.ImagemEstacao =
+                    "/imgs/estacoes/" + nomeArquivo;
+            }
+
+
+            // Salvar alterações
+
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex) when (
+            ex is DbUpdateException ||
+            ex is IOException ||
+            ex is UnauthorizedAccessException)
+        {
+            if (caminhoNovaFoto != null)
+            {
+                try
+                {
+                    System.IO.File.Delete(caminhoNovaFoto);
+                }
+                catch (IOException)
+                {
+                }
+                catch (UnauthorizedAccessException)
+                {
+                }
+            }
+
+            ModelState.AddModelError(
+                string.Empty,
+                "Não foi possível salvar as alterações da estação."
+            );
+
+            await CarregarDadosEdicao(model);
+
+            return View(model);
+        }
+
+
+        // Mensagem de sucesso
+
+        TempData["Sucesso"] =
+            "Estação atualizada com sucesso!";
+
+
+        // Redirecionar para a estação
+
+        return RedirectToAction(
+            nameof(Index),
+            new { id = estacao.IdEstacao }
+        );
+    }
+
+
+    // =====================================
+    // EXCLUIR ESTAÇÃO - POST
+    // =====================================
+
+    [Authorize(Roles = "Administrador")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var estacao = await _context.Estacao
+            .AsTracking()
+            .Include(e => e.IdGeneroMusical)
+            .Include(e => e.IdMusica)
+            .Include(e => e.FavoritoEstacao)
+            .FirstOrDefaultAsync(e => e.IdEstacao == id);
+
+        if (estacao == null)
+        {
+            return NotFound();
+        }
+
+
+        // Remover favoritos da estação
+
+        _context.Set<FavoritoEstacao>().RemoveRange(
+            estacao.FavoritoEstacao
+        );
+
+
+        // Remover vínculos com gêneros
+
+        estacao.IdGeneroMusical.Clear();
+
+
+        // Remover vínculos com músicas
+
+        estacao.IdMusica.Clear();
+
+
+        // Excluir apenas a estação
+
+        _context.Estacao.Remove(estacao);
+
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] =
+                "Não foi possível excluir a estação.";
+
+            return RedirectToAction(
+                nameof(Editar),
+                new { id }
+            );
+        }
+
+
+        // Mensagem de sucesso
+
+        TempData["Sucesso"] =
+            "Estação excluída com sucesso!";
+
+        return RedirectToAction("Explore", "Home");
+    }
+
+
+    // =====================================
     // CARREGAR DADOS DO CADASTRO
     // =====================================
 
     private async Task CarregarDadosCadastro(
         CadastrarEstacaoViewModel model)
+    {
+        model.GenerosDisponiveis = await _context.GeneroMusical
+            .AsNoTracking()
+            .OrderBy(g => g.Nome)
+            .ToListAsync();
+    }
+
+
+    // =====================================
+    // CARREGAR DADOS DA EDIÇÃO
+    // =====================================
+
+    private async Task CarregarDadosEdicao(
+        EditarEstacaoViewModel model)
     {
         model.GenerosDisponiveis = await _context.GeneroMusical
             .AsNoTracking()
