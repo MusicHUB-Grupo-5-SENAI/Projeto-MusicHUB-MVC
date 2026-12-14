@@ -17,35 +17,46 @@
 | Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
 | Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
 
-## About the project
+## About MusicHUB
 
-MusicHUB is an academic project developed by Group 5, class 2DT, of SENAI's technical program in Systems Development. It aims to provide an integrated music experience, bringing together playback, artist discovery, albums, stations and playlist management in one platform.
+MusicHUB is a web platform for music streaming and discovery developed by Group 5, class 2DT, of SENAI's technical program in Systems Development. It brings music playback, artist discovery and a personalized music library together in one place.
 
-The application uses ASP.NET Core MVC and SQL Server, with a dynamic interface that allows users to navigate between pages without interrupting playback.
+The goal is to let listeners discover new sounds, follow their favorite artists and create playlists for different moments of the day without interrupting playback while browsing the platform.
+
+## Explore the platform
+
+| Area | Experience |
+| --- | --- |
+| Home | Discover songs, artists, recent releases and stations from the catalog. |
+| Explore | Find new sounds by music genre. |
+| Song, album and artist pages | Discover tracks, discographies and related recommendations. |
+| Favorites and playlists | Organize your library and create your own collections. |
+| Listening Activity | Track your listening time and monthly highlights. |
+| Settings | Customize your profile and manage your account. |
 
 ## Features
 
 ### Listener
 
-- Account registration, login and logout.
-- Music playback with volume, progress, repeat and shuffle controls.
-- Automatic playback queue and manual track additions.
-- Dynamic search for songs, artists and albums.
-- Catalog exploration by genre and music station.
-- Recommendations based on artists, albums, genres and favorites.
-- Favorite songs, albums and stations; follow artists.
-- Create, edit and delete playlists, and add or remove tracks.
-- Notifications showing up to four recent songs from followed artists.
-- Link sharing and downloading available songs.
-- Listening Activity: monthly listening time, most-played song and artist.
-- Profile customization, name, photo, email and password updates, and account deletion.
+- **Continuous playback:** player with volume, progress, repeat, shuffle and automatic or manual queues.
+- **Music discovery:** dynamic search for songs, artists and albums, genre and station exploration, and related recommendations.
+- **Personal library:** favorite songs, albums and stations, follow artists, and create, edit or delete playlists with track additions and removals.
+- **Notifications:** discover up to four recent songs from artists you follow.
+- **Sharing:** copy content links and download available songs.
+- **Listening Activity:** track monthly listening time, most-played song and artist.
+- **Account:** registration, login, logout, name, photo, email and password updates, and account deletion.
 
 ### Administrator
 
-- User registration and management, including editing and deletion.
-- Registration of songs, artists, albums and stations.
+The administration panel helps maintain the music catalog and manage platform users.
+
+- Full CRUD for users, songs, albums, stations and artists (create, read, update and delete).
 - Image and audio file uploads.
-- Full CRUD for songs, albums, stations and artists: creation, retrieval, update and deletion, following the user management pattern.
+- Management of catalog relationships, such as artists, tracks and genres, through the corresponding forms.
+
+## Visual identity
+
+The interface combines shades of blue, red and aqua with Oswald typography, maintaining a consistent identity across the catalog, menus and side player.
 
 ## Technologies
 
@@ -63,7 +74,7 @@ The application uses ASP.NET Core MVC and SQL Server, with a dynamic interface t
 | DotNetEnv | Connection configuration through environment variables |
 | Git / GitHub | Version control and collaboration |
 
-## Technical highlights
+## How the platform works
 
 **Continuous playback:** navigation uses Fetch and DOMParser to replace page content while preserving the player. The View Transition API enables smooth transitions in compatible browsers. SessionStorage retains the queue, playback position and settings within the tab session.
 
@@ -80,6 +91,7 @@ The application uses ASP.NET Core MVC and SQL Server, with a dynamic interface t
 ```text
 Controllers/   # Requests and application logic
 Data/          # AppDbContext and database mapping
+Database/      # DDL and DML scripts
 Models/        # Domain entities
 ViewModels/    # Data organized for individual views
 Views/         # Razor interfaces
@@ -98,7 +110,7 @@ The database connects users and profiles, artists, songs, albums, genres, statio
 **Requirements:** .NET 10 SDK, SQL Server and a tool for executing SQL scripts (such as SQL Server Management Studio).
 
 1. Clone or download this repository and open the folder containing the `.csproj` file.
-2. Run the project's DDL script to create the `MusicHubDB_GP5_2DT` database, followed by the DML script to populate it. These scripts are distributed separately in this version.
+2. Run the project's DDL script to create the `MusicHubDB_GP5_2DT` database, followed by the DML script to populate it. The scripts are available in the [Database](Database/) folder.
 3. Create a `.env` file in the project root using `.env.example` as a reference. Choose only one authentication method. Example using Windows authentication:
 
    ```env

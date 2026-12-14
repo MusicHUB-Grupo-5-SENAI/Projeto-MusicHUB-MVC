@@ -17,35 +17,46 @@
 | Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
 | Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
 
-## Sobre o projeto
+## Sobre o MusicHUB
 
-O MusicHUB é um projeto acadêmico desenvolvido pelo Grupo 5 da turma 2DT do curso Técnico em Desenvolvimento de Sistemas do SENAI. A proposta é oferecer uma experiência musical integrada, reunindo reprodução de músicas, descoberta de artistas, álbuns, estações e organização de playlists em uma única plataforma.
+O MusicHUB é uma plataforma web de streaming e descoberta musical desenvolvida pelo Grupo 5 da turma 2DT do curso Técnico em Desenvolvimento de Sistemas do SENAI. O projeto reúne em um único ambiente a reprodução de músicas, a exploração de novos artistas e a organização de uma biblioteca musical personalizada.
 
-A aplicação utiliza ASP.NET Core MVC e SQL Server, com uma interface dinâmica que permite navegar entre as páginas sem interromper a reprodução.
+A proposta é oferecer uma experiência em que o ouvinte possa descobrir novos sons, acompanhar seus artistas favoritos e criar playlists para diferentes momentos do dia, sem precisar interromper a música enquanto navega pelo site.
+
+## Conheça a plataforma
+
+| Área | Experiência |
+| --- | --- |
+| Home | Descubra músicas, artistas, novidades e estações do catálogo. |
+| Explore | Encontre novos sons a partir dos gêneros musicais. |
+| Música, álbum e artista | Conheça faixas, discografias e recomendações relacionadas. |
+| Favoritos e playlists | Organize sua biblioteca e monte suas próprias seleções. |
+| Atividade Sonora | Acompanhe seu tempo de reprodução e seus destaques do mês. |
+| Configurações | Personalize seu perfil e gerencie sua conta. |
 
 ## Funcionalidades
 
 ### Ouvinte
 
-- Cadastro, login e logout.
-- Reprodução de músicas com controles de volume, progresso, repetição e modo aleatório.
-- Fila de reprodução automática e inclusão manual de faixas.
-- Busca dinâmica de músicas, artistas e álbuns.
-- Exploração do catálogo por gêneros e estações musicais.
-- Recomendações baseadas nos artistas, álbuns, gêneros e favoritos.
-- Favoritos de músicas, álbuns e estações; inscrição em artistas.
-- Criação, edição e exclusão de playlists, com adição e remoção de músicas.
-- Notificações com até quatro músicas recentes dos artistas seguidos.
-- Compartilhamento de links e download de músicas disponíveis.
-- Atividade Sonora: tempo de reprodução, música e artista mais ouvidos no mês.
-- Personalização do perfil, alteração de nome, foto, e-mail e senha e exclusão da conta.
+- **Reprodução contínua:** player com volume, progresso, repetição, modo aleatório e fila automática ou manual.
+- **Descoberta musical:** busca dinâmica por músicas, artistas e álbuns, exploração por gêneros e estações e recomendações relacionadas ao conteúdo.
+- **Biblioteca pessoal:** músicas, álbuns e estações favoritos, inscrição em artistas e criação, edição e exclusão de playlists, com adição e remoção de faixas.
+- **Notificações:** acompanhe até quatro músicas recentes dos artistas que você segue.
+- **Compartilhamento:** copie links de conteúdos e baixe músicas disponíveis.
+- **Atividade Sonora:** acompanhe o tempo de reprodução, a música e o artista mais ouvidos no mês.
+- **Conta:** cadastro, login, logout, alteração de nome, foto, e-mail e senha e exclusão da conta.
 
 ### Administrador
 
-- Cadastro e gerenciamento de usuários, incluindo edição e exclusão.
-- Cadastro de músicas, artistas, álbuns e estações.
+O painel administrativo permite manter o catálogo organizado e gerenciar os usuários da plataforma.
+
+- CRUD completo de usuários, músicas, álbuns, estações e artistas (cadastro, consulta, edição e exclusão).
 - Upload de imagens e arquivos de áudio.
-- CRUD completo de músicas, álbuns, estações e artistas: cadastro, consulta, edição e exclusão, seguindo o padrão de gerenciamento de usuários.
+- Gerenciamento dos relacionamentos do catálogo, como artistas, faixas e gêneros, nos formulários correspondentes.
+
+## Identidade visual
+
+A interface combina tons de azul, vermelho e verde-água com a tipografia Oswald, mantendo uma identidade consistente entre o catálogo, os menus e o player lateral.
 
 ## Tecnologias
 
@@ -63,7 +74,7 @@ A aplicação utiliza ASP.NET Core MVC e SQL Server, com uma interface dinâmica
 | DotNetEnv | Configuração da conexão por variáveis de ambiente |
 | Git / GitHub | Controle de versão e colaboração |
 
-## Diferenciais técnicos
+## Como a plataforma funciona
 
 **Player contínuo:** a navegação utiliza Fetch e DOMParser para substituir o conteúdo da página, preservando o player. A View Transition API permite transições suaves em navegadores compatíveis. O SessionStorage guarda a fila, posição e configurações de reprodução na sessão da aba.
 
@@ -80,6 +91,7 @@ A aplicação utiliza ASP.NET Core MVC e SQL Server, com uma interface dinâmica
 ```text
 Controllers/   # Requisições e regras da aplicação
 Data/          # AppDbContext e mapeamento do banco
+Database/      # Scripts DDL e DML
 Models/        # Entidades do domínio
 ViewModels/    # Dados organizados para cada tela
 Views/         # Interfaces Razor
@@ -98,7 +110,7 @@ O banco relaciona usuários e perfis, artistas, músicas, álbuns, gêneros, est
 **Pré-requisitos:** SDK do .NET 10, SQL Server e uma ferramenta para executar scripts SQL (como o SQL Server Management Studio).
 
 1. Clone ou baixe este repositório e abra a pasta que contém o arquivo `.csproj`.
-2. Execute o script DDL do projeto para criar o banco `MusicHubDB_GP5_2DT` e, em seguida, o DML para povoá-lo. Os scripts são distribuídos separadamente nesta versão.
+2. Execute o script DDL do projeto para criar o banco `MusicHubDB_GP5_2DT` e, em seguida, o DML para povoá-lo. Os scripts estão na pasta [Database](Database/).
 3. Crie um arquivo `.env` na raiz, seguindo `.env.example`. Escolha apenas uma modalidade de autenticação. Exemplo com autenticação do Windows:
 
    ```env
