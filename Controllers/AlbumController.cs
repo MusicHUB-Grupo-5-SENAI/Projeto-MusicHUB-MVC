@@ -187,12 +187,37 @@ public class AlbumController : Controller
     // CADASTRAR ÁLBUM - GET
     // =====================================
 
+    private async Task<List<Musica>> BuscarMusicasDisponiveis(int? idAlbum = null)
+    {
+        return await _context.Musica.AsNoTracking()
+            .Where(m => m.IdAlbum == null || m.IdAlbum == idAlbum)
+            .OrderBy(m => m.NomeMusica)
+            .ToListAsync();
+    }
+
+    private async Task<List<Musica>> ValidarMusicas(List<int>? selecionadas, int? idAlbum = null)
+    {
+        var ids = selecionadas?.Distinct().ToList() ?? new List<int>();
+        var musicas = await _context.Musica.AsTracking()
+            .Where(m => ids.Contains(m.IdMusica) &&
+                (m.IdAlbum == null || m.IdAlbum == idAlbum))
+            .ToListAsync();
+
+        if (ids.Count == 0)
+            ModelState.AddModelError("MusicasSelecionadas", "Selecione pelo menos uma música.");
+        else if (musicas.Count != ids.Count)
+            ModelState.AddModelError("MusicasSelecionadas", "Uma ou mais músicas são inválidas ou pertencem a outro álbum.");
+
+        return musicas;
+    }
+
     [Authorize(Roles = "Administrador")]
     [HttpGet]
     public async Task<IActionResult> Cadastrar()
     {
         var model = new CadastrarAlbumViewModel
         {
+            MusicasDisponiveis = await BuscarMusicasDisponiveis(),
             ArtistasDisponiveis = await _context.Artista
                 .AsNoTracking()
                 .OrderBy(a => a.Nome)
@@ -277,6 +302,8 @@ public class AlbumController : Controller
 
         // Retornar formulário caso existam erros
 
+        var musicas = await ValidarMusicas(model.MusicasSelecionadas);
+
         if (!ModelState.IsValid)
         {
             model.ArtistasDisponiveis = await _context.Artista
@@ -284,6 +311,7 @@ public class AlbumController : Controller
                 .OrderBy(a => a.Nome)
                 .ToListAsync();
 
+            model.MusicasDisponiveis = await BuscarMusicasDisponiveis();
             return View(model);
         }
 
@@ -346,6 +374,11 @@ public class AlbumController : Controller
 
         // Salvar no banco de dados
 
+        foreach (var musica in musicas)
+        {
+            album.Musica.Add(musica);
+        }
+
         _context.Album.Add(album);
 
         await _context.SaveChangesAsync();
@@ -376,6 +409,7 @@ public class AlbumController : Controller
         var album = await _context.Album
             .AsNoTracking()
             .Include(a => a.IdArtista)
+            .Include(a => a.Musica)
             .FirstOrDefaultAsync(a => a.IdAlbum == id);
 
         if (album == null)
@@ -400,6 +434,8 @@ public class AlbumController : Controller
                 .Select(a => a.IdArtista)
                 .ToList(),
 
+            MusicasSelecionadas = album.Musica.Select(m => m.IdMusica).ToList(),
+            MusicasDisponiveis = await BuscarMusicasDisponiveis(id),
             ArtistasDisponiveis = await _context.Artista
                 .AsNoTracking()
                 .OrderBy(a => a.Nome)
@@ -432,6 +468,7 @@ public class AlbumController : Controller
         var album = await _context.Album
             .AsTracking()
             .Include(a => a.IdArtista)
+            .Include(a => a.Musica)
             .FirstOrDefaultAsync(a => a.IdAlbum == id);
 
         if (album == null)
@@ -508,6 +545,8 @@ public class AlbumController : Controller
 
         // Retornar formulário caso existam erros
 
+        var musicas = await ValidarMusicas(model.MusicasSelecionadas, id);
+
         if (!ModelState.IsValid)
         {
             model.ArtistasDisponiveis = await _context.Artista
@@ -515,6 +554,7 @@ public class AlbumController : Controller
                 .OrderBy(a => a.Nome)
                 .ToListAsync();
 
+            model.MusicasDisponiveis = await BuscarMusicasDisponiveis(id);
             return View(model);
         }
 
@@ -546,6 +586,19 @@ public class AlbumController : Controller
             }
         }
 
+
+        // Atualizar as faixas sem excluir músicas do catálogo
+        var idsMusicas = musicas.Select(m => m.IdMusica).ToList();
+        foreach (var musica in album.Musica.Where(m => !idsMusicas.Contains(m.IdMusica)).ToList())
+        {
+            album.Musica.Remove(musica);
+            musica.IdAlbum = null;
+        }
+        foreach (var musica in musicas)
+        {
+            if (!album.Musica.Any(m => m.IdMusica == musica.IdMusica))
+                album.Musica.Add(musica);
+        }
 
         // Atualizar capa somente se uma nova for selecionada
 
@@ -617,6 +670,7 @@ public class AlbumController : Controller
                 .OrderBy(a => a.Nome)
                 .ToListAsync();
 
+            model.MusicasDisponiveis = await BuscarMusicasDisponiveis(id);
             return View(model);
         }
 
@@ -657,17 +711,11 @@ public class AlbumController : Controller
         }
 
 
-        // Impedir exclusão caso existam músicas vinculadas
-
-        if (album.Musica.Any())
+        // Desvincular as faixas sem excluir músicas do catálogo
+        foreach (var musica in album.Musica.ToList())
         {
-            TempData["Erro"] =
-                "Não é possível excluir este álbum enquanto ele possuir músicas vinculadas.";
-
-            return RedirectToAction(
-                nameof(Editar),
-                new { id }
-            );
+            album.Musica.Remove(musica);
+            musica.IdAlbum = null;
         }
 
 

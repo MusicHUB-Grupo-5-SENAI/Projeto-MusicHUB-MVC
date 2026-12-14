@@ -222,6 +222,109 @@
             </div>
 
 
+            <!-- MÚSICAS DO ÁLBUM -->
+
+            <div class="campo-formulario">
+
+                <label id="titulo-musicas">
+                    Músicas do Álbum
+                </label>
+
+                <div class="seletor-personalizado" data-singular="música" data-plural="músicas" role="group"
+                     aria-labelledby="titulo-musicas">
+
+
+                    <!-- BOTÃO DE ABERTURA -->
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-musicas">
+
+                        <span>Selecione as músicas do álbum</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+
+                    <!-- PAINEL DE SELEÇÃO -->
+
+                    <div class="seletor-painel" id="painel-musicas" hidden>
+
+
+                        <!-- PESQUISA -->
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar música..." aria-label="Pesquisar música"
+                                   autocomplete="off">
+
+                        </div>
+
+
+                        <!-- OPÇÕES -->
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var musica in Model.MusicasDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="MusicasSelecionadas" value="@musica.IdMusica"
+                                           data-nome="@musica.NomeMusica"
+                                           checked="@(Model.MusicasSelecionadas.Contains(musica.IdMusica))">
+
+                                    <span>@musica.NomeMusica</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhuma música encontrada.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR SELEÇÃO -->
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+
+                <span class="seletor-contador" aria-live="polite">
+
+                    0 músicas selecionadas
+
+                </span>
+
+
+                <!-- MÚSICAS SELECIONADAS -->
+
+                <div class="seletor-selecionados"></div>
+
+
+                <!-- VALIDAÇÃO -->
+
+                <span asp-validation-for="MusicasSelecionadas" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
             <!-- BOTÕES DE EDIÇÃO -->
 
             <div class="area-botao area-botoes-edicao">

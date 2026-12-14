@@ -826,6 +826,20 @@ public class MusicaController : Controller
         }
 
 
+        // Impedir que o álbum atual fique sem músicas
+
+        if (musica.IdAlbum.HasValue &&
+            musica.IdAlbum != model.IdAlbumSelecionado &&
+            !await _context.Musica.AnyAsync(m =>
+                m.IdAlbum == musica.IdAlbum && m.IdMusica != id))
+        {
+            ModelState.AddModelError(
+                "IdAlbumSelecionado",
+                "Esta é a última música do álbum. Adicione outra faixa antes de desvinculá-la ou transferi-la."
+            );
+        }
+
+
         // =====================================
         // RETORNAR FORMULÁRIO COM ERROS
         // =====================================
@@ -1041,6 +1055,19 @@ public class MusicaController : Controller
         if (musica == null)
         {
             return NotFound();
+        }
+
+
+        // Impedir a exclusão da última música de um álbum
+
+        if (musica.IdAlbum.HasValue &&
+            !await _context.Musica.AnyAsync(m =>
+                m.IdAlbum == musica.IdAlbum && m.IdMusica != id))
+        {
+            TempData["Erro"] =
+                "Esta é a última música do álbum. Adicione outra faixa antes de excluí-la.";
+
+            return RedirectToAction(nameof(Editar), new { id });
         }
 
 
