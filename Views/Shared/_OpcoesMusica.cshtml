@@ -1,0 +1,44 @@
+<div id="menu-opcoes-musica"
+     class="menu-opcoes-musica"
+     hidden>
+
+    @Html.AntiForgeryToken()
+
+    <button type="button" id="opcao-adicionar-fila">
+
+        <i class="fa-solid fa-list-ul"></i>
+
+        <span>Adicionar à fila</span>
+
+    </button>
+
+    <button type="button" id="opcao-adicionar-playlist">
+
+        <i class="fa-solid fa-plus"></i>
+
+        <span>Adicionar à playlist</span>
+
+        <i class="fa-solid fa-chevron-right seta-opcoes"></i>
+
+    </button>
+
+    <div id="submenu-playlists"
+         class="submenu-playlists"
+         hidden>
+    </div>
+
+    <button type="button" id="opcao-compartilhar">
+
+        <i class="fa-solid fa-share-nodes"></i>
+
+        <span>Compartilhar música</span>
+
+    </button>
+
+</div>
+
+<div id="mensagem-opcoes-musica"
+     class="mensagem-opcoes-musica"
+     role="status"
+     hidden>
+</div>

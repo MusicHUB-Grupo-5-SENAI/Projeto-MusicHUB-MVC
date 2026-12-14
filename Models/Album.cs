@@ -13,17 +13,9 @@ public partial class Album
 
     public DateOnly DataLancamento { get; set; }
 
-    public int QtdeMusica { get; set; }
-
-    public int DuracaoSegundos { get; set; }
-
-    public int IdAdministrador { get; set; }
-
-    public virtual ICollection<ArtistaAlbum> ArtistaAlbum { get; set; } = new List<ArtistaAlbum>();
-
     public virtual ICollection<FavoritoAlbum> FavoritoAlbum { get; set; } = new List<FavoritoAlbum>();
 
-    public virtual Administrador IdAdministradorNavigation { get; set; } = null!;
-
     public virtual ICollection<Musica> Musica { get; set; } = new List<Musica>();
+
+    public virtual ICollection<Artista> IdArtista { get; set; } = new List<Artista>();
 }

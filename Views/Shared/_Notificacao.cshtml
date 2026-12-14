@@ -1,0 +1,43 @@
+<div class="area-notificacao">
+
+    <button type="button"
+            class="icone-btn sino"
+            id="abrir-notificacoes"
+            aria-label="Notificações"
+            aria-expanded="false">
+
+        <i class="fa-regular fa-bell"></i>
+
+    </button>
+
+    <div class="caixa-notificacoes"
+         id="caixa-notificacoes"
+         data-url="@Url.Action("Listar", "Notificacao")">
+
+        <div class="cabecalho-notificacoes">
+
+            <div class="titulo-notificacoes">
+
+                <h3>Novidades</h3>
+
+                <p>Os últimos lançamentos dos artistas que você segue</p>
+
+            </div>
+
+            <button type="button"
+                    id="fechar-notificacoes"
+                    aria-label="Fechar notificações">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <ul class="lista-notificacoes"
+            id="lista-notificacoes">
+        </ul>
+
+    </div>
+
+</div>

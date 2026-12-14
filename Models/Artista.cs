@@ -7,21 +7,17 @@ public partial class Artista
 {
     public int IdArtista { get; set; }
 
-    public string ImagemArtista { get; set; } = null!;
+    public string Nome { get; set; } = null!;
 
-    public string NomeArtista { get; set; } = null!;
+    public string Nacionalidade { get; set; } = null!;
 
-    public int Seguidor { get; set; }
-
-    public int IdAdministrador { get; set; }
-
-    public virtual ICollection<ArtistaAlbum> ArtistaAlbum { get; set; } = new List<ArtistaAlbum>();
-
-    public virtual ICollection<ArtistaGeneroMusical> ArtistaGeneroMusical { get; set; } = new List<ArtistaGeneroMusical>();
-
-    public virtual ICollection<ArtistaMusica> ArtistaMusica { get; set; } = new List<ArtistaMusica>();
+    public string? ImagemArtista { get; set; }
 
     public virtual ICollection<FavoritoArtista> FavoritoArtista { get; set; } = new List<FavoritoArtista>();
 
-    public virtual Administrador IdAdministradorNavigation { get; set; } = null!;
+    public virtual ICollection<Album> IdAlbum { get; set; } = new List<Album>();
+
+    public virtual ICollection<GeneroMusical> IdGeneroMusical { get; set; } = new List<GeneroMusical>();
+
+    public virtual ICollection<Musica> IdMusica { get; set; } = new List<Musica>();
 }

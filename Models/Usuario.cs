@@ -19,17 +19,7 @@ public partial class Usuario
 
     public bool Excluido { get; set; }
 
-    public int? IdAdministrador { get; set; }
+    public virtual Administrador? Administrador { get; set; }
 
-    public virtual ICollection<FavoritoAlbum> FavoritoAlbum { get; set; } = new List<FavoritoAlbum>();
-
-    public virtual ICollection<FavoritoArtista> FavoritoArtista { get; set; } = new List<FavoritoArtista>();
-
-    public virtual ICollection<FavoritoMusica> FavoritoMusica { get; set; } = new List<FavoritoMusica>();
-
-    public virtual Administrador? IdAdministradorNavigation { get; set; }
-
-    public virtual ICollection<Playlist> Playlist { get; set; } = new List<Playlist>();
-
-    public virtual ICollection<UsuarioMusica> UsuarioMusica { get; set; } = new List<UsuarioMusica>();
+    public virtual Ouvinte? Ouvinte { get; set; }
 }

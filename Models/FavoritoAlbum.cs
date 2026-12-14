@@ -7,11 +7,11 @@ public partial class FavoritoAlbum
 {
     public int IdFavoritoAlbum { get; set; }
 
-    public int IdUsuario { get; set; }
+    public int IdOuvinte { get; set; }
 
     public int IdAlbum { get; set; }
 
     public virtual Album IdAlbumNavigation { get; set; } = null!;
 
-    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
+    public virtual Ouvinte IdOuvinteNavigation { get; set; } = null!;
 }

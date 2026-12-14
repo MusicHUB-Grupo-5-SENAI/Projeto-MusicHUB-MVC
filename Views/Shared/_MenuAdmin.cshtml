@@ -1,0 +1,99 @@
+@{
+    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool homeAtivo = controllerAtual == "Home" && actionAtual == "Index";
+    bool exploreAtivo = controllerAtual == "Home" && actionAtual == "Explore";
+
+    bool cadastrarConteudoAtivo =
+        (controllerAtual == "Cadastro" && actionAtual == "SelecionarCadastro") ||
+        (controllerAtual == "Album" && actionAtual == "Cadastrar") ||
+        (controllerAtual == "Artista" && actionAtual == "Cadastrar") ||
+        (controllerAtual == "Estacoes" && actionAtual == "Cadastrar") ||
+        (controllerAtual == "Musica" && actionAtual == "Cadastrar");
+
+    bool cadastrarUsuarioAtivo =
+        controllerAtual == "Usuario" && actionAtual == "Cadastrar";
+
+    bool listarUsuariosAtivo =
+        controllerAtual == "Usuario" &&
+        (actionAtual == "Index" || actionAtual == "Editar");
+
+    bool configuracoesAtivo = controllerAtual == "Configuracoes";
+}
+
+<nav class="menu-lateral-esquerdo menu-adm">
+
+    <!-- BLOCO 1: NAVEGAÇÃO -->
+
+    <div class="menu-grupo">
+
+        <a asp-controller="Home" asp-action="Index" class="@(homeAtivo ? "ativo" : "")" title="Início">
+
+            @if (homeAtivo)
+            {
+                <i class="fa-solid fa-house"></i>
+            }
+            else
+            {
+                <img src="~/imgs/home.svg" alt="Início">
+            }
+
+        </a>
+
+        <a asp-controller="Home" asp-action="Explore" class="@(exploreAtivo ? "ativo" : "")" title="Explorar">
+
+            <i class="@(exploreAtivo ? "fa-solid" : "fa-regular") fa-compass"></i>
+
+        </a>
+
+    </div>
+
+    <hr>
+
+    <!-- BLOCO 2: GESTÃO -->
+
+    <div class="menu-grupo">
+
+        <a asp-controller="Usuario" asp-action="Cadastrar" class="@(cadastrarUsuarioAtivo ? "ativo" : "")"
+           title="Cadastrar usuário">
+
+            <img class="icone-gestao icone-usuario" src="~/imgs/cadastrar-usuario.svg" alt="Cadastrar usuário">
+
+        </a>
+
+        <!-- CADASTRAR CONTEÚDO -->
+
+        <a asp-controller="Cadastro" asp-action="SelecionarCadastro" class="@(cadastrarConteudoAtivo ? "ativo" : "")"
+           title="Cadastrar conteúdo">
+
+            <img class="icone-gestao icone-musica" src="~/imgs/cadastrar-musica.svg" alt="Cadastrar conteúdo">
+
+        </a>
+
+        <a asp-controller="Usuario" asp-action="Index" class="@(listarUsuariosAtivo ? "ativo" : "")"
+           title="Listar usuários">
+
+            <img class="icone-gestao icone-cards" src="~/imgs/listar-usuarios.svg" alt="Listar usuários">
+
+        </a>
+
+    </div>
+
+    <hr>
+
+    <!-- BLOCO 3: CONTA E SAÍDA -->
+
+    <div class="menu-grupo">
+
+        <form asp-controller="Login" asp-action="Logout" method="post">
+
+            <button type="submit" title="Sair" aria-label="Sair">
+                <img src="~/imgs/sair.svg" alt="Sair">
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>

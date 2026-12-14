@@ -1,0 +1,171 @@
+/* ===== CARROSSEL DE CARDS ===== */
+
+.carrossel {
+    width: 100%;
+    min-width: 0;
+    --espacamento: 16px;
+}
+
+/* ===== CABEÇALHO ===== */
+
+.carrossel-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 32px 0 16px;
+}
+
+.carrossel-cabecalho .secao-titulo {
+    margin: 0;
+}
+
+/* ===== CONTROLES ===== */
+
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.carrossel-seta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    color: var(--vermelho);
+    font-size: 20px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.carrossel-seta:hover:not(:disabled) {
+    opacity: 0.7;
+}
+
+.carrossel-seta:disabled {
+    color: #64748B;
+    opacity: 0.5;
+    cursor: default;
+}
+
+.carrossel-controles[hidden] {
+    display: none !important;
+}
+
+/* ===== LISTA DE CARDS ===== */
+
+.carrossel .carrossel-lista {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 3 * var(--espacamento)) / 4);
+    gap: var(--espacamento);
+
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    padding: 12px 0 24px;
+}
+
+.carrossel-lista::-webkit-scrollbar {
+    display: none;
+}
+
+.carrossel-lista > * {
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* ===== CARDS ===== */
+
+.carrossel-lista .card-capa,
+.carrossel-lista .artista-item {
+    width: 90%;
+    margin: 0 auto;
+    justify-self: center;
+}
+
+.carrossel-lista .card-capa img,
+.carrossel-lista .artista-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.carrossel .carrossel-seta:disabled,
+.carrossel .carrossel-seta:disabled i {
+    color: #64748B !important;
+    opacity: 0.5;
+    cursor: default;
+}
+
+.carrossel .carrossel-seta:not(:disabled) i {
+    color: var(--vermelho);
+}
+
+/* ===== EXPLORE E FAVORITOS ===== */
+
+.carrossel-cabecalho .banner-chamada,
+.carrossel-cabecalho .titulo-secao,
+.carrossel-cabecalho .playlist-cabecalho {
+    margin: 0;
+}
+
+.carrossel-controles {
+    flex-shrink: 0;
+}
+
+/* ===== CARDS DOS FAVORITOS ===== */
+
+.carrossel-lista .playlist-item,
+.carrossel-lista .artista-item,
+.carrossel-lista .musica-item,
+.carrossel-lista .albun-item {
+    width: 90%;
+    margin: 0 auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ===== POSICIONAMENTO DOS CORAÇÕES ===== */
+
+.carrossel-lista .favorito-icone {
+    left: auto;
+    right: 0;
+    bottom: 0;
+}
+
+.carrossel-lista .favorito-icone-artista {
+    left: auto;
+    right: 5%;
+    bottom: 5%;
+}
+
+.carrossel-lista .favorito-imagem {
+    position: relative;
+}
+
+/* ===== SEÇÕES VAZIAS ===== */
+
+.carrossel .secao-vazia {
+    color: var(--texto-suave);
+    font-size: 14px;
+    font-style: italic;
+    padding: 20px 0;
+}
+
+.carrossel .secao-vazia[hidden] {
+    display: none !important;
+}
+
+.carrossel-lista:empty {
+    display: none;
+}

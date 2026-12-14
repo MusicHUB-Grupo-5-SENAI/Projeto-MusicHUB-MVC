@@ -1,0 +1,521 @@
+/* =========================================
+   MUSIC HUB - FORMULÁRIOS DE CONTEÚDO
+========================================= */
+
+
+/* =========================================
+   FOTOS E CAPAS
+========================================= */
+
+.foto-circular .campo-foto,
+.foto-quadrada .campo-foto {
+    width: min(280px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+/* Foto circular - Artista */
+
+.foto-circular .campo-foto,
+.foto-circular .foto-atual {
+    border-radius: 50%;
+}
+
+/* Capa quadrada - Álbum, Música e Estação */
+
+.foto-quadrada .campo-foto,
+.foto-quadrada .foto-atual {
+    border-radius: 12px;
+}
+
+.foto-circular .campo-foto i,
+.foto-quadrada .campo-foto i {
+    font-size: 42px;
+}
+
+.foto-circular .campo-foto p,
+.foto-quadrada .campo-foto p {
+    font-size: 18px;
+}
+
+.foto-circular .campo-foto span,
+.foto-quadrada .campo-foto span {
+    max-width: 190px;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   SELETOR PERSONALIZADO
+========================================= */
+
+.seletor-personalizado {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+
+    border: 2px solid var(--borda-seletor, #293D50);
+    border-radius: 8px;
+
+    background: var(--fundo-seletor, #101F30);
+
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.seletor-personalizado.aberto {
+    border-color: var(--vermelho);
+}
+
+
+/* =========================================
+   BOTÃO DE ABERTURA
+========================================= */
+
+.seletor-botao {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 100%;
+    height: calc(var(--altura-seletor, 50px) - 4px);
+    min-height: calc(var(--altura-seletor, 50px) - 4px);
+
+    padding: 0 15px;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    background: transparent;
+    color: #AAB7C4;
+
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.seletor-botao:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.seletor-botao:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.seletor-botao:focus-visible {
+    outline: 2px solid var(--vermelho);
+    outline-offset: -2px;
+}
+
+.seletor-botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ===== SETA ===== */
+
+.seletor-botao i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--tamanho-seta, 16px);
+    height: var(--tamanho-seta, 16px);
+
+    color: var(--vermelho);
+    font-size: var(--tamanho-seta, 16px);
+
+    flex-shrink: 0;
+
+    transition: transform 0.25s ease;
+}
+
+.seletor-personalizado.aberto .seletor-botao i {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   PAINEL DE OPÇÕES
+========================================= */
+
+.seletor-painel {
+    border-top: 1px solid #344456;
+}
+
+.seletor-painel[hidden],
+.seletor-opcao[hidden],
+.seletor-sem-resultados[hidden],
+.seletor-limite[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   CAMPO DE PESQUISA
+========================================= */
+
+.seletor-pesquisa {
+    padding: 15px;
+}
+
+.campo-formulario .seletor-pesquisa input {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+
+    border: 1px solid #344456;
+    border-radius: 7px;
+
+    background: #0D1722;
+    color: var(--texto-principal);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo-formulario .seletor-pesquisa input:focus {
+    border-color: var(--vermelho);
+}
+
+
+/* =========================================
+   LISTA DE OPÇÕES
+========================================= */
+
+.seletor-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    max-height: 260px;
+    padding: 5px 12px 15px;
+
+    overflow-y: auto;
+}
+
+.seletor-opcao {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--texto-principal);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.seletor-opcao:hover {
+    background: rgba(69, 123, 157, 0.15);
+}
+
+.seletor-opcao:has(input:checked),
+.seletor-opcao.selecionado {
+    background: rgba(230, 57, 70, 0.08);
+}
+
+.seletor-opcao:has(input:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   CHECKBOX E RADIO PERSONALIZADOS
+========================================= */
+
+.campo-formulario .seletor-opcao input[type="checkbox"],
+.campo-formulario .seletor-opcao input[type="radio"] {
+    box-sizing: border-box;
+
+    appearance: none;
+    -webkit-appearance: none;
+    accent-color: var(--vermelho);
+
+    display: grid;
+    place-content: center;
+
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+
+    padding: 0;
+    margin: 0;
+
+    flex-shrink: 0;
+
+    border: 2px solid #526475;
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.campo-formulario .seletor-opcao input[type="checkbox"]:checked,
+.campo-formulario .seletor-opcao input[type="radio"]:checked {
+    border-color: var(--vermelho);
+    background: var(--vermelho);
+    box-shadow: none;
+}
+
+.seletor-opcao input:checked::after {
+    content: "";
+
+    width: 5px;
+    height: 9px;
+
+    border: solid white;
+    border-width: 0 2px 2px 0;
+
+    transform: rotate(45deg);
+}
+
+.seletor-opcao input:focus {
+    border-color: var(--vermelho);
+    box-shadow: none;
+}
+
+.seletor-opcao input:focus-visible {
+    outline: 2px solid var(--texto-principal);
+    outline-offset: 3px;
+}
+
+.seletor-opcao input:disabled {
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   SELETOR DO TIPO DE CADASTRO
+========================================= */
+
+.seletor-tipo-cadastro .seletor-botao {
+    color: var(--texto-principal);
+}
+
+.seletor-tipo-cadastro .seletor-opcoes {
+    padding: 8px;
+}
+
+.seletor-tipo-cadastro .seletor-opcao i {
+    width: 22px;
+
+    color: #526475;
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+.seletor-tipo-cadastro .seletor-opcao.selecionado i {
+    color: var(--vermelho);
+}
+
+
+/* =========================================
+   BOTÃO CONFIRMAR SELEÇÃO
+========================================= */
+
+.seletor-rodape {
+    padding: 15px;
+    border-top: 1px solid #344456;
+}
+
+.seletor-confirmar {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: var(--vermelho);
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.seletor-confirmar:hover:not(:disabled) {
+    background: #C92F3C;
+}
+
+.seletor-confirmar:disabled {
+    background: #404040;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   CONTADOR DE ITENS
+========================================= */
+
+.seletor-contador {
+    display: block;
+    margin-top: 2px;
+
+    color: #AAB7C4;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   ITENS SELECIONADOS
+========================================= */
+
+.seletor-selecionados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.seletor-selecionados:empty {
+    display: none;
+}
+
+.seletor-item-selecionado {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 7px 12px;
+
+    border: 1px solid var(--borda-card);
+    border-radius: 20px;
+
+    background: var(--azul-escuro);
+    color: var(--texto-principal);
+
+    font-size: 12px;
+}
+
+.seletor-remover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--texto-principal);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.seletor-remover:hover {
+    background: var(--vermelho);
+}
+
+
+/* =========================================
+   MENSAGENS AUXILIARES
+========================================= */
+
+.seletor-sem-resultados {
+    padding: 15px;
+
+    color: #AAB7C4;
+    font-size: 13px;
+    text-align: center;
+}
+
+.seletor-limite {
+    color: #AAB7C4;
+    font-size: 12px;
+}
+
+#aviso-musicas-estacao {
+    color: #A0AEC0;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   BARRA DE ROLAGEM
+========================================= */
+
+.seletor-opcoes::-webkit-scrollbar {
+    width: 6px;
+}
+
+.seletor-opcoes::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.seletor-opcoes::-webkit-scrollbar-thumb {
+    background: #344456;
+    border-radius: 10px;
+}
+
+.seletor-opcoes::-webkit-scrollbar-thumb:hover {
+    background: var(--azul-medio);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .seletor-botao {
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .seletor-opcoes {
+        max-height: 220px;
+    }
+
+    .seletor-opcao {
+        padding: 10px;
+    }
+
+    .seletor-confirmar {
+        font-size: 13px;
+    }
+
+    .seletor-contador {
+        font-size: 12px;
+    }
+
+}

@@ -1,0 +1,137 @@
+/* ================================
+   TELA DE ACESSO NEGADO
+================================ */
+
+.pagina-acesso-negado {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #0b1722;
+    color: #ffffff;
+}
+
+/* CARD */
+
+.card-acesso-negado {
+    width: 100%;
+    max-width: 480px;
+    flex: none;
+
+    padding: 50px 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    background-color: #111f2d;
+    border: 1px solid #26394b;
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* ÍCONE */
+
+.icone-acesso-negado {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 25px;
+
+    border-radius: 50%;
+
+    background-color: rgba(230, 57, 70, 0.12);
+    color: #e63946;
+
+    font-size: 36px;
+}
+
+/* TÍTULO */
+
+.card-acesso-negado h1 {
+    margin: 0 0 15px;
+
+    color: #ffffff;
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* DESCRIÇÃO */
+
+.card-acesso-negado p {
+    max-width: 350px;
+
+    margin: 0 0 30px;
+
+    color: #aab8c5;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* BOTÃO */
+
+.botao-voltar-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 24px;
+
+    border-radius: 8px;
+
+    background-color: #e63946;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.botao-voltar-home:hover {
+    background-color: #c92e3b;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 500px) {
+    .card-acesso-negado {
+        padding: 40px 25px;
+    }
+
+    .card-acesso-negado h1 {
+        font-size: 27px;
+    }
+
+    .card-acesso-negado p {
+        font-size: 14px;
+    }
+}

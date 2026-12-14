@@ -1,0 +1,735 @@
+/* =========================================
+   MUSIC HUB - FORMULÁRIO DE CADASTRO
+========================================= */
+
+/* ===== ÁREA PRINCIPAL ===== */
+
+.conteudo-listagem {
+    grid-area: conteudo;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 24px 32px;
+    border-radius: 20px;
+    background: var(--gradiente-painel);
+    color: var(--texto-principal);
+    box-shadow: inset 0 4px 10px rgba(230, 57, 70, 0.25);
+}
+
+
+/* ===== CABEÇALHO ===== */
+
+.cabecalho-pagina {
+    margin-bottom: 30px;
+}
+
+.cabecalho-pagina h1 {
+    color: var(--texto-principal);
+    font-family: var(--fonte-principal);
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.cabecalho-pagina p {
+    color: #AAB7C4;
+    font-size: 15px;
+}
+
+
+/* ===== CARD ===== */
+
+.card-listagem {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto 30px;
+    padding: 35px;
+    border: 2px solid var(--borda-card);
+    border-radius: 14px;
+    background: var(--fundo-card);
+    box-shadow: var(--sombra-painel);
+}
+
+
+/* ===== FORMULÁRIO ===== */
+
+.formulario-usuario {
+    --altura-seletor: 50px;
+    --tamanho-seta: 16px;
+    --borda-seletor: #293D50;
+    --fundo-seletor: #101F30;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.area-foto,
+.resumo-validacao,
+.area-botao,
+.campo-arquivo-audio {
+    grid-column: 1 / -1;
+}
+
+
+/* ===== FOTO ===== */
+
+.area-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.campo-foto {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px dashed var(--azul-medio);
+    border-radius: 50%;
+
+    background: rgba(29, 53, 87, 0.35);
+    color: var(--texto-principal);
+
+    cursor: pointer;
+    text-align: center;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.campo-foto:hover {
+    border-color: var(--vermelho);
+    background: rgba(230, 57, 70, 0.10);
+    transform: scale(1.03);
+}
+
+.campo-foto i {
+    font-size: 28px;
+    color: var(--vermelho);
+    margin-bottom: 10px;
+}
+
+.campo-foto p {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.campo-foto span {
+    max-width: 110px;
+    color: #AAB7C4;
+    font-size: 11px;
+}
+
+.foto-atual {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    display: block;
+}
+
+#foto {
+    display: none;
+}
+
+
+/* ===== CAMPOS ===== */
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.campo-formulario>label {
+    color: var(--texto-principal);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo-formulario input:not([type="checkbox"]):not([type="radio"]),
+.campo-formulario select {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+
+    border: 2px solid var(--borda-card);
+    border-radius: 8px;
+    outline: none;
+
+    background: #101F30;
+    color: var(--texto-principal);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: 0.25s ease;
+    user-select: text;
+}
+
+.campo-formulario input::placeholder {
+    color: #8291A0;
+}
+
+.campo-formulario input:not([type="checkbox"]):not([type="radio"]):focus,
+.campo-formulario select:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
+}
+
+
+/* ===== SELETORES COMUNS ===== */
+
+.formulario-usuario select:not([multiple]):not([size]),
+.formulario-usuario select:not([multiple])[size="1"] {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: var(--altura-seletor);
+    min-height: var(--altura-seletor);
+
+    padding: 0 40px 0 15px;
+
+    border: 2px solid var(--borda-seletor);
+    border-radius: 8px;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-color: var(--fundo-seletor);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E63946' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: var(--tamanho-seta);
+
+    cursor: pointer;
+}
+
+.formulario-usuario select:open {
+    border-color: var(--vermelho);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E63946' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E");
+}
+
+.formulario-usuario select:focus {
+    border-color: var(--vermelho);
+}
+
+.formulario-usuario select option {
+    background: #101F30;
+    color: white;
+}
+
+.formulario-usuario select[hidden] {
+    display: none !important;
+}
+
+
+/* ===== DURAÇÃO ===== */
+
+.campos-duracao {
+    display: flex;
+    gap: 15px;
+}
+
+.campos-duracao>div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campos-duracao small {
+    color: #AAB7C4;
+    font-size: 11px;
+}
+
+
+/* ===== MENSAGENS ===== */
+
+.mensagem-erro {
+    color: #FF737D;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.resumo-validacao {
+    padding: 10px 0;
+}
+
+
+/* =========================================
+   ARQUIVO DE ÁUDIO
+========================================= */
+
+.campo-arquivo-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.campo-arquivo-audio>label {
+    color: var(--texto-principal);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.input-arquivo-audio {
+    display: none;
+}
+
+
+/* ===== BOTÃO DE UPLOAD ===== */
+
+.botao-selecionar-audio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 16px;
+
+    border: 1px dashed var(--azul-medio);
+    border-radius: 9px;
+
+    background: rgba(29, 53, 87, 0.25);
+    color: var(--texto-principal);
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.botao-selecionar-audio:hover {
+    border-color: var(--vermelho);
+    background: rgba(230, 57, 70, 0.08);
+}
+
+.icone-upload-audio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 8px;
+
+    background: rgba(230, 57, 70, 0.13);
+    color: var(--vermelho);
+
+    font-size: 17px;
+}
+
+.texto-upload-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.texto-upload-audio strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.texto-upload-audio span {
+    color: #AAB7C4;
+    font-size: 11px;
+}
+
+
+/* ===== NOME DO ARQUIVO ===== */
+
+.nome-arquivo-audio {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+
+    color: #AAB7C4;
+    font-size: 12px;
+}
+
+.nome-arquivo-audio.visivel {
+    display: flex;
+}
+
+.nome-arquivo-audio i {
+    color: var(--vermelho);
+    flex-shrink: 0;
+}
+
+.nome-arquivo-audio span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   PLAYER PERSONALIZADO
+========================================= */
+
+.player-audio {
+    display: none;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 76px;
+    padding: 15px 18px;
+
+    border: 1px solid var(--borda-card);
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #14283D, #101F30);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.player-audio.visivel {
+    display: flex;
+}
+
+
+/* ===== PLAY E PAUSE ===== */
+
+.botao-play-audio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--vermelho);
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.botao-play-audio:hover {
+    background: #C92F3C;
+    transform: scale(1.06);
+}
+
+
+/* ===== CONTROLES ===== */
+
+.controles-audio {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.informacoes-tempo-audio {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: #AAB7C4;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ===== PROGRESSO ===== */
+
+.barra-progresso-audio {
+    width: 100%;
+    height: 5px;
+
+    border-radius: 10px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #34485D;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.barra-progresso-audio::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+.barra-progresso-audio::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+
+/* ===== VOLUME ===== */
+
+.controle-volume-audio {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+
+    color: #AAB7C4;
+}
+
+.controle-volume-audio i {
+    font-size: 15px;
+}
+
+.barra-volume-audio {
+    width: 65px;
+    height: 4px;
+
+    accent-color: var(--vermelho);
+    cursor: pointer;
+}
+
+.campo-arquivo-audio>small {
+    color: #AAB7C4;
+    font-size: 11px;
+}
+
+
+/* ===== BOTÃO CADASTRAR ===== */
+
+.area-botao {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+.botao-cadastrar {
+    min-width: 180px;
+    padding: 14px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--vermelho);
+    color: white;
+
+    font-family: var(--fonte-principal);
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.botao-cadastrar:hover {
+    background: #C92F3C;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.25);
+}
+
+.botao-cadastrar:active {
+    transform: translateY(0);
+}
+
+
+/* ===== LAYOUT ===== */
+
+.layout:has(.conteudo-listagem) {
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: 60px minmax(0, 1fr);
+
+    grid-template-areas:
+        "cabecalho cabecalho"
+        "menu conteudo";
+
+    width: 100%;
+    height: 100vh;
+}
+
+.cabecalho {
+    grid-area: cabecalho;
+}
+
+.menu-lateral-esquerdo {
+    grid-area: menu;
+}
+
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 900px) {
+
+    .conteudo-listagem {
+        padding: 20px;
+    }
+
+    .card-listagem {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .conteudo-listagem {
+        padding: 15px;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: 26px;
+    }
+
+    .card-listagem {
+        padding: 20px;
+    }
+
+    .formulario-usuario {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .area-foto,
+    .resumo-validacao,
+    .area-botao,
+    .campo-arquivo-audio {
+        grid-column: 1;
+    }
+
+    .area-botao {
+        justify-content: stretch;
+    }
+
+    .botao-cadastrar {
+        width: 100%;
+    }
+
+    .player-audio {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .controle-volume-audio {
+        display: none;
+    }
+
+    .botao-play-audio {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+/* ===== EDIÇÃO DE USUÁRIO ===== */
+
+.pagina-editar-usuario .campo-foto {
+    width: min(280px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.pagina-editar-usuario .campo-foto i {
+    font-size: 42px;
+}
+
+.pagina-editar-usuario .campo-foto p {
+    font-size: 18px;
+}
+
+.pagina-editar-usuario .campo-foto span {
+    max-width: 190px;
+    font-size: 14px;
+}
+
+.pagina-editar-usuario .foto-atual {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+.pagina-editar-usuario .area-botao {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.pagina-editar-usuario .botao-cancelar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 140px;
+    padding: 14px 25px;
+
+    border: 2px solid var(--borda-card);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--texto-principal);
+
+    font-family: var(--fonte-principal);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pagina-editar-usuario .botao-cancelar:hover {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+    background: rgba(230, 57, 70, 0.08);
+}
+
+.pagina-editar-usuario .botao-cadastrar {
+    border: 2px solid transparent;
+}
+
+.pagina-editar-usuario .texto-orientacao {
+    color: #AAB7C4;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.pagina-editar-usuario .resumo-validacao.validation-summary-valid {
+    display: none;
+}
