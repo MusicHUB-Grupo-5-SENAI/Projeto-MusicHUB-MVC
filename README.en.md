@@ -21,14 +21,14 @@
 
 ## Team members
 
-| Name | GitHub |
-| --- | --- |
-| Alisson Almeida Gomes | [@alissonalmeida-dev7](https://github.com/alissonalmeida-dev7) |
-| Guilherme Ferreira Oliveira | [@guilherme-fo](https://github.com/guilherme-fo) |
-| Fabricio Honorato Gomes | [@FabricioHonorato](https://github.com/FabricioHonorato) |
-| Nicolas Marcelino Lopes | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
-| Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
-| Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Alisson Almeida Gomes | Product Owner (PO) | [@alissonalmeida-dev7](https://github.com/alissonalmeida-dev7) |
+| Guilherme Ferreira Oliveira | Full-stack Developer | [@guilherme-fo](https://github.com/guilherme-fo) |
+| Fabricio Honorato Gomes | Full-stack Developer | [@FabricioHonorato](https://github.com/FabricioHonorato) |
+| Nicolas Marcelino Lopes | Full-stack Developer | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
+| Vinicius Maniezo Alves | Scrum Master | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
+| Heitor Barreto Silva | Full-stack Developer | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
 
 ---
 
@@ -70,6 +70,8 @@ The administration panel helps maintain the music catalog and manage platform us
 - Full CRUD for users, songs, albums, stations and artists (create, read, update and delete).
 - Image and audio file uploads.
 - Association of songs, artists, albums and music genres during catalog management.
+- Album track management, including adding and removing songs.
+- Validation requiring at least one track when creating or editing an album and preventing deletion or reassignment of its last track.
 
 ## Visual identity
 
@@ -87,9 +89,9 @@ The interface combines shades of blue, red and aqua with Oswald typography, main
 
 **[Oswald](https://fonts.google.com/specimen/Oswald)** — the primary typeface, chosen for readability and a modern visual identity.
 
-| Regular | Medium | Bold |
+| Regular | Medium | SemiBold |
 | :---: | :---: | :---: |
-| 400 | 500 | 700 |
+| 400 | 500 | 600 |
 
 ---
 

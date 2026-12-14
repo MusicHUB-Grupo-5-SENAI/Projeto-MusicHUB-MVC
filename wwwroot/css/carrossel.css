@@ -13,7 +13,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin: 32px 0 16px;
+    margin: 32px 0 24px;
+}
+
+.conteudo-principal > section:first-of-type > .carrossel > .carrossel-cabecalho {
+    margin-top: 0;
 }
 
 .carrossel-cabecalho .secao-titulo {

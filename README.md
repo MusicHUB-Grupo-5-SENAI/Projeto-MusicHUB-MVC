@@ -21,14 +21,14 @@
 
 ## Integrantes
 
-| Nome | GitHub |
-| --- | --- |
-| Alisson Almeida Gomes | [@alissonalmeida-dev7](https://github.com/alissonalmeida-dev7) |
-| Guilherme Ferreira Oliveira | [@guilherme-fo](https://github.com/guilherme-fo) |
-| Fabricio Honorato Gomes | [@FabricioHonorato](https://github.com/FabricioHonorato) |
-| Nicolas Marcelino Lopes | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
-| Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
-| Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
+| Nome | Função | GitHub |
+| --- | --- | --- |
+| Alisson Almeida Gomes | Product Owner (PO) | [@alissonalmeida-dev7](https://github.com/alissonalmeida-dev7) |
+| Guilherme Ferreira Oliveira | Desenvolvedor Full Stack | [@guilherme-fo](https://github.com/guilherme-fo) |
+| Fabricio Honorato Gomes | Desenvolvedor Full Stack | [@FabricioHonorato](https://github.com/FabricioHonorato) |
+| Nicolas Marcelino Lopes | Desenvolvedor Full Stack | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
+| Vinicius Maniezo Alves | Scrum Master | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
+| Heitor Barreto Silva | Desenvolvedor Full Stack | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
 
 ---
 
@@ -70,6 +70,8 @@ O painel administrativo permite manter o catálogo organizado e gerenciar os usu
 - CRUD completo de usuários, músicas, álbuns, estações e artistas (cadastro, consulta, edição e exclusão).
 - Upload de imagens e arquivos de áudio.
 - Associação de músicas, artistas, álbuns e gêneros musicais durante o gerenciamento do catálogo.
+- Gerenciamento das faixas dos álbuns, com adição e remoção de músicas.
+- Validações que exigem pelo menos uma faixa no cadastro e na edição do álbum e impedem a exclusão ou desvinculação da última faixa pelo CRUD de músicas.
 
 ## Identidade visual
 
@@ -87,9 +89,9 @@ A interface combina tons de azul, vermelho e verde-água com a tipografia Oswald
 
 **[Oswald](https://fonts.google.com/specimen/Oswald)** — fonte principal, escolhida pela legibilidade e pelo visual moderno.
 
-| Regular | Medium | Bold |
+| Regular | Medium | SemiBold |
 | :---: | :---: | :---: |
-| 400 | 500 | 700 |
+| 400 | 500 | 600 |
 
 ---
 

@@ -92,8 +92,9 @@ button:hover {
 
 .conteudo-principal {
     grid-area: conteudo;
+    view-transition-name: conteudo-pagina;
     overflow-y: auto;
-    padding: 24px 32px;
+    padding: 32px 32px 24px;
     border-radius: 20px;
     background: var(--gradiente-painel);
     background-attachment: local;
@@ -187,6 +188,7 @@ button:hover {
 }
 
 .busca {
+    position: relative;
     justify-self: center;
     display: flex;
     align-items: center;
@@ -218,6 +220,7 @@ button:hover {
 }
 
 .busca input {
+    user-select: text;
     flex: 0 1 210px;
     background: none;
     border: none;
@@ -810,9 +813,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     view-transition-name: none;
 }
 
-.conteudo-principal {
-    view-transition-name: conteudo-pagina;
-}
 
 ::view-transition-group(conteudo-pagina) {
     animation-duration: 500ms;
@@ -868,9 +868,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 /* ===== RESULTADOS DA BUSCA ===== */
 
-.busca {
-    position: relative;
-}
 
 .lista-busca {
     position: absolute;
@@ -945,4 +942,4 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .lista-busca .item-busca a span { min-width: 0; display: flex; flex-direction: column; }
 .lista-busca .item-busca strong { font-weight: 500; }
 .lista-busca .item-busca small { color: var(--texto-suave); font-size: 12px; }
-.busca input { user-select: text; }
+
