@@ -105,11 +105,22 @@
                         </button>
                     }
 
-                    <i class="fa-solid fa-shuffle"></i>
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        @if (!string.IsNullOrWhiteSpace(Model.ArquivoMusica))
+                        {
+                            <a href="@Url.Content("~/" + Model.ArquivoMusica.TrimStart('/'))"
+                               download="@(Model.NomeMusica + ".mp3")"
+                               title="Baixar música"
+                               aria-label="Baixar música">
 
-                    <i class="fa-regular fa-circle-down"></i>
+                                <i class="fa-regular fa-circle-down"></i>
 
-                    <i class="fa-solid fa-ellipsis"></i>
+                            </a>
+                        }
+
+                        <button type="button" class="opcoes-musica" data-id="@Model.IdMusica" title="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>
+                    }
 
                     @if (User.IsInRole("Administrador"))
                     {

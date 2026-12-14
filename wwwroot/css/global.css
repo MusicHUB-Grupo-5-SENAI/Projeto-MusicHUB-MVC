@@ -866,9 +866,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     }
 }
 
-/** =================================================================== */
-/** =================================================================== */
-/** =================================================================== */
+/* ===== RESULTADOS DA BUSCA ===== */
+
 .busca {
     position: relative;
 }
@@ -883,20 +882,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     margin: 0;
     padding: 8px;
     list-style: none;
-    background: var(--azul-escuro);
-    border: 1px solid var(--vermelho);
+    background: #101E2F;
+    border: 1px solid #FF4050;
     border-radius: 20px;
-    box-shadow: 0 0 14px rgba(230, 57, 70, 0.45), 0 12px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 14px rgba(255, 64, 80, 0.45), 0 12px 30px rgba(0, 0, 0, 0.5);
 
     max-height: 360px;
     overflow-y: auto;
-}
-
-.lista-busca .item-busca a {
-    display: block;          /* o link ocupa a largura toda da linha */
-    padding: 9px 14px 9px 24px;
-    color: var(--texto-principal);
-    text-decoration: none;   /* tira o sublinhado */
 }
 
 .lista-busca[hidden] {
@@ -906,14 +898,15 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .lista-busca .titulo-secao {
     margin-top: 10px;
     padding: 8px 14px 6px;
-    color: var(--vermelho);
+    color: #FF4050;
     font-size: 0.75rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    border-bottom: 1px solid rgba(230, 57, 70, 0.35);
+    border-bottom: 1px solid rgba(255, 64, 80, 0.35);
     cursor: default;
     pointer-events: none;
 }
+
 .lista-busca .titulo-secao:first-child {
     margin-top: 0; 
 }
@@ -927,7 +920,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .lista-busca .item-busca:hover {
-    background: rgba(230, 57, 70, 0.2);
+    background: rgba(255, 64, 80, 0.2);
 }
 
 .lista-busca .sem-resultado {
@@ -939,7 +932,17 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .lista-busca::-webkit-scrollbar {
     width: 6px;
 }
+
 .lista-busca::-webkit-scrollbar-thumb {
-    background: var(--vermelho);
+    background: #FF4050;
     border-radius: 6px;
 }
+
+/* Resultados da busca */
+.lista-busca .item-busca a { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
+.busca-foto { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.busca-foto.artista { border-radius: 50%; }
+.lista-busca .item-busca a span { min-width: 0; display: flex; flex-direction: column; }
+.lista-busca .item-busca strong { font-weight: 500; }
+.lista-busca .item-busca small { color: var(--texto-suave); font-size: 12px; }
+.busca input { user-select: text; }

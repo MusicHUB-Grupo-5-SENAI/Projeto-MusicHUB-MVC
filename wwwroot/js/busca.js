@@ -1,82 +1,90 @@
-//* Pega as classes de cada tag do HTML.
-const div = document.querySelector('.busca')
-const input = document.querySelector('.input-busca')
-const lista = document.querySelector('.lista-busca')
-
-const url = div.dataset.url;
-
-const secoes = [
-    { chave: 'artistas', titulo: 'Artistas', texto: i => i.nome, url: i => '/Artista/Index/' + i.idArtista },
-    { chave: 'musicas', titulo: 'Músicas', texto: i => i.nomeMusica, url: i => '/Musica/Index/' + i.idMusica },
-    { chave: 'albuns', titulo: 'Álbuns', texto: i => i.tituloAlbum, url: i => '/Albuns/Index/' + i.idAlbum },
-    { chave: 'estacoes', titulo: 'Estações', texto: i => i.nomeEstacao, url: i => '/Estacoes/Index/' + i.idEstacao },
-    { chave: 'playlists', titulo: 'Playlists', texto: i => i.nomePlaylist, url: i => '/Playlist/Index/' + i.idPlaylist },
-]
-
-let timer
-
-input.addEventListener('input', function () {
-    clearTimeout(timer);
-    const texto = input.value.trim();
-
-    if (texto.length < 2) {
-        lista.hidden = true;
-        return;
+document.addEventListener("DOMContentLoaded", () => {
+    const secoes = [
+        ["artistas", "Artistas", "nome", "Artista", "idArtista"],
+        ["musicas", "Músicas", "nomeMusica", "Musica", "idMusica"],
+        ["albuns", "Álbuns", "tituloAlbum", "Album", "idAlbum"],
+        ["estacoes", "Estações", "nomeEstacao", "Estacoes", "idEstacao"],
+        ["playlists", "Playlists", "nomePlaylist", "Playlist", "idPlaylist"]
+    ];
+    let timer, requisicao;
+    function fechar() {
+        clearTimeout(timer);
+        requisicao?.abort();
+        document.querySelectorAll(".lista-busca").forEach(l => l.hidden = true);
     }
-
-    timer = setTimeout(async () => {
-        const resposta = await fetch(url + '?texto=' + encodeURIComponent(texto)); //* Monta a URL pronta para a requisição, fetch pede dados ao servidos
-        const dados = await resposta.json(); //* await -> faz com que uma função seja realizada por vez, primeiro ele faz o fetch, depois o json etc...
-        renderizar(dados);
-
-    }, 250);
-})
-
-function renderizar(dados) {
-    lista.innerHTML = '';
-    for (const secao of secoes) {
-        const itens = dados[secao.chave] ?? [];
-
-        if (itens.length === 0) {
-            continue
-        }
-
-        const titulo = document.createElement('li') //* Cria o titulo dos resultados da pesquisa
-        titulo.classList.add('titulo-secao')
-        titulo.textContent = secao.titulo
-        lista.appendChild(titulo)
-
-        for (const item of itens) { //* Adiciona os resultados abaixo do titulo
-            const linha = document.createElement('li')
-            linha.classList.add('item-busca')
-
-            const link = document.createElement('a')
-            link.href = secao.url(item)
-            link.textContent = secao.texto(item)
-
-            lista.append(link)
-            lista.appendChild(linha)
-        }
-    }
-
-    if (lista.children.length === 0) { //* Caso não tenha nenhum resultado
-        const nenhumResultado = document.createElement('li')
-        nenhumResultado.classList.add('sem-resultado')
-        nenhumResultado.textContent = "Nenhum resultado encontrado"
-        lista.appendChild(nenhumResultado)
-    }
-
-    lista.hidden = false;
-}
-
-document.addEventListener('click', function (evento) { //* Faz com que ao clicar fora da barra de pesquisa ele esconda o quadrado
-    if (!div.contains(evento.target)) {
-        lista.hidden = true;
-    }
-});
-
-input.addEventListener('focus', function () { //* Se você tiver escrito algo e fechado a barra de pesquisa ele abre ela novamente ao clicar caso ainda tenha algo escrito
-    if (lista.children.length > 0 && input.value.trim().length >= 2) {
+    function mensagem(lista, texto) {
+        const li = document.createElement("li");
+        li.className = "sem-resultado";
+        li.textContent = texto;
+        lista.replaceChildren(li);
         lista.hidden = false;
     }
+    document.addEventListener("input", evento => {
+        const input = evento.target.closest(".input-busca");
+        if (!input) return;
+        fechar();
+        const div = input.closest(".busca");
+        const lista = div.querySelector(".lista-busca");
+        const texto = input.value.trim();
+        if (texto.length < 2) return;
+        timer = setTimeout(async () => {
+            const controle = new AbortController();
+            requisicao = controle;
+            mensagem(lista, "Buscando...");
+            try {
+                const url = new URL(div.dataset.url, location.origin);
+                url.searchParams.set("texto", texto);
+                const resposta = await fetch(url, { signal: controle.signal });
+                if (!resposta.ok) throw new Error("Falha na busca");
+                const dados = await resposta.json();
+                if (controle.signal.aborted || !div.isConnected) return;
+                lista.replaceChildren();
+                for (const [chave, titulo, nome, rota, id] of secoes) {
+                    const itens = dados[chave] || [];
+                    if (!itens.length) continue;
+                    const cab = document.createElement("li");
+                    cab.className = "titulo-secao";
+                    cab.textContent = titulo;
+                    lista.append(cab);
+                    for (const item of itens) {
+                        const li = document.createElement("li");
+                        li.className = "item-busca";
+                        const a = document.createElement("a");
+                        a.href = `/${rota}/Index/${item[id]}`;
+                        const img = document.createElement("img");
+                        img.alt = "";
+                        img.className = chave === "artistas" ? "busca-foto artista" : "busca-foto";
+                        const caminho = (item.imagem || "").replace(/^~?\//, "");
+                        if (caminho) img.src = "/" + (caminho.includes("/") ? caminho : "imgs/" + caminho);
+                        else img.hidden = true;
+                        img.addEventListener("error", () => img.hidden = true);
+                        const bloco = document.createElement("span");
+                        const forte = document.createElement("strong");
+                        forte.textContent = item[nome];
+                        bloco.append(forte);
+                        if (item.artistas?.length) {
+                            const sub = document.createElement("small");
+                            sub.textContent = item.artistas.join(", ");
+                            bloco.append(sub);
+                        }
+                        a.append(img, bloco); li.append(a); lista.append(li);
+                    }
+                }
+                if (!lista.children.length) mensagem(lista, "Nenhum resultado encontrado");
+                lista.hidden = false;
+            } catch (erro) {
+                if (!controle.signal.aborted) mensagem(lista, "Não foi possível realizar a busca.");
+            }
+        }, 250);
+    });
+    document.addEventListener("click", evento => {
+        if (!evento.target.closest(".busca") || evento.target.closest(".lista-busca a")) fechar();
+    });
+    document.addEventListener("focusin", evento => {
+        if (evento.target.matches(".input-busca") && evento.target.value.trim().length >= 2)
+            evento.target.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    document.addEventListener("keydown", evento => { if (evento.key === "Escape") fechar(); });
+    document.addEventListener("musichub:saida", fechar);
+    document.addEventListener("musichub:navegacao", fechar);
 });

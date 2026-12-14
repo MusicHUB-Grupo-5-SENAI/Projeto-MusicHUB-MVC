@@ -7,6 +7,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!menu || !submenu || !mensagem) return;
 
     let idMusica = null;
+    let linkCompartilhar = null;
+    const opcaoFila = document.getElementById("opcao-adicionar-fila");
+    const opcaoPlaylist = document.getElementById("opcao-adicionar-playlist");
+    const textoCompartilhar = document.querySelector("#opcao-compartilhar span");
     let botaoAtual = null;
     let tempoMensagem;
 
@@ -32,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
         submenu.replaceChildren();
 
         idMusica = null;
+        linkCompartilhar = null;
         botaoAtual = null;
     }
 
@@ -106,7 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const icone = evento.target.closest(".fa-ellipsis");
 
-        const botao = evento.target.closest(".opcoes-musica")
+        const botao = evento.target.closest(".btn-compartilhar-conteudo")
+            || evento.target.closest(".opcoes-musica")
             || icone?.closest("button")
             || icone;
 
@@ -117,9 +123,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const id = buscarIdMusica(botao);
+        const tipo = botao.dataset.compartilhar;
+        const id = tipo ? null : buscarIdMusica(botao);
 
-        if (!id) {
+        if (!id && !tipo) {
 
             fecharMenu();
 
@@ -137,7 +144,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         fecharMenu();
 
-        idMusica = Number(id);
+        idMusica = id ? Number(id) : null;
+        linkCompartilhar = tipo ? location.origin + location.pathname + location.search : `${location.origin}/Musica/Index/${id}`;
+        opcaoFila.hidden = !!tipo;
+        opcaoPlaylist.hidden = !!tipo;
+        textoCompartilhar.textContent = "Compartilhar " + (tipo || "música");
         botaoAtual = botao;
 
         menu.hidden = false;
@@ -359,19 +370,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("opcao-compartilhar")
         .addEventListener("click", async () => {
 
-            const id = idMusica;
-
+            const link = linkCompartilhar;
             fecharMenu();
-
-            if (!id) return;
-
-            const link = `${location.origin}/Musica/Index/${id}`;
+            if (!link) return;
 
             try {
 
                 await navigator.clipboard.writeText(link);
 
-                mostrarMensagem("Link da música copiado!");
+                mostrarMensagem("Link copiado!");
 
             } catch (erro) {
 

@@ -114,3 +114,5 @@
 .fa-ellipsis {
     cursor: pointer;
 }
+.menu-opcoes-musica button[hidden] { display: none !important; }
+.btn-compartilhar-conteudo { font-size: 30px; color: var(--vermelho); }

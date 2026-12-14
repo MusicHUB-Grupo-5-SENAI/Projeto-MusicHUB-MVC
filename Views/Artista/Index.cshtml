@@ -32,25 +32,6 @@
 
                 @if (User.IsInRole("Ouvinte"))
                 {
-                    <button type="button"
-                            class="btn-play-lista"
-                            data-lista="musicas-artista"
-                            title="Reproduzir músicas do artista"
-                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
-
-                        <i class="fa-solid fa-play"></i>
-
-                    </button>
-
-                    <button type="button"
-                            class="btn-aleatorio-lista"
-                            data-lista="musicas-artista"
-                            title="Reproduzir em ordem aleatória"
-                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
-
-                        <i class="fa-solid fa-shuffle"></i>
-
-                    </button>
 
                     <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")"
                             type="button"
@@ -67,6 +48,14 @@
                 <span id="total-inscritos">
                     @Model.TotalInscritos Inscritos
                 </span>
+                
+                @if (User.IsInRole("Ouvinte"))
+                {
+                    <button type="button" class="btn-compartilhar-conteudo" data-compartilhar="artista" title="Compartilhar artista" aria-label="Compartilhar artista">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                }
+
 
             </div>
 

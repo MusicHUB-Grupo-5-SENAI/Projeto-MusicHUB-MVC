@@ -79,8 +79,12 @@
                         </button>
                     }
 
-                    <i class="fa-regular fa-circle-down"></i>
-                    <i class="fa-solid fa-ellipsis"></i>
+                    @if (User.IsInRole("Ouvinte"))
+                    {
+                        <button type="button" class="btn-compartilhar-conteudo" data-compartilhar="estação" title="Compartilhar estação" aria-label="Compartilhar estação">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                    }
 
                 </div>
 
