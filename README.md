@@ -6,6 +6,19 @@
 <p align="center">Plataforma web de reprodução e descoberta musical</p>
 <p align="center"><strong>Português</strong> | <a href="README.en.md">English</a></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square" alt="C#">
+  <img src="https://img.shields.io/badge/ASP.NET%20Core%20MVC-1D3557?style=flat-square" alt="ASP.NET Core MVC">
+  <img src="https://img.shields.io/badge/SQL%20Server-E63946?style=flat-square" alt="SQL Server">
+  <img src="https://img.shields.io/badge/JavaScript-457B9D?style=flat-square" alt="JavaScript">
+</p>
+
+<p align="center">
+  <a href="#sobre-o-musichub">Sobre</a> &nbsp;·&nbsp; <a href="#funcionalidades">Funcionalidades</a> &nbsp;·&nbsp; <a href="#identidade-visual">Style Guide</a> &nbsp;·&nbsp; <a href="#tecnologias">Tecnologias</a> &nbsp;·&nbsp; <a href="#como-executar">Como executar</a>
+</p>
+
+---
+
 ## Integrantes
 
 | Nome | GitHub |
@@ -16,6 +29,8 @@
 | Nicolas Marcelino Lopes | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
 | Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
 | Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
+
+---
 
 ## Sobre o MusicHUB
 
@@ -33,6 +48,8 @@ A proposta é oferecer uma experiência em que o ouvinte possa descobrir novos s
 | Favoritos e playlists | Organize sua biblioteca e monte suas próprias seleções. |
 | Atividade Sonora | Acompanhe seu tempo de reprodução e seus destaques do mês. |
 | Configurações | Personalize seu perfil e gerencie sua conta. |
+
+---
 
 ## Funcionalidades
 
@@ -58,10 +75,23 @@ O painel administrativo permite manter o catálogo organizado e gerenciar os usu
 
 A interface combina tons de azul, vermelho e verde-água com a tipografia Oswald, mantendo uma identidade consistente entre o catálogo, os menus e o player lateral.
 
-<p align="center">
-  <img src="wwwroot/imgs/style-guide-01.webp" alt="MusicHUB Style Guide - 01" width="48%">
-  <img src="wwwroot/imgs/style-guide-02.webp" alt="MusicHUB Style Guide - 02" width="48%">
-</p>
+
+### Paleta de cores
+
+| Azul escuro | Azul secundário | Verde-água | Vermelho | Fundo escuro |
+| :---: | :---: | :---: | :---: | :---: |
+| ![#1D3557](https://img.shields.io/badge/%20%20%20%20%20-1D3557?style=for-the-badge) | ![#457B9D](https://img.shields.io/badge/%20%20%20%20%20-457B9D?style=for-the-badge) | ![#A0EEE4](https://img.shields.io/badge/%20%20%20%20%20-A0EEE4?style=for-the-badge) | ![#E63946](https://img.shields.io/badge/%20%20%20%20%20-E63946?style=for-the-badge) | ![#0A1622](https://img.shields.io/badge/%20%20%20%20%20-0A1622?style=for-the-badge) |
+| `#1D3557` | `#457B9D` | `#A0EEE4` | `#E63946` | `#0A1622` |
+
+### Tipografia
+
+**[Oswald](https://fonts.google.com/specimen/Oswald)** — fonte principal, escolhida pela legibilidade e pelo visual moderno.
+
+| Regular | Medium | Bold |
+| :---: | :---: | :---: |
+| 400 | 500 | 700 |
+
+---
 
 ## Tecnologias
 
@@ -91,6 +121,8 @@ A interface combina tons de azul, vermelho e verde-água com a tipografia Oswald
 
 **Segurança:** autenticação por cookies, hash de senhas com PasswordHasher, autorização por perfil, validação de formulários e proteção antifalsificação nas ações que a utilizam.
 
+---
+
 ## Arquitetura
 
 ```text
@@ -109,6 +141,8 @@ Program.cs     # Configuração e inicialização
 O Controller consulta os Models por meio do Entity Framework Core e prepara os dados para a View. Os ViewModels reúnem informações específicas de cada tela; o `AlbumViewModel`, por exemplo, reúne dados do álbum, artistas e faixas. O `DuracaoHelper` centraliza a formatação da duração das músicas.
 
 O banco relaciona usuários e perfis, artistas, músicas, álbuns, gêneros, estações, playlists e favoritos por meio de chaves primárias, estrangeiras e tabelas associativas.
+
+---
 
 ## Como executar
 

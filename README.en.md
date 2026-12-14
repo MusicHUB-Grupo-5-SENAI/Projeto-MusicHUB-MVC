@@ -6,6 +6,19 @@
 <p align="center">Web platform for music playback and discovery</p>
 <p align="center"><a href="README.md">Português</a> | <strong>English</strong></p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square" alt="C#">
+  <img src="https://img.shields.io/badge/ASP.NET%20Core%20MVC-1D3557?style=flat-square" alt="ASP.NET Core MVC">
+  <img src="https://img.shields.io/badge/SQL%20Server-E63946?style=flat-square" alt="SQL Server">
+  <img src="https://img.shields.io/badge/JavaScript-457B9D?style=flat-square" alt="JavaScript">
+</p>
+
+<p align="center">
+  <a href="#about-musichub">About</a> &nbsp;·&nbsp; <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#visual-identity">Style Guide</a> &nbsp;·&nbsp; <a href="#technologies">Technologies</a> &nbsp;·&nbsp; <a href="#getting-started">Getting started</a>
+</p>
+
+---
+
 ## Team members
 
 | Name | GitHub |
@@ -16,6 +29,8 @@
 | Nicolas Marcelino Lopes | [@nicolasmlopes7-educacional](https://github.com/nicolasmlopes7-educacional) |
 | Vinicius Maniezo Alves | [@viniciusmaniezo11](https://github.com/viniciusmaniezo11) |
 | Heitor Barreto Silva | [@HeitorBarretoSilva](https://github.com/HeitorBarretoSilva) |
+
+---
 
 ## About MusicHUB
 
@@ -33,6 +48,8 @@ The goal is to let listeners discover new sounds, follow their favorite artists 
 | Favorites and playlists | Organize your library and create your own collections. |
 | Listening Activity | Track your listening time and monthly highlights. |
 | Settings | Customize your profile and manage your account. |
+
+---
 
 ## Features
 
@@ -52,16 +69,29 @@ The administration panel helps maintain the music catalog and manage platform us
 
 - Full CRUD for users, songs, albums, stations and artists (create, read, update and delete).
 - Image and audio file uploads.
-- Management of catalog relationships, such as artists, tracks and genres, through the corresponding forms.
+- Association of songs, artists, albums and music genres during catalog management.
 
 ## Visual identity
 
 The interface combines shades of blue, red and aqua with Oswald typography, maintaining a consistent identity across the catalog, menus and side player.
 
-<p align="center">
-  <img src="wwwroot/imgs/style-guide-01.png" alt="MusicHUB Style Guide - 01" width="48%">
-  <img src="wwwroot/imgs/style-guide-02.png" alt="MusicHUB Style Guide - 02" width="64%">
-</p>
+
+### Color palette
+
+| Dark blue | Secondary blue | Aqua | Red | Dark background |
+| :---: | :---: | :---: | :---: | :---: |
+| ![#1D3557](https://img.shields.io/badge/%20%20%20%20%20-1D3557?style=for-the-badge) | ![#457B9D](https://img.shields.io/badge/%20%20%20%20%20-457B9D?style=for-the-badge) | ![#A0EEE4](https://img.shields.io/badge/%20%20%20%20%20-A0EEE4?style=for-the-badge) | ![#E63946](https://img.shields.io/badge/%20%20%20%20%20-E63946?style=for-the-badge) | ![#0A1622](https://img.shields.io/badge/%20%20%20%20%20-0A1622?style=for-the-badge) |
+| `#1D3557` | `#457B9D` | `#A0EEE4` | `#E63946` | `#0A1622` |
+
+### Typography
+
+**[Oswald](https://fonts.google.com/specimen/Oswald)** — the primary typeface, chosen for readability and a modern visual identity.
+
+| Regular | Medium | Bold |
+| :---: | :---: | :---: |
+| 400 | 500 | 700 |
+
+---
 
 ## Technologies
 
@@ -91,6 +121,8 @@ The interface combines shades of blue, red and aqua with Oswald typography, main
 
 **Security:** cookie authentication, password hashing with PasswordHasher, role-based authorization, form validation and antiforgery protection on actions that use it.
 
+---
+
 ## Architecture
 
 ```text
@@ -109,6 +141,8 @@ Program.cs     # Configuration and startup
 Controllers query Models through Entity Framework Core and prepare data for Views. ViewModels combine the information required by individual screens; for example, `AlbumViewModel` brings together album, artist and track data. `DuracaoHelper` centralizes track duration formatting.
 
 The database connects users and profiles, artists, songs, albums, genres, stations, playlists and favorites through primary keys, foreign keys and junction tables.
+
+---
 
 ## Getting started
 
