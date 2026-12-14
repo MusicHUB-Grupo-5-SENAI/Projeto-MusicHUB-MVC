@@ -52,11 +52,16 @@ O painel administrativo permite manter o catálogo organizado e gerenciar os usu
 
 - CRUD completo de usuários, músicas, álbuns, estações e artistas (cadastro, consulta, edição e exclusão).
 - Upload de imagens e arquivos de áudio.
-- Gerenciamento dos relacionamentos do catálogo, como artistas, faixas e gêneros, nos formulários correspondentes.
+- Associação de músicas, artistas, álbuns e gêneros musicais durante o gerenciamento do catálogo.
 
 ## Identidade visual
 
 A interface combina tons de azul, vermelho e verde-água com a tipografia Oswald, mantendo uma identidade consistente entre o catálogo, os menus e o player lateral.
+
+<p align="center">
+  <img src="wwwroot/imgs/style-guide-01.webp" alt="MusicHUB Style Guide - 01" width="48%">
+  <img src="wwwroot/imgs/style-guide-02.webp" alt="MusicHUB Style Guide - 02" width="48%">
+</p>
 
 ## Tecnologias
 

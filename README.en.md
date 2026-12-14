@@ -58,6 +58,11 @@ The administration panel helps maintain the music catalog and manage platform us
 
 The interface combines shades of blue, red and aqua with Oswald typography, maintaining a consistent identity across the catalog, menus and side player.
 
+<p align="center">
+  <img src="wwwroot/imgs/style-guide-01.webp" alt="MusicHUB Style Guide - 01" width="48%">
+  <img src="wwwroot/imgs/style-guide-02.webp" alt="MusicHUB Style Guide - 02" width="48%">
+</p>
+
 ## Technologies
 
 | Technology | Purpose |
