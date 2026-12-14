@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -28,7 +28,7 @@
 
 </head>
 
-<body>
+<body data-usuario-id="@(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)">
 
     <div class="layout">
 
@@ -40,6 +40,8 @@
     {
         <partial name="_OpcoesMusica" />
     }
+
+    <script src="~/js/atividade-sonora.js" asp-append-version="true"></script>
 
     <script src="~/js/player.js" asp-append-version="true"></script>
 

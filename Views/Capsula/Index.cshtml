@@ -12,27 +12,73 @@
 <partial name="_MenuLateral" />
 
 <main class="conteudo-principal">
+
     <section class="banner">
+
         <h2 class="banner-chamada">ATIVIDADE <span>SONORA</span></h2>
 
         <div class="caixas">
 
-            <article class="retangulo">
-                <p class="pequeno-titulo">@Model.MesAtual.Mes</p>
+            <article class="retangulo2">
 
-                @if (Model.MesAtual.EmAnalise)
-                {
-                    <h2>Ainda estamos analisando sua atividade desse mês.</h2>
-                    <span>Volte mais tarde</span>
-                }
+                <div class="informacoes-retangulo">
+
+                    <p class="pequeno-titulo">@Model.MesAtual.Mes</p>
+
+                    <span>Tempo ouvindo</span>
+
+                    <h2 id="atividade-minutos">0 min e 0 seg</h2>
+
+                </div>
+
+                <div class="informacoes-musica">
+
+                    <div class="maisOuvido">
+
+                        <span>Artista mais ouvido</span>
+
+                        <a id="atividade-link-artista">
+
+                            <h2 id="atividade-artista">Sem atividade</h2>
+
+                            <img id="atividade-foto-artista"
+                                 alt="Artista mais ouvido"
+                                 hidden>
+
+                        </a>
+
+                    </div>
+
+                    <div class="musicaOuvida">
+
+                        <span>Música mais ouvida</span>
+
+                        <a id="atividade-link-musica">
+
+                            <h2 id="atividade-musica">Sem atividade</h2>
+
+                            <img id="atividade-capa"
+                                 alt="Música mais escutada"
+                                 hidden>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
             </article>
 
             <article class="retangulo2">
 
                 <div class="informacoes-retangulo">
+
                     <p class="pequeno-titulo">@Model.MesAnterior.Mes</p>
+
                     <span>Tempo ouvindo</span>
+
                     <h2>@Model.MesAnterior.MinutosOuvidos.ToString() minutos</h2>
+
                 </div>
 
                 <div class="informacoes-musica">
@@ -76,6 +122,7 @@
             </article>
 
         </div>
+
     </section>
 
     <partial name="_Rodape" />

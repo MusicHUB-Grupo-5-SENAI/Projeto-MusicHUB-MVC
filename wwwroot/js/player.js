@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let reproduzidas = new Set();
     let origem = "";
     let restaurando = false;
+    let ultimaPosicaoAtividade = 0;
+    let ultimaMusicaAtividade = null;
 
     const chave = "musicHubPlayerEstado";
 
@@ -275,11 +277,44 @@ document.addEventListener("DOMContentLoaded", () => {
         titulo.textContent = musica.titulo;
         artista.textContent = musica.artista;
 
+        window.atividadeSonora?.artistasDaMusica(musica.id)
+            .then(lista => {
+
+                if (fila[indiceAtual]?.id !== musica.id) return;
+
+                if (!lista.length) return;
+
+                artista.replaceChildren();
+
+                lista.forEach((item, i) => {
+
+                    if (i > 0) {
+
+                        artista.append(
+                            document.createTextNode(", ")
+                        );
+                    }
+
+                    const link = document.createElement("a");
+
+                    link.href = item.url;
+
+                    link.textContent = item.nome;
+
+                    link.style.color = "inherit";
+
+                    artista.append(link);
+                });
+            });
+
         progresso.value = 0;
+
         tempoAtual.textContent = "0:00";
+
         duracao.textContent = "0:00";
 
         atualizarFila();
+
         atualizarIcones();
 
         return true;
@@ -538,7 +573,36 @@ document.addEventListener("DOMContentLoaded", () => {
         duracao.textContent = formatarTempo(audio.duration);
     });
 
+    audio.addEventListener("seeking", () => {
+        ultimaPosicaoAtividade = audio.currentTime;
+    });
+
+    audio.addEventListener("seeked", () => {
+        ultimaPosicaoAtividade = audio.currentTime;
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+        ultimaPosicaoAtividade = audio.currentTime;
+        ultimaMusicaAtividade = null;
+    });
+
     audio.addEventListener("timeupdate", () => {
+
+        const musicaAtual = fila[indiceAtual];
+        const posicaoAtual = audio.currentTime;
+
+        if (musicaAtual && !audio.paused && !audio.seeking && !restaurando &&
+            ultimaMusicaAtividade === musicaAtual.id) {
+
+            const diferenca = posicaoAtual - ultimaPosicaoAtividade;
+
+            if (diferenca > 0 && diferenca <= 1.5) {
+                window.atividadeSonora?.registrar(musicaAtual, diferenca);
+            }
+        }
+
+        ultimaMusicaAtividade = musicaAtual?.id ?? null;
+        ultimaPosicaoAtividade = posicaoAtual;
 
         tempoAtual.textContent = formatarTempo(audio.currentTime);
 
