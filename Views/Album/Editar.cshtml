@@ -1,0 +1,386 @@
+@model Projeto_MusicHUB_MVC_1.ViewModels.EditarAlbumViewModel
+
+@{
+    ViewData["Title"] = "Editar Álbum";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+
+    <link rel="stylesheet" href="~/css/formulario-usuario.css" asp-append-version="true">
+
+    <link rel="stylesheet" href="~/css/formulario-conteudo.css" asp-append-version="true">
+
+}
+
+<partial name="_Cabecalho" />
+<partial name="_MenuLateral" />
+
+<main class="conteudo-listagem">
+
+    <section class="cabecalho-pagina">
+
+        <h1>Editar Álbum</h1>
+
+        <p>Altere as informações do álbum cadastrado no MusicHUB.</p>
+
+    </section>
+
+    <section class="card-listagem">
+
+        <form asp-controller="Album" asp-action="Editar" asp-route-id="@Model.IdAlbum" method="post"
+              enctype="multipart/form-data" class="formulario-usuario">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="IdAlbum" type="hidden">
+
+
+            <!-- VALIDAÇÃO -->
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro resumo-validacao">
+            </div>
+
+            @if (TempData["Erro"] != null)
+            {
+                <div class="mensagem-erro resumo-validacao">
+
+                    @TempData["Erro"]
+
+                </div>
+            }
+
+
+            <!-- CAPA DO ÁLBUM -->
+
+            <div class="area-foto foto-quadrada">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ImagemAtual))
+                    {
+                        <img src="@Url.Content("~/" + Model.ImagemAtual.TrimStart('/'))" class="foto-atual"
+                             alt="Capa atual do álbum">
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-pencil"></i>
+
+                        <p>Adicionar capa do álbum</p>
+
+                        <span>Clique para selecionar uma imagem</span>
+                    }
+
+                </label>
+
+                <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+                <small>
+
+                    Clique na capa para selecionar uma nova imagem.
+
+                </small>
+
+                <span asp-validation-for="Foto" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
+            <!-- TÍTULO DO ÁLBUM -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="TituloAlbum">
+                    Título do Álbum
+                </label>
+
+                <input asp-for="TituloAlbum" maxlength="150" placeholder="Ex.: Máquina do Tempo">
+
+                <span asp-validation-for="TituloAlbum" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
+            <!-- DATA DE LANÇAMENTO -->
+
+            <div class="campo-formulario">
+
+                <label asp-for="DataLancamento">
+                    Data de Lançamento
+                </label>
+
+                <input asp-for="DataLancamento" type="date" asp-format="{0:yyyy-MM-dd}">
+
+                <span asp-validation-for="DataLancamento" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
+            <!-- ARTISTAS DO ÁLBUM -->
+
+            <div class="campo-formulario">
+
+                <label id="titulo-artistas">
+                    Artistas do Álbum
+                </label>
+
+                <div class="seletor-personalizado" data-singular="artista" data-plural="artistas" role="group"
+                     aria-labelledby="titulo-artistas">
+
+
+                    <!-- BOTÃO DE ABERTURA -->
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-artistas">
+
+                        <span>Selecione os artistas do álbum</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+
+                    <!-- PAINEL DE SELEÇÃO -->
+
+                    <div class="seletor-painel" id="painel-artistas" hidden>
+
+
+                        <!-- PESQUISA -->
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar artista..." aria-label="Pesquisar artista"
+                                   autocomplete="off">
+
+                        </div>
+
+
+                        <!-- OPÇÕES -->
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var artista in Model.ArtistasDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="ArtistasSelecionados" value="@artista.IdArtista"
+                                           data-nome="@artista.Nome"
+                                           checked="@(Model.ArtistasSelecionados.Contains(artista.IdArtista))">
+
+                                    <span>@artista.Nome</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhum artista encontrado.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR SELEÇÃO -->
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+
+                <span class="seletor-contador" aria-live="polite">
+
+                    0 artistas selecionados
+
+                </span>
+
+
+                <!-- ARTISTAS SELECIONADOS -->
+
+                <div class="seletor-selecionados"></div>
+
+
+                <!-- VALIDAÇÃO -->
+
+                <span asp-validation-for="ArtistasSelecionados" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
+            <!-- MÚSICAS DO ÁLBUM -->
+
+            <div class="campo-formulario">
+
+                <label id="titulo-musicas">
+                    Músicas do Álbum
+                </label>
+
+                <div class="seletor-personalizado" data-singular="música" data-plural="músicas" role="group"
+                     aria-labelledby="titulo-musicas">
+
+
+                    <!-- BOTÃO DE ABERTURA -->
+
+                    <button type="button" class="seletor-botao" aria-expanded="false" aria-controls="painel-musicas">
+
+                        <span>Selecione as músicas do álbum</span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+
+                    <!-- PAINEL DE SELEÇÃO -->
+
+                    <div class="seletor-painel" id="painel-musicas" hidden>
+
+
+                        <!-- PESQUISA -->
+
+                        <div class="seletor-pesquisa">
+
+                            <input type="search" placeholder="Pesquisar música..." aria-label="Pesquisar música"
+                                   autocomplete="off">
+
+                        </div>
+
+
+                        <!-- OPÇÕES -->
+
+                        <div class="seletor-opcoes">
+
+                            @foreach (var musica in Model.MusicasDisponiveis)
+                            {
+                                <label class="seletor-opcao">
+
+                                    <input type="checkbox" name="MusicasSelecionadas" value="@musica.IdMusica"
+                                           data-nome="@musica.NomeMusica"
+                                           checked="@(Model.MusicasSelecionadas.Contains(musica.IdMusica))">
+
+                                    <span>@musica.NomeMusica</span>
+
+                                </label>
+                            }
+
+                            <div class="seletor-sem-resultados" hidden>
+
+                                Nenhuma música encontrada.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR SELEÇÃO -->
+
+                        <div class="seletor-rodape">
+
+                            <button type="button" class="seletor-confirmar" disabled>
+
+                                Confirmar seleção
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTADOR -->
+
+                <span class="seletor-contador" aria-live="polite">
+
+                    0 músicas selecionadas
+
+                </span>
+
+
+                <!-- MÚSICAS SELECIONADAS -->
+
+                <div class="seletor-selecionados"></div>
+
+
+                <!-- VALIDAÇÃO -->
+
+                <span asp-validation-for="MusicasSelecionadas" class="mensagem-erro">
+                </span>
+
+            </div>
+
+
+            <!-- BOTÕES DE EDIÇÃO -->
+
+            <div class="area-botao area-botoes-edicao">
+
+                <button type="submit" form="formulario-excluir-album" class="botao-excluir-conteudo">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Excluir Álbum
+
+                </button>
+
+                <div class="botoes-salvar-edicao">
+
+                    <a asp-controller="Album" asp-action="Index" asp-route-id="@Model.IdAlbum"
+                       class="botao-cancelar-edicao">
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="botao-cadastrar">
+
+                        Salvar Alterações
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- FORMULÁRIO DE EXCLUSÃO -->
+
+        <form asp-controller="Album" asp-action="Excluir" asp-route-id="@Model.IdAlbum" method="post"
+              id="formulario-excluir-album"
+              onsubmit="return confirm('Tem certeza de que deseja excluir este álbum? Esta ação não poderá ser desfeita.');">
+
+            @Html.AntiForgeryToken()
+
+        </form>
+
+    </section>
+
+    <partial name="_Rodape" />
+
+</main>
+
+@section Scripts {
+
+    <script src="~/js/exibicao-foto-usuario.js" asp-append-version="true">
+    </script>
+
+    <script src="~/js/seletor-personalizado.js" asp-append-version="true">
+    </script>
+
+}

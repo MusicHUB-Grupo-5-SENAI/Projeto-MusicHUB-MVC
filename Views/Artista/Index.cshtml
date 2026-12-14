@@ -59,6 +59,20 @@
 
             </div>
 
+            @if (User.IsInRole("Administrador"))
+            {
+                <div class="infos-icones">
+
+                    <a asp-controller="Artista" asp-action="Editar" asp-route-id="@Model.IdArtista" title="Editar artista"
+                       aria-label="Editar artista">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </a>
+
+                </div>
+            }
+
         </div>
 
     </section>

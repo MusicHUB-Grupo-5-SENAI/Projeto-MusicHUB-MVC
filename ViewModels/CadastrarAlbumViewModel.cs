@@ -21,5 +21,11 @@ public class CadastrarAlbumViewModel
     [MinLength(1, ErrorMessage = "Selecione pelo menos um artista.")]
     public List<int> ArtistasSelecionados { get; set; } = new();
 
+    [Required(ErrorMessage = "Selecione pelo menos uma música.")]
+    [MinLength(1, ErrorMessage = "Selecione pelo menos uma música.")]
+    public List<int> MusicasSelecionadas { get; set; } = new();
+
+    public List<Musica> MusicasDisponiveis { get; set; } = new();
+
     public List<Artista> ArtistasDisponiveis { get; set; } = new();
 }
