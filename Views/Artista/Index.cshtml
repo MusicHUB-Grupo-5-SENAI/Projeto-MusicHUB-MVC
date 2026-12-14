@@ -18,9 +18,7 @@
 
     <section class="artista">
 
-        <img class="artista-foto"
-             src="@Url.Content("~/" + Model.ImagemArtista.TrimStart('/'))"
-             alt="@Model.Nome">
+        <img class="artista-foto" src="@Url.Content("~/" + Model.ImagemArtista.TrimStart('/'))" alt="@Model.Nome">
 
         <div class="artista-info">
 
@@ -30,15 +28,27 @@
 
             <div class="artista-acoes">
 
-                @if (User.IsInRole("Ouvinte"))
+                @if (User.IsInRole("Ouvinte") && !User.IsInRole("Administrador"))
                 {
+                    <button type="button" class="btn-play-lista" data-lista="musicas-artista"
+                            title="Reproduzir músicas do artista"
+                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
 
-                    <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")"
-                            type="button"
-                            data-id="@Model.IdArtista"
-                            data-url="@Url.Action("ToggleFavorito", "Artista")"
-                            data-parametro="idArtista"
-                            data-tipo="artista">
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+                    <button type="button" class="btn-aleatorio-lista" data-lista="musicas-artista"
+                            title="Reproduzir em ordem aleatória"
+                            disabled="@(!Model.MusicasPrincipais.Any(m => !string.IsNullOrWhiteSpace(m.ArquivoMusica)))">
+
+                        <i class="fa-solid fa-shuffle"></i>
+
+                    </button>
+
+                    <button class="botao-inscrever btn-favorito @(Model.UsuarioInscrito ? "favoritado" : "")" type="button"
+                            data-id="@Model.IdArtista" data-url="@Url.Action("ToggleFavorito", "Artista")"
+                            data-parametro="idArtista" data-tipo="artista">
 
                         @(Model.UsuarioInscrito ? "Inscrito" : "Inscrever-se")
 
@@ -59,6 +69,20 @@
 
             </div>
 
+            @if (User.IsInRole("Administrador"))
+            {
+                <div class="infos-icones">
+
+                    <a asp-controller="Artista" asp-action="Editar" asp-route-id="@Model.IdArtista" title="Editar artista"
+                       aria-label="Editar artista">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </a>
+
+                </div>
+            }
+
         </div>
 
     </section>
@@ -77,18 +101,13 @@
 
                 <div class="carrossel-controles" hidden>
 
-                    <button type="button"
-                            class="carrossel-seta anterior"
-                            aria-label="Anterior"
-                            disabled>
+                    <button type="button" class="carrossel-seta anterior" aria-label="Anterior" disabled>
 
                         <i class="fa-solid fa-chevron-left"></i>
 
                     </button>
 
-                    <button type="button"
-                            class="carrossel-seta proximo"
-                            aria-label="Próximo">
+                    <button type="button" class="carrossel-seta proximo" aria-label="Próximo">
 
                         <i class="fa-solid fa-chevron-right"></i>
 
@@ -111,12 +130,9 @@
                 {
                     <li class="album-card">
 
-                        <a asp-controller="Album"
-                           asp-action="Index"
-                           asp-route-id="@album.IdAlbum">
+                        <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
 
-                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))"
-                                 alt="@album.TituloAlbum">
+                            <img src="@Url.Content("~/" + album.ImagemAlbum.TrimStart('/'))" alt="@album.TituloAlbum">
 
                             <strong>@album.TituloAlbum</strong>
 
@@ -128,8 +144,7 @@
                             {
                                 var artista = album.Artistas[i];
 
-                                <a asp-controller="Artista"
-                                   asp-action="Index"
+                                <a asp-controller="Artista" asp-action="Index"
                                    asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                 @if (i < album.Artistas.Count - 1)
@@ -159,18 +174,14 @@
 
             @foreach (var musica in Model.MusicasPrincipais)
             {
-                <li class="musica item-player"
-                    data-id="@musica.IdMusica"
+                <li class="musica item-player" data-id="@musica.IdMusica"
                     data-audio="@(string.IsNullOrWhiteSpace(musica.ArquivoMusica) ? "" : Url.Content("~/" + musica.ArquivoMusica.TrimStart('/')))"
-                    data-titulo="@musica.NomeMusica"
-                    data-artista="@musica.NomesArtistas"
+                    data-titulo="@musica.NomeMusica" data-artista="@musica.NomesArtistas"
                     data-capa="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))">
 
                     @if (User.IsInRole("Ouvinte"))
                     {
-                        <button type="button"
-                                class="musica-numero btn-play-item"
-                                title="Reproduzir @musica.NomeMusica"
+                        <button type="button" class="musica-numero btn-play-item" title="Reproduzir @musica.NomeMusica"
                                 disabled="@string.IsNullOrWhiteSpace(musica.ArquivoMusica)">
 
                             <span>@musica.Numero</span>
@@ -186,15 +197,12 @@
                         </span>
                     }
 
-                    <img class="musica-capa"
-                         src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
+                    <img class="musica-capa" src="@Url.Content("~/" + musica.ImagemMusica.TrimStart('/'))"
                          alt="@musica.NomeMusica">
 
                     <div class="musica-info">
 
-                        <a asp-controller="Musica"
-                           asp-action="Index"
-                           asp-route-id="@musica.IdMusica">
+                        <a asp-controller="Musica" asp-action="Index" asp-route-id="@musica.IdMusica">
 
                             <strong>@musica.NomeMusica</strong>
 
@@ -206,8 +214,7 @@
                             {
                                 var artista = musica.Artistas[i];
 
-                                <a asp-controller="Artista"
-                                   asp-action="Index"
+                                <a asp-controller="Artista" asp-action="Index"
                                    asp-route-id="@artista.IdArtista">@artista.Nome</a>
 
                                 @if (i < musica.Artistas.Count - 1)
@@ -222,10 +229,8 @@
 
                     @if (User.IsInRole("Ouvinte"))
                     {
-                        <button class="musica-favoritar btn-favorito @(musica.EhFavorita ? "favoritado" : "")"
-                                type="button"
-                                data-id="@musica.IdMusica"
-                                data-url="@Url.Action("ToggleFavorito", "Musica")"
+                        <button class="musica-favoritar btn-favorito @(musica.EhFavorita ? "favoritado" : "")" type="button"
+                                data-id="@musica.IdMusica" data-url="@Url.Action("ToggleFavorito", "Musica")"
                                 data-parametro="idMusica"
                                 title="@(musica.EhFavorita ? "Remover dos favoritos" : "Adicionar aos favoritos")">
 

@@ -63,7 +63,7 @@
 
             <!-- NOME DA ESTAÇÃO -->
 
-            <div class="campo-formulario">
+            <div class="campo-formulario" style="grid-column: 1 / -1;">
 
                 <label asp-for="NomeEstacao">
                     Nome da Estação
@@ -72,6 +72,41 @@
                 <input asp-for="NomeEstacao" maxlength="100" placeholder="Ex.: Estação Pop">
 
                 <span asp-validation-for="NomeEstacao" class="mensagem-erro"></span>
+
+            </div>
+
+
+            <!-- TIPO DE CADASTRO -->
+
+            <div class="campo-formulario">
+
+                <label for="tipo-cadastro">
+                    O que deseja cadastrar?
+                </label>
+
+                <select id="tipo-cadastro">
+
+                    <option value="" disabled hidden>
+                        Selecione uma opção
+                    </option>
+
+                    <option value="artista">
+                        Artista
+                    </option>
+
+                    <option value="album">
+                        Álbum
+                    </option>
+
+                    <option value="estacao" selected>
+                        Estação
+                    </option>
+
+                    <option value="musica">
+                        Música
+                    </option>
+
+                </select>
 
             </div>
 
