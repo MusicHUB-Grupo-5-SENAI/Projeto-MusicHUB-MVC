@@ -1,3 +1,4 @@
+
 /* NOTIFICAÇÕES */
 
 .area-notificacao {
@@ -12,10 +13,10 @@
     right: 0;
 
     box-sizing: border-box;
-    width: 420px;
+    width: 340px;
     max-width: 92vw;
-    max-height: 80vh;
-    padding: 25px;
+    max-height: 400px;
+    padding: 18px;
 
     border: 1px solid var(--borda-brilho);
     border-radius: 16px;
@@ -32,7 +33,7 @@
 .caixa-notificacoes.aberto {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 15px;
 
     animation: abrir-notificacoes 0.18s ease-out;
 }
@@ -56,7 +57,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
+    gap: 12px;
 
     flex-shrink: 0;
 }
@@ -75,7 +76,7 @@
 }
 
 .titulo-notificacoes h3 {
-    font-size: 2.2em;
+    font-size: 1.6em;
     font-weight: 500;
     line-height: 1.1;
 }
@@ -83,7 +84,7 @@
 .titulo-notificacoes p {
     margin: 6px 0 0;
 
-    font-size: 0.9em;
+    font-size: 0.85em;
     color: color-mix(
         in srgb,
         var(--texto-principal) 65%,
@@ -95,7 +96,7 @@
     border: none;
     background-color: transparent;
     color: var(--vermelho);
-    font-size: 28px;
+    font-size: 24px;
     cursor: pointer;
     transition: transform 0.2s;
 }
@@ -110,7 +111,7 @@
 .lista-notificacoes {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
 
     margin: 0;
     padding: 0;
@@ -126,18 +127,18 @@
 .item-notificacao {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 10px;
 
     flex-shrink: 0;
 }
 
 .item-notificacao img {
-    width: 100px;
-    height: 100px;
+    width: 55px;
+    height: 55px;
 
     flex-shrink: 0;
 
-    border-radius: 14px;
+    border-radius: 8px;
     object-fit: cover;
 }
 
@@ -147,7 +148,7 @@
 }
 
 .info-notificacao h4 {
-    font-size: 1.6em;
+    font-size: 1em;
     font-weight: 400;
 }
 
@@ -158,7 +159,7 @@
         var(--azul-medio)
     );
 
-    font-size: 0.95em;
+    font-size: 0.8em;
 }
 
 .info-notificacao a {
@@ -171,7 +172,7 @@
 }
 
 .opcoes-notificacao {
-    padding: 10px;
+    padding: 6px;
 
     border: none;
     border-radius: 8px;
@@ -192,10 +193,10 @@
 /* MENSAGENS */
 
 .mensagem-notificacao {
-    padding: 20px 10px;
+    padding: 15px 10px;
 
     text-align: center;
-    font-size: 1em;
+    font-size: 0.9em;
 
     color: color-mix(
         in srgb,
